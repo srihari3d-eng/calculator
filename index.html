@@ -117,7 +117,7 @@
       border: 1px solid #334155;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
     }
     .panel-label {
       font-size: 10px;
@@ -133,7 +133,7 @@
       gap: 4px;
     }
     .gst-btn {
-      padding: 9px 2px;
+      padding: 11px 2px;
       border: none;
       border-radius: 7px;
       font-size: 11px;
@@ -154,7 +154,7 @@
     }
     .gst-clear-btn {
       margin-top: auto;
-      padding: 7px 4px;
+      padding: 8px 4px;
       border-radius: 7px;
       border: 1px solid #475569;
       background: #1e293b;
@@ -229,7 +229,7 @@
 
     <!-- Two Sides: Left = GST | Right = Numbers -->
     <div class="split-grid">
-      <!-- Left Side: GST Buttons -->
+      <!-- Left Side: 3%, 5%, 18%, 40% -->
       <div class="gst-panel">
         <div class="panel-label">GST SLABS</div>
 
@@ -242,16 +242,12 @@
           <button type="button" class="gst-btn gst-sub" onclick="calcGST(5, false)">-5%</button>
         </div>
         <div class="gst-pair">
-          <button type="button" class="gst-btn gst-add" onclick="calcGST(12, true)">+12%</button>
-          <button type="button" class="gst-btn gst-sub" onclick="calcGST(12, false)">-12%</button>
-        </div>
-        <div class="gst-pair">
           <button type="button" class="gst-btn gst-add" onclick="calcGST(18, true)">+18%</button>
           <button type="button" class="gst-btn gst-sub" onclick="calcGST(18, false)">-18%</button>
         </div>
         <div class="gst-pair">
-          <button type="button" class="gst-btn gst-add" onclick="calcGST(28, true)">+28%</button>
-          <button type="button" class="gst-btn gst-sub" onclick="calcGST(28, false)">-28%</button>
+          <button type="button" class="gst-btn gst-add" onclick="calcGST(40, true)">+40%</button>
+          <button type="button" class="gst-btn gst-sub" onclick="calcGST(40, false)">-40%</button>
         </div>
 
         <button type="button" class="gst-clear-btn" onclick="resetGSTBox()">Clear GST</button>
@@ -365,13 +361,11 @@
       var finalTotal = 0;
 
       if (isAdd) {
-        // Exclusive GST (+GST)
         base = amt;
         gstTotal = (base * rate) / 100;
         finalTotal = base + gstTotal;
         document.getElementById('gstRateLabel').textContent = '+' + rate + '% GST:';
       } else {
-        // Inclusive GST (-GST / Reverse GST)
         finalTotal = amt;
         base = finalTotal / (1 + rate / 100);
         gstTotal = finalTotal - base;
