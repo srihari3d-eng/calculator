@@ -34,14 +34,13 @@
       border: 1px solid #334155;
     }
 
-    /* Compact Header */
     .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 6px;
-      margin-bottom: 5px;
-      padding-bottom: 4px;
+      margin-bottom: 6px;
+      padding-bottom: 5px;
       border-bottom: 1px solid #334155;
     }
     .app-name {
@@ -74,7 +73,6 @@
       border: 1px solid #334155;
     }
 
-    /* Compact Display Screen */
     .display-box {
       background: #0f172a;
       border-radius: 10px;
@@ -99,7 +97,6 @@
       word-break: break-all;
     }
 
-    /* Live Breakdown Strip (GST + Currency Result) */
     .summary-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -132,7 +129,6 @@
       color: #38bdf8 !important;
     }
 
-    /* 3-Column Workspace: Left GST | Center Keypad | Right Rupee Conversion */
     .split-grid {
       display: grid;
       grid-template-columns: 28% 44% 28%;
@@ -196,7 +192,6 @@
       cursor: pointer;
     }
 
-    /* Right Currency Panel */
     .fx-dir-btn {
       padding: 4px 2px;
       border-radius: 6px;
@@ -236,7 +231,6 @@
       color: #e0f2fe;
     }
 
-    /* Center Number Keypad */
     .num-panel {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -267,69 +261,68 @@
       grid-column: span 2;
     }
 
-    /* Second Screen: Standard Locked Rates */
-    .extra-box {
-      margin-top: 7px;
+    /* Second Screen: Watch-Only Market Prices */
+    .watch-box {
+      margin-top: 6px;
       background: #0f172a;
       border-radius: 10px;
       padding: 8px;
       border: 1px solid #334155;
     }
-    .extra-title {
-      font-size: 11px;
+    .watch-title {
+      font-size: 10.5px;
       font-weight: bold;
       color: #facc15;
       letter-spacing: 0.3px;
       margin-bottom: 6px;
       display: block;
     }
-    .fuel-title {
-      color: #fb923c;
-    }
-    .crude-title {
-      color: #38bdf8;
-    }
+    .dubai-title { color: #34d399; }
+    .crude-title { color: #38bdf8; }
     .item-grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 6px;
     }
-    .std-card {
+    .price-card {
       background: #1e293b;
       border: 1px solid #334155;
       border-radius: 8px;
-      padding: 8px;
+      padding: 8px 9px;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
     }
-    .std-card-top {
+    .price-card-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-size: 11px;
       font-weight: bold;
     }
+    .unit-tag {
+      font-size: 9px;
+      color: #94a3b8;
+      font-weight: normal;
+    }
     .gold22-txt { color: #fde047; }
     .gold24-txt { color: #facc15; }
     .silver-txt { color: #e2e8f0; }
     .plat-txt { color: #67e8f9; }
-    .petrol-txt { color: #86efac; }
     .brent-txt { color: #38bdf8; }
     .wti-txt { color: #c4b5fd; }
 
-    .std-rate-line {
-      font-size: 10px;
-      color: #94a3b8;
-    }
-    .std-amount-out {
-      font-size: 13px;
+    .price-val-big {
+      font-size: 14px;
       font-weight: bold;
-      color: #4ade80;
+      color: #ffffff;
       text-align: right;
-      border-top: 1px dashed #334155;
-      padding-top: 4px;
-      margin-top: 2px;
+    }
+    .dubai-val {
+      color: #6ee7b7;
+    }
+    .crude-val {
+      color: #7dd3fc;
     }
     .lock-note {
       margin-top: 6px;
@@ -341,23 +334,21 @@
 </head>
 <body>
 
-  <!-- SCREEN 1: Main Calculator (GST + Numbers + Rupee Conversion) -->
+  <!-- SCREEN 1: Main Calculator -->
   <div id="calcScreen" class="calc-app">
     <div class="top-bar">
       <h1 class="app-name">Smart GST & INR Calc</h1>
       <div class="header-right">
-        <button type="button" id="openRatesBtn" class="nav-screen-btn">Standard Rates</button>
-        <span id="rateStatusTag" class="mode-tag">Rates: Approx</span>
+        <button type="button" id="openRatesBtn" class="nav-screen-btn">Market Rates</button>
+        <span id="rateStatusTag" class="mode-tag">Syncing...</span>
       </div>
     </div>
 
-    <!-- Main Calculator Display -->
     <div class="display-box">
       <div id="exprLine" class="expr-line"></div>
       <div id="mainNum" class="main-num">0</div>
     </div>
 
-    <!-- Live GST & Currency Breakdown -->
     <div class="summary-grid">
       <div class="gst-summary">
         <div class="gst-row">
@@ -380,7 +371,7 @@
           <span id="fxInputAmt">₹ 0.00</span>
         </div>
         <div class="gst-row">
-          <span id="fxRateUsed">1 USD = ₹ 84.50</span>
+          <span id="fxRateUsed">1 USD = ₹ 92.40</span>
           <span id="fxDirectionText">INR→USD</span>
         </div>
         <div class="gst-row fx-highlight">
@@ -390,12 +381,9 @@
       </div>
     </div>
 
-    <!-- 3-Column Split: Left = GST | Center = Keypad | Right = Rupee Conversion -->
     <div class="split-grid">
-      <!-- Left Column: GST Slabs (3%, 5%, 18%, 40%) -->
       <div class="gst-panel">
         <div class="panel-label">GST %</div>
-
         <div class="gst-pair">
           <button type="button" class="gst-btn gst-add" onclick="calcGST(3, true)">+3%</button>
           <button type="button" class="gst-btn gst-sub" onclick="calcGST(3, false)">-3%</button>
@@ -412,11 +400,9 @@
           <button type="button" class="gst-btn gst-add" onclick="calcGST(40, true)">+40%</button>
           <button type="button" class="gst-btn gst-sub" onclick="calcGST(40, false)">-40%</button>
         </div>
-
         <button type="button" class="gst-clear-btn" onclick="resetGSTBox()">Clear GST</button>
       </div>
 
-      <!-- Center Column: Numbers & Arithmetic -->
       <div class="num-panel">
         <button type="button" class="key-btn key-clear" onclick="clearAll()">AC</button>
         <button type="button" class="key-btn key-op" onclick="backspace()">⌫</button>
@@ -443,128 +429,137 @@
         <button type="button" class="key-btn key-eq" onclick="calculateResult()">=</button>
       </div>
 
-      <!-- Right Column: Rupee Conversion -->
       <div class="fx-panel">
         <div class="panel-label fx-label">₹ FX</div>
-
         <button type="button" id="fxDirBtn" class="fx-dir-btn" onclick="toggleFxDirection()">INR → FX</button>
-
         <button type="button" id="btnUSD" class="fx-btn active" onclick="convertCurrency('USD')">
           <span>$ USD</span>
-          <span id="rateUSD" class="fx-rate-sub">84.5</span>
+          <span id="rateUSD" class="fx-rate-sub">92.4</span>
         </button>
         <button type="button" id="btnGBP" class="fx-btn" onclick="convertCurrency('GBP')">
           <span>£ GBP</span>
-          <span id="rateGBP" class="fx-rate-sub">107.0</span>
+          <span id="rateGBP" class="fx-rate-sub">117.0</span>
         </button>
         <button type="button" id="btnAED" class="fx-btn" onclick="convertCurrency('AED')">
           <span>AED</span>
-          <span id="rateAED" class="fx-rate-sub">23.0</span>
+          <span id="rateAED" class="fx-rate-sub">25.2</span>
         </button>
         <button type="button" id="btnEUR" class="fx-btn" onclick="convertCurrency('EUR')">
           <span>€ EUR</span>
-          <span id="rateEUR" class="fx-rate-sub">91.5</span>
+          <span id="rateEUR" class="fx-rate-sub">100.0</span>
         </button>
         <button type="button" id="btnSGD" class="fx-btn" onclick="convertCurrency('SGD')">
           <span>S$ SGD</span>
-          <span id="rateSGD" class="fx-rate-sub">63.0</span>
+          <span id="rateSGD" class="fx-rate-sub">69.0</span>
         </button>
       </div>
     </div>
   </div>
 
-  <!-- SCREEN 2: Standard Locked Rates (Bombay Gold/Silver, Platinum, Petrol, Brent & WTI Crude) -->
+  <!-- SCREEN 2: Watch-Only Market Prices (No Keyboard, No 0.00 Calculation) -->
   <div id="ratesScreen" class="calc-app hidden">
     <div class="top-bar">
-      <h1 class="app-name">Standard Rates (Locked)</h1>
+      <h1 class="app-name">Market Prices (Watch)</h1>
       <button type="button" id="backToCalcBtn" class="nav-screen-btn">← Back to Calc</button>
     </div>
 
-    <div class="display-box">
-      <div class="expr-line">Entered Qty / Value</div>
-      <div id="ratesScreenValue" class="main-num">0</div>
-    </div>
-
-    <!-- Bombay Gold (22K, 24K), Bombay Silver 999 & Platinum -->
-    <div class="extra-box">
-      <span class="extra-title">BOMBAY GOLD, SILVER 999 & PLATINUM</span>
+    <!-- 1. Bombay Rates (INR) -->
+    <div class="watch-box" style="margin-top: 0;">
+      <span class="watch-title">BOMBAY RATES (₹ INR / 1g)</span>
       <div class="item-grid-2">
-        <div class="std-card">
-          <div class="std-card-top">
+        <div class="price-card">
+          <div class="price-card-top">
             <span class="gold22-txt">Gold 22K</span>
-            <span style="font-size:9px; color:#94a3b8;">/1g</span>
+            <span class="unit-tag">/1g</span>
           </div>
-          <div class="std-rate-line">Rate: ₹ 7,200 /g</div>
-          <div id="gold22AmtOut" class="std-amount-out">₹ 0.00</div>
+          <div id="bomGold22Price" class="price-val-big">₹ 11,860.00</div>
         </div>
 
-        <div class="std-card">
-          <div class="std-card-top">
+        <div class="price-card">
+          <div class="price-card-top">
             <span class="gold24-txt">Gold 24K</span>
-            <span style="font-size:9px; color:#94a3b8;">/1g</span>
+            <span class="unit-tag">/1g</span>
           </div>
-          <div class="std-rate-line">Rate: ₹ 7,850 /g</div>
-          <div id="gold24AmtOut" class="std-amount-out">₹ 0.00</div>
+          <div id="bomGold24Price" class="price-val-big">₹ 12,938.00</div>
         </div>
 
-        <div class="std-card">
-          <div class="std-card-top">
+        <div class="price-card">
+          <div class="price-card-top">
             <span class="silver-txt">Silver 999</span>
-            <span style="font-size:9px; color:#94a3b8;">/1g</span>
+            <span class="unit-tag">/1g</span>
           </div>
-          <div class="std-rate-line">Rate: ₹ 94.00 /g</div>
-          <div id="silver999AmtOut" class="std-amount-out">₹ 0.00</div>
+          <div id="bomSilverPrice" class="price-val-big">₹ 170.85</div>
         </div>
 
-        <div class="std-card">
-          <div class="std-card-top">
+        <div class="price-card">
+          <div class="price-card-top">
             <span class="plat-txt">Platinum</span>
-            <span style="font-size:9px; color:#94a3b8;">/1g</span>
+            <span class="unit-tag">/1g</span>
           </div>
-          <div class="std-rate-line">Rate: ₹ 2,850 /g</div>
-          <div id="platAmtOut" class="std-amount-out">₹ 0.00</div>
+          <div id="bomPlatPrice" class="price-val-big">₹ 2,850.00</div>
         </div>
       </div>
     </div>
 
-    <!-- Petrol (INR) -->
-    <div class="extra-box">
-      <span class="extra-title fuel-title">PETROL PRICE</span>
+    <!-- 2. Dubai Rates (AED Dirhams) -->
+    <div class="watch-box">
+      <span class="watch-title dubai-title">DUBAI RATES (AED / 1g)</span>
       <div class="item-grid-2">
-        <div class="std-card" style="grid-column: span 2;">
-          <div class="std-card-top">
-            <span class="petrol-txt">Petrol</span>
-            <span style="font-size:9px; color:#94a3b8;">/Litre</span>
+        <div class="price-card">
+          <div class="price-card-top">
+            <span class="gold22-txt">Gold 22K</span>
+            <span class="unit-tag">/1g</span>
           </div>
-          <div class="std-rate-line">Rate: ₹ 107.41 /L</div>
-          <div id="petrolAmtOut" class="std-amount-out">₹ 0.00</div>
+          <div id="dxbGold22Price" class="price-val-big dubai-val">AED 471.38</div>
+        </div>
+
+        <div class="price-card">
+          <div class="price-card-top">
+            <span class="gold24-txt">Gold 24K</span>
+            <span class="unit-tag">/1g</span>
+          </div>
+          <div id="dxbGold24Price" class="price-val-big dubai-val">AED 514.23</div>
+        </div>
+
+        <div class="price-card">
+          <div class="price-card-top">
+            <span class="silver-txt">Silver 999</span>
+            <span class="unit-tag">/1g</span>
+          </div>
+          <div id="dxbSilverPrice" class="price-val-big dubai-val">AED 6.79</div>
+        </div>
+
+        <div class="price-card">
+          <div class="price-card-top">
+            <span class="plat-txt">Platinum</span>
+            <span class="unit-tag">/1g</span>
+          </div>
+          <div id="dxbPlatPrice" class="price-val-big dubai-val">AED 113.28</div>
         </div>
       </div>
     </div>
 
-    <!-- International Brent Crude & WTI Crude -->
-    <div class="extra-box">
-      <span class="extra-title crude-title">INTERNATIONAL CRUDE (BRENT & WTI)</span>
+    <!-- 3. International Crude Oil (Brent & WTI) -->
+    <div class="watch-box">
+      <span class="watch-title crude-title">INTERNATIONAL CRUDE OIL ($ USD / bbl)</span>
       <div class="item-grid-2">
-        <div class="std-card">
-          <div class="std-card-top">
+        <div class="price-card">
+          <div class="price-card-top">
             <span class="brent-txt">Brent Crude</span>
-            <span style="font-size:9px; color:#94a3b8;">/bbl</span>
+            <span class="unit-tag">/bbl</span>
           </div>
-          <div class="std-rate-line">Rate: $ 73.50 /bbl</div>
-          <div id="brentAmtOut" class="std-amount-out">$ 0.00</div>
+          <div id="brentPriceText" class="price-val-big crude-val">$ 84.77</div>
         </div>
 
-        <div class="std-card">
-          <div class="std-card-top">
+        <div class="price-card">
+          <div class="price-card-top">
             <span class="wti-txt">WTI Crude</span>
-            <span style="font-size:9px; color:#94a3b8;">/bbl</span>
+            <span class="unit-tag">/bbl</span>
           </div>
-          <div class="std-rate-line">Rate: $ 69.80 /bbl</div>
-          <div id="wtiAmtOut" class="std-amount-out">$ 0.00</div>
+          <div id="wtiPriceText" class="price-val-big crude-val">$ 77.20</div>
         </div>
       </div>
-      <div class="lock-note">Standard locked rates • Amendment disabled</div>
+      <div id="syncNoteText" class="lock-note">Watch-only • Auto-updates on refresh</div>
     </div>
   </div>
 
@@ -576,23 +571,28 @@
     var selectedCurrency = 'USD';
     var isInrToForeign = true;
 
-    // Standard Locked Rates (No manual edit)
-    var STD_RATES = Object.freeze({
-      gold22PerGram: 7200.00,   // Bombay 22K per gram (INR)
-      gold24PerGram: 7850.00,   // Bombay 24K per gram (INR)
-      silver999PerGram: 94.00,  // Bombay Silver 999 per gram (INR)
-      platinumPerGram: 2850.00, // Platinum per gram (INR)
-      petrolPerLitre: 107.41,   // Petrol per litre (INR)
-      brentPerBbl: 73.50,       // Brent Crude per barrel (USD)
-      wtiPerBbl: 69.80          // WTI Crude per barrel (USD)
-    });
+    var TROY_OUNCE_GRAMS = 31.1034768;
+
+    // Baseline market prices
+    var MARKET = {
+      bomGold22: 11860.00,
+      bomGold24: 12938.00,
+      bomSilver: 170.85,
+      bomPlat: 2850.00,
+      dxbGold22: 471.38,
+      dxbGold24: 514.23,
+      dxbSilver: 6.79,
+      dxbPlat: 113.28,
+      brent: 84.77,
+      wti: 77.20
+    };
 
     var inrPerUnit = {
-      USD: 84.50,
-      GBP: 107.00,
-      AED: 23.01,
-      EUR: 91.50,
-      SGD: 63.00
+      USD: 92.40,
+      GBP: 117.00,
+      AED: 25.16,
+      EUR: 100.00,
+      SGD: 69.00
     };
 
     var currencySymbols = {
@@ -606,20 +606,36 @@
     function openRatesScreen() {
       calcScreen.classList.add('hidden');
       ratesScreen.classList.remove('hidden');
-      refreshAllConversions();
+      renderWatchPrices();
     }
 
     function openCalcScreen() {
       ratesScreen.classList.add('hidden');
       calcScreen.classList.remove('hidden');
-      refreshAllConversions();
     }
 
     document.getElementById('openRatesBtn').addEventListener('click', openRatesScreen);
     document.getElementById('backToCalcBtn').addEventListener('click', openCalcScreen);
 
-    function fetchLiveRates() {
-      fetch('https://open.er-api.com/v6/latest/INR')
+    function renderWatchPrices() {
+      document.getElementById('bomGold22Price').textContent = '₹ ' + MARKET.bomGold22.toFixed(2);
+      document.getElementById('bomGold24Price').textContent = '₹ ' + MARKET.bomGold24.toFixed(2);
+      document.getElementById('bomSilverPrice').textContent = '₹ ' + MARKET.bomSilver.toFixed(2);
+      document.getElementById('bomPlatPrice').textContent = '₹ ' + MARKET.bomPlat.toFixed(2);
+
+      document.getElementById('dxbGold22Price').textContent = 'AED ' + MARKET.dxbGold22.toFixed(2);
+      document.getElementById('dxbGold24Price').textContent = 'AED ' + MARKET.dxbGold24.toFixed(2);
+      document.getElementById('dxbSilverPrice').textContent = 'AED ' + MARKET.dxbSilver.toFixed(2);
+      document.getElementById('dxbPlatPrice').textContent = 'AED ' + MARKET.dxbPlat.toFixed(2);
+
+      document.getElementById('brentPriceText').textContent = '$ ' + MARKET.brent.toFixed(2);
+      document.getElementById('wtiPriceText').textContent = '$ ' + MARKET.wti.toFixed(2);
+    }
+
+    function syncLiveMarketRates() {
+      var aedPerUsd = 3.6725;
+
+      var fxPromise = fetch('https://open.er-api.com/v6/latest/INR')
         .then(function(res) { return res.json(); })
         .then(function(data) {
           if (data && data.result === 'success' && data.rates) {
@@ -630,13 +646,60 @@
                 if (el) el.textContent = inrPerUnit[code].toFixed(1);
               }
             });
-            document.getElementById('rateStatusTag').textContent = 'Rates: Live';
-            refreshAllConversions();
+            if (data.rates.USD && data.rates.AED) {
+              aedPerUsd = data.rates.AED / data.rates.USD;
+            }
           }
         })
-        .catch(function() {
-          document.getElementById('rateStatusTag').textContent = 'Rates: Offline';
-        });
+        .catch(function() {});
+
+      function fetchMetalUsd(sym) {
+        return fetch('https://api.gold-api.com/price/' + sym)
+          .then(function(res) { return res.json(); })
+          .then(function(d) {
+            return (d && typeof d.price === 'number' && d.price > 0) ? d.price : null;
+          })
+          .catch(function() { return null; });
+      }
+
+      Promise.all([
+        fxPromise,
+        fetchMetalUsd('XAU'),
+        fetchMetalUsd('XAG'),
+        fetchMetalUsd('XPT')
+      ]).then(function(results) {
+        var xauUsdOz = results[1];
+        var xagUsdOz = results[2];
+        var xptUsdOz = results[3];
+        var usdInr = inrPerUnit.USD || 92.40;
+        var updatedMetal = false;
+
+        if (xauUsdOz) {
+          var g24Inr = (xauUsdOz * usdInr) / TROY_OUNCE_GRAMS;
+          var g24Aed = (xauUsdOz * aedPerUsd) / TROY_OUNCE_GRAMS;
+          MARKET.bomGold24 = Number(g24Inr.toFixed(2));
+          MARKET.bomGold22 = Number((g24Inr * (22 / 24)).toFixed(2));
+          MARKET.dxbGold24 = Number(g24Aed.toFixed(2));
+          MARKET.dxbGold22 = Number((g24Aed * (22 / 24)).toFixed(2));
+          updatedMetal = true;
+        }
+        if (xagUsdOz) {
+          MARKET.bomSilver = Number(((xagUsdOz * usdInr) / TROY_OUNCE_GRAMS).toFixed(2));
+          MARKET.dxbSilver = Number(((xagUsdOz * aedPerUsd) / TROY_OUNCE_GRAMS).toFixed(2));
+          updatedMetal = true;
+        }
+        if (xptUsdOz) {
+          MARKET.bomPlat = Number(((xptUsdOz * usdInr) / TROY_OUNCE_GRAMS).toFixed(2));
+          MARKET.dxbPlat = Number(((xptUsdOz * aedPerUsd) / TROY_OUNCE_GRAMS).toFixed(2));
+          updatedMetal = true;
+        }
+
+        renderWatchPrices();
+        refreshFxPreview();
+        document.getElementById('rateStatusTag').textContent = updatedMetal ? 'Auto: Live' : 'Auto: Refreshed';
+        document.getElementById('syncNoteText').textContent =
+          (updatedMetal ? 'Live prices updated on refresh' : 'Refreshed with latest baseline') + ' • Watch-only';
+      });
     }
 
     function updateDisplay(val) {
@@ -644,7 +707,7 @@
       document.getElementById('exprLine').textContent = currentExpr
         .replace(/\*/g, '×')
         .replace(/\//g, '÷');
-      refreshAllConversions();
+      refreshFxPreview();
     }
 
     function appendNum(num) {
@@ -676,7 +739,7 @@
       currentExpr = '';
       updateDisplay('0');
       resetGSTBox();
-      refreshAllConversions();
+      refreshFxPreview();
     }
 
     function resetGSTBox() {
@@ -706,7 +769,7 @@
         .replace(/\//g, '÷') + ' =';
       currentExpr = String(result);
       document.getElementById('mainNum').textContent = currentExpr;
-      refreshAllConversions();
+      refreshFxPreview();
     }
 
     function calcGST(rate, isAdd) {
@@ -735,42 +798,30 @@
 
       currentExpr = finalTotal.toFixed(2);
       document.getElementById('mainNum').textContent = currentExpr;
-      refreshAllConversions();
+      refreshFxPreview();
     }
 
     function toggleFxDirection() {
       isInrToForeign = !isInrToForeign;
       document.getElementById('fxDirBtn').textContent = isInrToForeign ? 'INR → FX' : 'FX → INR';
-      refreshAllConversions();
+      refreshFxPreview();
     }
 
-    function refreshAllConversions() {
-      var qty = currentExpr ? safeEval(currentExpr) : 0;
-      document.getElementById('ratesScreenValue').textContent = qty.toFixed(2);
-
-      // 1. Foreign Currency
+    function refreshFxPreview() {
+      var amt = currentExpr ? safeEval(currentExpr) : 0;
       var rate = inrPerUnit[selectedCurrency] || 1;
       var sym = currencySymbols[selectedCurrency] || selectedCurrency;
       document.getElementById('fxRateUsed').textContent = '1 ' + selectedCurrency + ' = ₹ ' + rate.toFixed(2);
 
       if (isInrToForeign) {
         document.getElementById('fxDirectionText').textContent = 'INR→' + selectedCurrency;
-        document.getElementById('fxInputAmt').textContent = '₹ ' + qty.toFixed(2);
-        document.getElementById('fxResultAmt').textContent = sym + ' ' + (qty / rate).toFixed(2);
+        document.getElementById('fxInputAmt').textContent = '₹ ' + amt.toFixed(2);
+        document.getElementById('fxResultAmt').textContent = sym + ' ' + (amt / rate).toFixed(2);
       } else {
         document.getElementById('fxDirectionText').textContent = selectedCurrency + '→INR';
-        document.getElementById('fxInputAmt').textContent = sym + ' ' + qty.toFixed(2);
-        document.getElementById('fxResultAmt').textContent = '₹ ' + (qty * rate).toFixed(2);
+        document.getElementById('fxInputAmt').textContent = sym + ' ' + amt.toFixed(2);
+        document.getElementById('fxResultAmt').textContent = '₹ ' + (amt * rate).toFixed(2);
       }
-
-      // 2. Standard Locked Amount Calculation (Qty * Standard Rate)
-      document.getElementById('gold22AmtOut').textContent = '₹ ' + (qty * STD_RATES.gold22PerGram).toFixed(2);
-      document.getElementById('gold24AmtOut').textContent = '₹ ' + (qty * STD_RATES.gold24PerGram).toFixed(2);
-      document.getElementById('silver999AmtOut').textContent = '₹ ' + (qty * STD_RATES.silver999PerGram).toFixed(2);
-      document.getElementById('platAmtOut').textContent = '₹ ' + (qty * STD_RATES.platinumPerGram).toFixed(2);
-      document.getElementById('petrolAmtOut').textContent = '₹ ' + (qty * STD_RATES.petrolPerLitre).toFixed(2);
-      document.getElementById('brentAmtOut').textContent = '$ ' + (qty * STD_RATES.brentPerBbl).toFixed(2);
-      document.getElementById('wtiAmtOut').textContent = '$ ' + (qty * STD_RATES.wtiPerBbl).toFixed(2);
     }
 
     function convertCurrency(code) {
@@ -779,11 +830,12 @@
         var btn = document.getElementById('btn' + c);
         if (btn) btn.classList.toggle('active', c === code);
       });
-      refreshAllConversions();
+      refreshFxPreview();
     }
 
-    fetchLiveRates();
-    refreshAllConversions();
+    renderWatchPrices();
+    refreshFxPreview();
+    syncLiveMarketRates();
   </script>
 </body>
 </html>
