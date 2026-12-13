@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="google" content="notranslate" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>GST & Currency Calculator</title>
+  <title>GST, FX, Metals & Fuel Calculator</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#0f172a" />
   <style>
-    * { box-sizing: border-box; user-select: none; }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       padding: 6px;
@@ -19,7 +19,6 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
       overflow-x: hidden;
     }
 
@@ -57,7 +56,7 @@
       border: 1px solid #334155;
     }
 
-    /* Compact Display Screen (Less top space above text) */
+    /* Compact Display Screen */
     .display-box {
       background: #0f172a;
       border-radius: 10px;
@@ -65,6 +64,7 @@
       margin-bottom: 6px;
       border: 1px solid #334155;
       text-align: right;
+      user-select: none;
     }
     .expr-line {
       font-size: 11px;
@@ -120,6 +120,7 @@
       display: grid;
       grid-template-columns: 28% 44% 28%;
       gap: 5px;
+      user-select: none;
     }
 
     /* Left GST & Right FX Panels */
@@ -157,7 +158,7 @@
       cursor: pointer;
       transition: transform 0.08s;
     }
-    .gst-btn:active, .fx-btn:active { transform: scale(0.95); }
+    .gst-btn:active, .fx-btn:active, .key-btn:active { transform: scale(0.95); }
     .gst-add {
       background: #14532d;
       color: #86efac;
@@ -237,7 +238,6 @@
       color: #ffffff;
       transition: transform 0.08s, background 0.12s;
     }
-    .key-btn:active { transform: scale(0.95); }
     .key-op {
       background: #0284c7;
       color: #ffffff;
@@ -250,6 +250,104 @@
       background: #16a34a;
       color: #ffffff;
       grid-column: span 2;
+    }
+
+    /* Bottom Sections: Metals & Fuel */
+    .extra-box {
+      margin-top: 7px;
+      background: #0f172a;
+      border-radius: 10px;
+      padding: 7px 8px;
+      border: 1px solid #334155;
+    }
+    .extra-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+    }
+    .extra-title {
+      font-size: 10px;
+      font-weight: bold;
+      color: #facc15;
+      letter-spacing: 0.3px;
+    }
+    .fuel-title {
+      color: #fb923c;
+    }
+    .mode-switch-btn {
+      padding: 3px 6px;
+      border-radius: 5px;
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #e2e8f0;
+      font-size: 9px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .item-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+    .item-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+    .rate-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .rate-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      font-weight: bold;
+    }
+    .gold-txt { color: #fde047; }
+    .silver-txt { color: #e2e8f0; }
+    .plat-txt { color: #67e8f9; }
+    .hsd-txt { color: #fdba74; }
+    .petrol-txt { color: #86efac; }
+
+    .rate-input-row {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 9.5px;
+      color: #94a3b8;
+    }
+    .rate-input {
+      width: 100%;
+      background: #0f172a;
+      border: 1px solid #475569;
+      border-radius: 4px;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: bold;
+      padding: 2px 4px;
+      text-align: right;
+    }
+    .conv-out {
+      font-size: 10px;
+      font-weight: bold;
+      color: #4ade80;
+      text-align: right;
+      border-top: 1px dashed #334155;
+      padding-top: 2px;
+    }
+    .note-hint {
+      margin-top: 4px;
+      font-size: 8.5px;
+      color: #64748b;
+      text-align: right;
     }
   </style>
 </head>
@@ -269,7 +367,6 @@
 
     <!-- Live GST & Currency Breakdown -->
     <div class="summary-grid">
-      <!-- GST Details -->
       <div class="gst-summary">
         <div class="gst-row">
           <span>Base:</span>
@@ -285,7 +382,6 @@
         </div>
       </div>
 
-      <!-- Rupee Conversion Details -->
       <div class="fx-summary">
         <div class="gst-row">
           <span>Input:</span>
@@ -383,12 +479,98 @@
         </button>
       </div>
     </div>
+
+    <!-- Precious Metals Section: Gold, Silver, Platinum (INR) -->
+    <div class="extra-box">
+      <div class="extra-header">
+        <span class="extra-title">PRECIOUS METALS (₹ INR)</span>
+        <button type="button" id="metalModeBtn" class="mode-switch-btn" onclick="toggleMetalMode()">₹ → Weight</button>
+      </div>
+      <div class="item-grid-3">
+        <!-- Gold (per 10g) -->
+        <div class="rate-card">
+          <div class="rate-card-top">
+            <span class="gold-txt">Gold</span>
+            <span style="font-size:8px; color:#94a3b8;">/10g</span>
+          </div>
+          <div class="rate-input-row">
+            <span>₹</span>
+            <input type="number" id="goldRateInput" class="rate-input" value="78500" oninput="saveCustomRates()" />
+          </div>
+          <div id="goldConvOut" class="conv-out">0.00 g</div>
+        </div>
+
+        <!-- Silver (per 1kg) -->
+        <div class="rate-card">
+          <div class="rate-card-top">
+            <span class="silver-txt">Silver</span>
+            <span style="font-size:8px; color:#94a3b8;">/1kg</span>
+          </div>
+          <div class="rate-input-row">
+            <span>₹</span>
+            <input type="number" id="silverRateInput" class="rate-input" value="94000" oninput="saveCustomRates()" />
+          </div>
+          <div id="silverConvOut" class="conv-out">0.00 g</div>
+        </div>
+
+        <!-- Platinum (per 10g) -->
+        <div class="rate-card">
+          <div class="rate-card-top">
+            <span class="plat-txt">Platinum</span>
+            <span style="font-size:8px; color:#94a3b8;">/10g</span>
+          </div>
+          <div class="rate-input-row">
+            <span>₹</span>
+            <input type="number" id="platRateInput" class="rate-input" value="28500" oninput="saveCustomRates()" />
+          </div>
+          <div id="platConvOut" class="conv-out">0.00 g</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fuel Prices Section: HSD & Petrol (INR) -->
+    <div class="extra-box">
+      <div class="extra-header">
+        <span class="extra-title fuel-title">FUEL PRICES (₹ / LITRE)</span>
+        <button type="button" id="fuelModeBtn" class="mode-switch-btn" onclick="toggleFuelMode()">₹ → Litres</button>
+      </div>
+      <div class="item-grid-2">
+        <!-- HSD (Diesel) -->
+        <div class="rate-card">
+          <div class="rate-card-top">
+            <span class="hsd-txt">HSD (Diesel)</span>
+            <span style="font-size:8px; color:#94a3b8;">/Litre</span>
+          </div>
+          <div class="rate-input-row">
+            <span>₹</span>
+            <input type="number" step="0.01" id="hsdRateInput" class="rate-input" value="95.65" oninput="saveCustomRates()" />
+          </div>
+          <div id="hsdConvOut" class="conv-out">0.00 L</div>
+        </div>
+
+        <!-- Petrol -->
+        <div class="rate-card">
+          <div class="rate-card-top">
+            <span class="petrol-txt">Petrol</span>
+            <span style="font-size:8px; color:#94a3b8;">/Litre</span>
+          </div>
+          <div class="rate-input-row">
+            <span>₹</span>
+            <input type="number" step="0.01" id="petrolRateInput" class="rate-input" value="107.41" oninput="saveCustomRates()" />
+          </div>
+          <div id="petrolConvOut" class="conv-out">0.00 L</div>
+        </div>
+      </div>
+      <div class="note-hint">* Tap any ₹ rate box to edit & auto-save local price</div>
+    </div>
   </div>
 
   <script>
     var currentExpr = '';
     var selectedCurrency = 'USD';
     var isInrToForeign = true;
+    var isInrToMetalWeight = true;
+    var isInrToFuelLitres = true;
 
     var inrPerUnit = {
       USD: 84.50,
@@ -406,6 +588,31 @@
       SGD: 'S$'
     };
 
+    function loadSavedRates() {
+      try {
+        var saved = JSON.parse(localStorage.getItem('calc_custom_rates_v1') || '{}');
+        if (saved.gold) document.getElementById('goldRateInput').value = saved.gold;
+        if (saved.silver) document.getElementById('silverRateInput').value = saved.silver;
+        if (saved.plat) document.getElementById('platRateInput').value = saved.plat;
+        if (saved.hsd) document.getElementById('hsdRateInput').value = saved.hsd;
+        if (saved.petrol) document.getElementById('petrolRateInput').value = saved.petrol;
+      } catch (e) {}
+    }
+
+    function saveCustomRates() {
+      try {
+        var data = {
+          gold: document.getElementById('goldRateInput').value,
+          silver: document.getElementById('silverRateInput').value,
+          plat: document.getElementById('platRateInput').value,
+          hsd: document.getElementById('hsdRateInput').value,
+          petrol: document.getElementById('petrolRateInput').value
+        };
+        localStorage.setItem('calc_custom_rates_v1', JSON.stringify(data));
+      } catch (e) {}
+      refreshAllConversions();
+    }
+
     function fetchLiveRates() {
       fetch('https://open.er-api.com/v6/latest/INR')
         .then(function(res) { return res.json(); })
@@ -419,7 +626,7 @@
               }
             });
             document.getElementById('rateStatusTag').textContent = 'Rates: Live';
-            refreshFxPreview();
+            refreshAllConversions();
           }
         })
         .catch(function() {
@@ -432,7 +639,7 @@
       document.getElementById('exprLine').textContent = currentExpr
         .replace(/\*/g, '×')
         .replace(/\//g, '÷');
-      refreshFxPreview();
+      refreshAllConversions();
     }
 
     function appendNum(num) {
@@ -464,7 +671,7 @@
       currentExpr = '';
       updateDisplay('0');
       resetGSTBox();
-      refreshFxPreview();
+      refreshAllConversions();
     }
 
     function resetGSTBox() {
@@ -494,7 +701,7 @@
         .replace(/\//g, '÷') + ' =';
       currentExpr = String(result);
       document.getElementById('mainNum').textContent = currentExpr;
-      refreshFxPreview();
+      refreshAllConversions();
     }
 
     function calcGST(rate, isAdd) {
@@ -523,32 +730,74 @@
 
       currentExpr = finalTotal.toFixed(2);
       document.getElementById('mainNum').textContent = currentExpr;
-      refreshFxPreview();
+      refreshAllConversions();
     }
 
     function toggleFxDirection() {
       isInrToForeign = !isInrToForeign;
       document.getElementById('fxDirBtn').textContent = isInrToForeign ? 'INR → FX' : 'FX → INR';
-      refreshFxPreview();
+      refreshAllConversions();
     }
 
-    function refreshFxPreview() {
+    function toggleMetalMode() {
+      isInrToMetalWeight = !isInrToMetalWeight;
+      document.getElementById('metalModeBtn').textContent = isInrToMetalWeight ? '₹ → Weight' : 'Grams → ₹';
+      refreshAllConversions();
+    }
+
+    function toggleFuelMode() {
+      isInrToFuelLitres = !isInrToFuelLitres;
+      document.getElementById('fuelModeBtn').textContent = isInrToFuelLitres ? '₹ → Litres' : 'Litres → ₹';
+      refreshAllConversions();
+    }
+
+    function refreshAllConversions() {
       var amt = currentExpr ? safeEval(currentExpr) : 0;
+
+      // 1. Foreign Currency
       var rate = inrPerUnit[selectedCurrency] || 1;
       var sym = currencySymbols[selectedCurrency] || selectedCurrency;
-
       document.getElementById('fxRateUsed').textContent = '1 ' + selectedCurrency + ' = ₹ ' + rate.toFixed(2);
 
       if (isInrToForeign) {
         document.getElementById('fxDirectionText').textContent = 'INR→' + selectedCurrency;
         document.getElementById('fxInputAmt').textContent = '₹ ' + amt.toFixed(2);
-        var converted = amt / rate;
-        document.getElementById('fxResultAmt').textContent = sym + ' ' + converted.toFixed(2);
+        document.getElementById('fxResultAmt').textContent = sym + ' ' + (amt / rate).toFixed(2);
       } else {
         document.getElementById('fxDirectionText').textContent = selectedCurrency + '→INR';
         document.getElementById('fxInputAmt').textContent = sym + ' ' + amt.toFixed(2);
-        var inrVal = amt * rate;
-        document.getElementById('fxResultAmt').textContent = '₹ ' + inrVal.toFixed(2);
+        document.getElementById('fxResultAmt').textContent = '₹ ' + (amt * rate).toFixed(2);
+      }
+
+      // 2. Metals (Gold /10g, Silver /1000g, Platinum /10g)
+      var gold10g = parseFloat(document.getElementById('goldRateInput').value) || 0;
+      var silver1kg = parseFloat(document.getElementById('silverRateInput').value) || 0;
+      var plat10g = parseFloat(document.getElementById('platRateInput').value) || 0;
+
+      var goldPerG = gold10g / 10;
+      var silverPerG = silver1kg / 1000;
+      var platPerG = plat10g / 10;
+
+      if (isInrToMetalWeight) {
+        document.getElementById('goldConvOut').textContent = goldPerG > 0 ? (amt / goldPerG).toFixed(2) + ' g' : '0.00 g';
+        document.getElementById('silverConvOut').textContent = silverPerG > 0 ? (amt / silverPerG).toFixed(2) + ' g' : '0.00 g';
+        document.getElementById('platConvOut').textContent = platPerG > 0 ? (amt / platPerG).toFixed(2) + ' g' : '0.00 g';
+      } else {
+        document.getElementById('goldConvOut').textContent = '₹ ' + (amt * goldPerG).toFixed(0);
+        document.getElementById('silverConvOut').textContent = '₹ ' + (amt * silverPerG).toFixed(0);
+        document.getElementById('platConvOut').textContent = '₹ ' + (amt * platPerG).toFixed(0);
+      }
+
+      // 3. Fuel (HSD & Petrol per Litre)
+      var hsdRate = parseFloat(document.getElementById('hsdRateInput').value) || 0;
+      var petrolRate = parseFloat(document.getElementById('petrolRateInput').value) || 0;
+
+      if (isInrToFuelLitres) {
+        document.getElementById('hsdConvOut').textContent = hsdRate > 0 ? (amt / hsdRate).toFixed(2) + ' L' : '0.00 L';
+        document.getElementById('petrolConvOut').textContent = petrolRate > 0 ? (amt / petrolRate).toFixed(2) + ' L' : '0.00 L';
+      } else {
+        document.getElementById('hsdConvOut').textContent = '₹ ' + (amt * hsdRate).toFixed(2);
+        document.getElementById('petrolConvOut').textContent = '₹ ' + (amt * petrolRate).toFixed(2);
       }
     }
 
@@ -558,11 +807,12 @@
         var btn = document.getElementById('btn' + c);
         if (btn) btn.classList.toggle('active', c === code);
       });
-      refreshFxPreview();
+      refreshAllConversions();
     }
 
+    loadSavedRates();
     fetchLiveRates();
-    refreshFxPreview();
+    refreshAllConversions();
   </script>
 </body>
 </html>
