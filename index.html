@@ -39,12 +39,12 @@
       min-height: calc(100dvh - 12px);
       background: #1e293b;
       border-radius: 16px;
-      padding: 9px;
+      padding: 8px 9px;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
       border: 1px solid #334155;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
     }
 
     /* Header */
@@ -58,7 +58,7 @@
       flex-shrink: 0;
     }
     .app-name {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: bold;
       color: #38bdf8;
       margin: 0;
@@ -74,63 +74,63 @@
       border: 1px solid #eab308;
       background: #facc15;
       color: #111827;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: bold;
       cursor: pointer;
     }
     .mode-tag {
-      font-size: 10px;
+      font-size: 9.5px;
       background: #0f172a;
       color: #94a3b8;
-      padding: 3px 8px;
+      padding: 3px 7px;
       border-radius: 12px;
       border: 1px solid #334155;
     }
 
-    /* 1. Calculator Display */
+    /* 1. Calculator Display (Slightly moved up & slightly compact) */
     .display-box {
       background: #0f172a;
-      border-radius: 12px;
-      padding: 8px 12px;
+      border-radius: 11px;
+      padding: 6px 11px;
       border: 1px solid #334155;
       text-align: right;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      min-height: 64px;
+      min-height: 54px;
       flex-shrink: 0;
     }
     .expr-line {
-      font-size: 11.5px;
+      font-size: 11px;
       color: #94a3b8;
-      min-height: 14px;
-      line-height: 1.2;
-      word-break: break-all;
-    }
-    .main-num {
-      font-size: 27px;
-      font-weight: bold;
-      color: #ffffff;
-      margin-top: 2px;
+      min-height: 13px;
       line-height: 1.15;
       word-break: break-all;
     }
+    .main-num {
+      font-size: 24px;
+      font-weight: bold;
+      color: #ffffff;
+      margin-top: 1px;
+      line-height: 1.1;
+      word-break: break-all;
+    }
 
-    /* 1. Calculator Keypad */
+    /* 1. Calculator Keypad (Slightly more compact) */
     .num-panel {
-      flex: 1;
+      flex: 0.85;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       grid-template-rows: repeat(5, 1fr);
-      gap: 5px;
-      min-height: 0;
+      gap: 4px;
+      min-height: 185px;
     }
     .key-btn {
       width: 100%;
       height: 100%;
       border: none;
-      border-radius: 10px;
-      font-size: 16px;
+      border-radius: 9px;
+      font-size: 14.5px;
       font-weight: bold;
       cursor: pointer;
       background: #334155;
@@ -148,7 +148,7 @@
       color: #ffffff;
     }
     .key-disc {
-      font-size: 12px;
+      font-size: 11px;
       background: #d97706;
       color: #ffffff;
     }
@@ -162,55 +162,70 @@
       grid-column: span 2;
     }
 
-    /* 2. GST Section (Below Calculator) */
+    /* 2. GST Section (Slightly enlarged, + row & - row) */
     .gst-section {
+      flex: 0.42;
       background: #0f172a;
       border-radius: 12px;
-      padding: 7px 8px;
-      border: 1px solid #334155;
+      padding: 8px 9px;
+      border: 1px solid #475569;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
       gap: 6px;
-      flex-shrink: 0;
+      min-height: 118px;
     }
     .section-top-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 6px;
+      flex-shrink: 0;
     }
     .gst-title {
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: bold;
       color: #facc15;
       letter-spacing: 0.3px;
     }
     .gst-clear-btn {
-      padding: 3px 8px;
+      padding: 4px 9px;
       border-radius: 6px;
       border: 1px solid #475569;
       background: #1e293b;
       color: #e2e8f0;
-      font-size: 9.5px;
+      font-size: 10px;
       font-weight: bold;
       cursor: pointer;
     }
     .gst-body-grid {
+      flex: 1;
       display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: 7px;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 8px;
       align-items: stretch;
+      min-height: 0;
     }
-    .gst-buttons-grid {
+    .gst-rows-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      height: 100%;
+    }
+    .gst-row-plus, .gst-row-minus {
+      flex: 1;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
+      gap: 5px;
+      min-height: 0;
     }
     .gst-btn {
-      padding: 7px 2px;
+      width: 100%;
+      height: 100%;
+      padding: 6px 2px;
       border: none;
-      border-radius: 7px;
-      font-size: 10.5px;
+      border-radius: 8px;
+      font-size: 11.5px;
       font-weight: bold;
       cursor: pointer;
       display: flex;
@@ -229,14 +244,14 @@
     }
     .gst-summary {
       background: #1e293b;
-      border-radius: 9px;
-      padding: 6px 8px;
-      border: 1px dashed #475569;
-      font-size: 10.5px;
+      border-radius: 10px;
+      padding: 7px 9px;
+      border: 1px dashed #64748b;
+      font-size: 11.5px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 2px;
+      gap: 3px;
     }
     .summary-line {
       display: flex;
@@ -246,11 +261,11 @@
     }
     .summary-line.total-line {
       margin-top: 2px;
-      padding-top: 3px;
+      padding-top: 4px;
       border-top: 1px solid #334155;
       font-weight: bold;
       color: #4ade80;
-      font-size: 11.5px;
+      font-size: 12.5px;
     }
 
     /* 3. Currency Section (Below GST) */
@@ -261,7 +276,7 @@
       border: 1px solid #334155;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
     }
     .fx-title {
@@ -287,7 +302,7 @@
     }
     .fx-btn {
       width: 100%;
-      padding: 6px 2px;
+      padding: 5px 2px;
       border-radius: 7px;
       border: 1px solid #334155;
       background: #1e293b;
@@ -317,9 +332,9 @@
     .fx-summary-bar {
       background: #1e293b;
       border-radius: 9px;
-      padding: 6px 8px;
+      padding: 5px 8px;
       border: 1px dashed #475569;
-      font-size: 10.5px;
+      font-size: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -330,7 +345,7 @@
       flex-direction: column;
       gap: 1px;
       color: #cbd5e1;
-      font-size: 10px;
+      font-size: 9.5px;
     }
     .fx-result-box {
       text-align: right;
@@ -339,11 +354,11 @@
       gap: 1px;
     }
     .fx-result-lbl {
-      font-size: 9px;
+      font-size: 8.5px;
       color: #94a3b8;
     }
     .fx-result-val {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: bold;
       color: #38bdf8;
     }
@@ -432,7 +447,7 @@
 </head>
 <body>
 
-  <!-- SCREEN 1: Calculator -> GST -> Currency -->
+  <!-- SCREEN 1: Calculator -> GST (+ row / - row) -> Currency -->
   <div id="calcScreen" class="calc-app">
     <div class="top-bar">
       <h1 class="app-name">Smart GST & INR Calc</h1>
@@ -474,23 +489,26 @@
       <button type="button" class="key-btn key-eq" onclick="calculateResult()">=</button>
     </div>
 
-    <!-- 2. GST Calculation Section -->
+    <!-- 2. GST Calculation Section (Plus Row & Minus Row) -->
     <div class="gst-section">
       <div class="section-top-row">
         <span class="gst-title">GST CALCULATION</span>
         <button type="button" class="gst-clear-btn" onclick="resetGSTBox()">Clear GST</button>
       </div>
       <div class="gst-body-grid">
-        <div class="gst-buttons-grid">
-          <button type="button" class="gst-btn gst-add" onclick="calcGST(3, true)">+3%</button>
-          <button type="button" class="gst-btn gst-sub" onclick="calcGST(3, false)">-3%</button>
-          <button type="button" class="gst-btn gst-add" onclick="calcGST(5, true)">+5%</button>
-          <button type="button" class="gst-btn gst-sub" onclick="calcGST(5, false)">-5%</button>
-
-          <button type="button" class="gst-btn gst-add" onclick="calcGST(18, true)">+18%</button>
-          <button type="button" class="gst-btn gst-sub" onclick="calcGST(18, false)">-18%</button>
-          <button type="button" class="gst-btn gst-add" onclick="calcGST(40, true)">+40%</button>
-          <button type="button" class="gst-btn gst-sub" onclick="calcGST(40, false)">-40%</button>
+        <div class="gst-rows-stack">
+          <div class="gst-row-plus">
+            <button type="button" class="gst-btn gst-add" onclick="calcGST(3, true)">+3%</button>
+            <button type="button" class="gst-btn gst-add" onclick="calcGST(5, true)">+5%</button>
+            <button type="button" class="gst-btn gst-add" onclick="calcGST(18, true)">+18%</button>
+            <button type="button" class="gst-btn gst-add" onclick="calcGST(40, true)">+40%</button>
+          </div>
+          <div class="gst-row-minus">
+            <button type="button" class="gst-btn gst-sub" onclick="calcGST(3, false)">-3%</button>
+            <button type="button" class="gst-btn gst-sub" onclick="calcGST(5, false)">-5%</button>
+            <button type="button" class="gst-btn gst-sub" onclick="calcGST(18, false)">-18%</button>
+            <button type="button" class="gst-btn gst-sub" onclick="calcGST(40, false)">-40%</button>
+          </div>
         </div>
 
         <div class="gst-summary">
