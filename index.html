@@ -339,7 +339,7 @@
     <div class="top-bar">
       <h1 class="app-name">Smart GST & INR Calc</h1>
       <div class="header-right">
-        <button type="button" id="openRatesBtn" class="nav-screen-btn">Market Rates</button>
+        <button type="button" id="openRatesBtn" class="nav-screen-btn">Gold & HSD Prices</button>
         <span id="rateStatusTag" class="mode-tag">Syncing...</span>
       </div>
     </div>
@@ -456,10 +456,10 @@
     </div>
   </div>
 
-  <!-- SCREEN 2: Watch-Only Market Prices (No Keyboard, No 0.00 Calculation) -->
+  <!-- SCREEN 2: Gold, Silver, Platinum & Crude Watch Screen -->
   <div id="ratesScreen" class="calc-app hidden">
     <div class="top-bar">
-      <h1 class="app-name">Market Prices (Watch)</h1>
+      <h1 class="app-name">Gold & HSD Prices</h1>
       <button type="button" id="backToCalcBtn" class="nav-screen-btn">← Back to Calc</button>
     </div>
 
@@ -573,7 +573,6 @@
 
     var TROY_OUNCE_GRAMS = 31.1034768;
 
-    // Baseline market prices
     var MARKET = {
       bomGold22: 11860.00,
       bomGold24: 12938.00,
@@ -698,7 +697,7 @@
         refreshFxPreview();
         document.getElementById('rateStatusTag').textContent = updatedMetal ? 'Auto: Live' : 'Auto: Refreshed';
         document.getElementById('syncNoteText').textContent =
-          (updatedMetal ? 'Live prices updated on refresh' : 'Refreshed with latest baseline') + ' • Watch-only';
+          (updatedMetal ? 'Live prices updated on refresh' : 'Refreshed with baseline') + ' • Watch-only';
       });
     }
 
