@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="google" content="notranslate" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>GST, FX, Metals & Fuel Calculator</title>
+  <title>GST & Currency Calculator</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#0f172a" />
   <style>
@@ -19,8 +19,10 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       overflow-x: hidden;
     }
+    .hidden { display: none !important; }
 
     .calc-app {
       width: 100%;
@@ -37,6 +39,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 6px;
       margin-bottom: 5px;
       padding-bottom: 4px;
       border-bottom: 1px solid #334155;
@@ -46,6 +49,21 @@
       font-weight: bold;
       color: #38bdf8;
       margin: 0;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .nav-screen-btn {
+      padding: 3px 8px;
+      border-radius: 7px;
+      border: 1px solid #eab308;
+      background: #facc15;
+      color: #111827;
+      font-size: 10px;
+      font-weight: bold;
+      cursor: pointer;
     }
     .mode-tag {
       font-size: 9px;
@@ -123,7 +141,6 @@
       user-select: none;
     }
 
-    /* Left GST & Right FX Panels */
     .gst-panel, .fx-panel {
       background: #0f172a;
       border-radius: 10px;
@@ -252,22 +269,22 @@
       grid-column: span 2;
     }
 
-    /* Bottom Sections: Metals & Fuel */
+    /* Second Screen: Metals & Fuel */
     .extra-box {
       margin-top: 7px;
       background: #0f172a;
       border-radius: 10px;
-      padding: 7px 8px;
+      padding: 8px;
       border: 1px solid #334155;
     }
     .extra-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
     .extra-title {
-      font-size: 10px;
+      font-size: 11px;
       font-weight: bold;
       color: #facc15;
       letter-spacing: 0.3px;
@@ -276,19 +293,14 @@
       color: #fb923c;
     }
     .mode-switch-btn {
-      padding: 3px 6px;
-      border-radius: 5px;
+      padding: 4px 8px;
+      border-radius: 6px;
       border: 1px solid #475569;
       background: #1e293b;
       color: #e2e8f0;
-      font-size: 9px;
+      font-size: 10px;
       font-weight: bold;
       cursor: pointer;
-    }
-    .item-grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 5px;
     }
     .item-grid-2 {
       display: grid;
@@ -299,19 +311,20 @@
       background: #1e293b;
       border: 1px solid #334155;
       border-radius: 8px;
-      padding: 6px;
+      padding: 7px;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
     }
     .rate-card-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: bold;
     }
-    .gold-txt { color: #fde047; }
+    .gold22-txt { color: #fde047; }
+    .gold24-txt { color: #facc15; }
     .silver-txt { color: #e2e8f0; }
     .plat-txt { color: #67e8f9; }
     .hsd-txt { color: #fdba74; }
@@ -320,43 +333,47 @@
     .rate-input-row {
       display: flex;
       align-items: center;
-      gap: 3px;
-      font-size: 9.5px;
+      gap: 4px;
+      font-size: 10px;
       color: #94a3b8;
     }
     .rate-input {
       width: 100%;
       background: #0f172a;
       border: 1px solid #475569;
-      border-radius: 4px;
+      border-radius: 5px;
       color: #ffffff;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: bold;
-      padding: 2px 4px;
+      padding: 3px 5px;
       text-align: right;
     }
     .conv-out {
-      font-size: 10px;
+      font-size: 11px;
       font-weight: bold;
       color: #4ade80;
       text-align: right;
       border-top: 1px dashed #334155;
-      padding-top: 2px;
+      padding-top: 3px;
     }
     .note-hint {
-      margin-top: 4px;
-      font-size: 8.5px;
-      color: #64748b;
+      margin-top: 5px;
+      font-size: 9px;
+      color: #94a3b8;
       text-align: right;
     }
   </style>
 </head>
 <body>
 
-  <div class="calc-app">
+  <!-- SCREEN 1: Main Calculator (GST + Numbers + Rupee Conversion) -->
+  <div id="calcScreen" class="calc-app">
     <div class="top-bar">
       <h1 class="app-name">Smart GST & INR Calc</h1>
-      <span id="rateStatusTag" class="mode-tag">Rates: Approx</span>
+      <div class="header-right">
+        <button type="button" id="openRatesBtn" class="nav-screen-btn">Rates & Fuel</button>
+        <span id="rateStatusTag" class="mode-tag">Rates: Approx</span>
+      </div>
     </div>
 
     <!-- Main Calculator Display -->
@@ -479,45 +496,71 @@
         </button>
       </div>
     </div>
+  </div>
 
-    <!-- Precious Metals Section: Gold, Silver, Platinum (INR) -->
+  <!-- SCREEN 2: Gold (22K, 24K), Silver 999, Platinum & Fuel Prices -->
+  <div id="ratesScreen" class="calc-app hidden">
+    <div class="top-bar">
+      <h1 class="app-name">Metals & Fuel Prices</h1>
+      <button type="button" id="backToCalcBtn" class="nav-screen-btn">← Back to Calc</button>
+    </div>
+
+    <div class="display-box">
+      <div class="expr-line">Current Calculator Value</div>
+      <div id="ratesScreenValue" class="main-num">₹ 0</div>
+    </div>
+
+    <!-- Precious Metals Section: Gold 22K, Gold 24K, Silver 999, Platinum -->
     <div class="extra-box">
       <div class="extra-header">
-        <span class="extra-title">PRECIOUS METALS (₹ INR)</span>
+        <span class="extra-title">GOLD (22K, 24K), SILVER 999 & PLATINUM</span>
         <button type="button" id="metalModeBtn" class="mode-switch-btn" onclick="toggleMetalMode()">₹ → Weight</button>
       </div>
-      <div class="item-grid-3">
-        <!-- Gold (per 10g) -->
+      <div class="item-grid-2">
+        <!-- Gold 22K (/10g) -->
         <div class="rate-card">
           <div class="rate-card-top">
-            <span class="gold-txt">Gold</span>
-            <span style="font-size:8px; color:#94a3b8;">/10g</span>
+            <span class="gold22-txt">Gold 22K</span>
+            <span style="font-size:9px; color:#94a3b8;">/10g</span>
           </div>
           <div class="rate-input-row">
             <span>₹</span>
-            <input type="number" id="goldRateInput" class="rate-input" value="78500" oninput="saveCustomRates()" />
+            <input type="number" id="gold22RateInput" class="rate-input" value="72000" oninput="saveCustomRates()" />
           </div>
-          <div id="goldConvOut" class="conv-out">0.00 g</div>
+          <div id="gold22ConvOut" class="conv-out">0.00 g</div>
         </div>
 
-        <!-- Silver (per 1kg) -->
+        <!-- Gold 24K (/10g) -->
         <div class="rate-card">
           <div class="rate-card-top">
-            <span class="silver-txt">Silver</span>
-            <span style="font-size:8px; color:#94a3b8;">/1kg</span>
+            <span class="gold24-txt">Gold 24K</span>
+            <span style="font-size:9px; color:#94a3b8;">/10g</span>
           </div>
           <div class="rate-input-row">
             <span>₹</span>
-            <input type="number" id="silverRateInput" class="rate-input" value="94000" oninput="saveCustomRates()" />
+            <input type="number" id="gold24RateInput" class="rate-input" value="78500" oninput="saveCustomRates()" />
           </div>
-          <div id="silverConvOut" class="conv-out">0.00 g</div>
+          <div id="gold24ConvOut" class="conv-out">0.00 g</div>
         </div>
 
-        <!-- Platinum (per 10g) -->
+        <!-- Silver 999 (/1kg) -->
+        <div class="rate-card">
+          <div class="rate-card-top">
+            <span class="silver-txt">Silver 999</span>
+            <span style="font-size:9px; color:#94a3b8;">/1kg</span>
+          </div>
+          <div class="rate-input-row">
+            <span>₹</span>
+            <input type="number" id="silver999RateInput" class="rate-input" value="94000" oninput="saveCustomRates()" />
+          </div>
+          <div id="silver999ConvOut" class="conv-out">0.00 g</div>
+        </div>
+
+        <!-- Platinum (/10g) -->
         <div class="rate-card">
           <div class="rate-card-top">
             <span class="plat-txt">Platinum</span>
-            <span style="font-size:8px; color:#94a3b8;">/10g</span>
+            <span style="font-size:9px; color:#94a3b8;">/10g</span>
           </div>
           <div class="rate-input-row">
             <span>₹</span>
@@ -528,7 +571,7 @@
       </div>
     </div>
 
-    <!-- Fuel Prices Section: HSD & Petrol (INR) -->
+    <!-- Fuel Prices Section: HSD & Petrol -->
     <div class="extra-box">
       <div class="extra-header">
         <span class="extra-title fuel-title">FUEL PRICES (₹ / LITRE)</span>
@@ -539,7 +582,7 @@
         <div class="rate-card">
           <div class="rate-card-top">
             <span class="hsd-txt">HSD (Diesel)</span>
-            <span style="font-size:8px; color:#94a3b8;">/Litre</span>
+            <span style="font-size:9px; color:#94a3b8;">/Litre</span>
           </div>
           <div class="rate-input-row">
             <span>₹</span>
@@ -552,7 +595,7 @@
         <div class="rate-card">
           <div class="rate-card-top">
             <span class="petrol-txt">Petrol</span>
-            <span style="font-size:8px; color:#94a3b8;">/Litre</span>
+            <span style="font-size:9px; color:#94a3b8;">/Litre</span>
           </div>
           <div class="rate-input-row">
             <span>₹</span>
@@ -561,11 +604,14 @@
           <div id="petrolConvOut" class="conv-out">0.00 L</div>
         </div>
       </div>
-      <div class="note-hint">* Tap any ₹ rate box to edit & auto-save local price</div>
+      <div class="note-hint">* Edit any ₹ rate to save & auto-convert</div>
     </div>
   </div>
 
   <script>
+    var calcScreen = document.getElementById('calcScreen');
+    var ratesScreen = document.getElementById('ratesScreen');
+
     var currentExpr = '';
     var selectedCurrency = 'USD';
     var isInrToForeign = true;
@@ -588,11 +634,27 @@
       SGD: 'S$'
     };
 
+    function openRatesScreen() {
+      calcScreen.classList.add('hidden');
+      ratesScreen.classList.remove('hidden');
+      refreshAllConversions();
+    }
+
+    function openCalcScreen() {
+      ratesScreen.classList.add('hidden');
+      calcScreen.classList.remove('hidden');
+      refreshAllConversions();
+    }
+
+    document.getElementById('openRatesBtn').addEventListener('click', openRatesScreen);
+    document.getElementById('backToCalcBtn').addEventListener('click', openCalcScreen);
+
     function loadSavedRates() {
       try {
-        var saved = JSON.parse(localStorage.getItem('calc_custom_rates_v1') || '{}');
-        if (saved.gold) document.getElementById('goldRateInput').value = saved.gold;
-        if (saved.silver) document.getElementById('silverRateInput').value = saved.silver;
+        var saved = JSON.parse(localStorage.getItem('calc_custom_rates_v2') || '{}');
+        if (saved.gold22) document.getElementById('gold22RateInput').value = saved.gold22;
+        if (saved.gold24) document.getElementById('gold24RateInput').value = saved.gold24;
+        if (saved.silver999) document.getElementById('silver999RateInput').value = saved.silver999;
         if (saved.plat) document.getElementById('platRateInput').value = saved.plat;
         if (saved.hsd) document.getElementById('hsdRateInput').value = saved.hsd;
         if (saved.petrol) document.getElementById('petrolRateInput').value = saved.petrol;
@@ -602,13 +664,14 @@
     function saveCustomRates() {
       try {
         var data = {
-          gold: document.getElementById('goldRateInput').value,
-          silver: document.getElementById('silverRateInput').value,
+          gold22: document.getElementById('gold22RateInput').value,
+          gold24: document.getElementById('gold24RateInput').value,
+          silver999: document.getElementById('silver999RateInput').value,
           plat: document.getElementById('platRateInput').value,
           hsd: document.getElementById('hsdRateInput').value,
           petrol: document.getElementById('petrolRateInput').value
         };
-        localStorage.setItem('calc_custom_rates_v1', JSON.stringify(data));
+        localStorage.setItem('calc_custom_rates_v2', JSON.stringify(data));
       } catch (e) {}
       refreshAllConversions();
     }
@@ -753,6 +816,7 @@
 
     function refreshAllConversions() {
       var amt = currentExpr ? safeEval(currentExpr) : 0;
+      document.getElementById('ratesScreenValue').textContent = '₹ ' + amt.toFixed(2);
 
       // 1. Foreign Currency
       var rate = inrPerUnit[selectedCurrency] || 1;
@@ -769,22 +833,26 @@
         document.getElementById('fxResultAmt').textContent = '₹ ' + (amt * rate).toFixed(2);
       }
 
-      // 2. Metals (Gold /10g, Silver /1000g, Platinum /10g)
-      var gold10g = parseFloat(document.getElementById('goldRateInput').value) || 0;
-      var silver1kg = parseFloat(document.getElementById('silverRateInput').value) || 0;
+      // 2. Metals (Gold 22K /10g, Gold 24K /10g, Silver 999 /1000g, Platinum /10g)
+      var gold22_10g = parseFloat(document.getElementById('gold22RateInput').value) || 0;
+      var gold24_10g = parseFloat(document.getElementById('gold24RateInput').value) || 0;
+      var silver999_1kg = parseFloat(document.getElementById('silver999RateInput').value) || 0;
       var plat10g = parseFloat(document.getElementById('platRateInput').value) || 0;
 
-      var goldPerG = gold10g / 10;
-      var silverPerG = silver1kg / 1000;
+      var gold22PerG = gold22_10g / 10;
+      var gold24PerG = gold24_10g / 10;
+      var silver999PerG = silver999_1kg / 1000;
       var platPerG = plat10g / 10;
 
       if (isInrToMetalWeight) {
-        document.getElementById('goldConvOut').textContent = goldPerG > 0 ? (amt / goldPerG).toFixed(2) + ' g' : '0.00 g';
-        document.getElementById('silverConvOut').textContent = silverPerG > 0 ? (amt / silverPerG).toFixed(2) + ' g' : '0.00 g';
+        document.getElementById('gold22ConvOut').textContent = gold22PerG > 0 ? (amt / gold22PerG).toFixed(2) + ' g' : '0.00 g';
+        document.getElementById('gold24ConvOut').textContent = gold24PerG > 0 ? (amt / gold24PerG).toFixed(2) + ' g' : '0.00 g';
+        document.getElementById('silver999ConvOut').textContent = silver999PerG > 0 ? (amt / silver999PerG).toFixed(2) + ' g' : '0.00 g';
         document.getElementById('platConvOut').textContent = platPerG > 0 ? (amt / platPerG).toFixed(2) + ' g' : '0.00 g';
       } else {
-        document.getElementById('goldConvOut').textContent = '₹ ' + (amt * goldPerG).toFixed(0);
-        document.getElementById('silverConvOut').textContent = '₹ ' + (amt * silverPerG).toFixed(0);
+        document.getElementById('gold22ConvOut').textContent = '₹ ' + (amt * gold22PerG).toFixed(0);
+        document.getElementById('gold24ConvOut').textContent = '₹ ' + (amt * gold24PerG).toFixed(0);
+        document.getElementById('silver999ConvOut').textContent = '₹ ' + (amt * silver999PerG).toFixed(0);
         document.getElementById('platConvOut').textContent = '₹ ' + (amt * platPerG).toFixed(0);
       }
 
