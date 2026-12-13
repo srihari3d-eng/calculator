@@ -8,7 +8,14 @@
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#0f172a" />
   <style>
-    * { box-sizing: border-box; user-select: none; }
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
     html, body {
       margin: 0;
       padding: 0;
@@ -39,7 +46,7 @@
       min-height: calc(100dvh - 12px);
       background: #1e293b;
       border-radius: 16px;
-      padding: 8px 9px;
+      padding: 8px;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
       border: 1px solid #334155;
       display: flex;
@@ -58,8 +65,8 @@
       flex-shrink: 0;
     }
     .app-name {
-      font-size: 14px;
-      font-weight: bold;
+      font-size: 15px;
+      font-weight: 900;
       color: #38bdf8;
       margin: 0;
     }
@@ -69,22 +76,23 @@
       gap: 6px;
     }
     .nav-screen-btn {
-      padding: 5px 11px;
+      padding: 6px 12px;
       border-radius: 8px;
       border: 1px solid #eab308;
       background: #facc15;
       color: #111827;
-      font-size: 11px;
-      font-weight: bold;
+      font-size: 13px;
+      font-weight: 900;
       cursor: pointer;
     }
     .mode-tag {
-      font-size: 10px;
+      font-size: 11px;
       background: #0f172a;
-      color: #94a3b8;
-      padding: 3px 8px;
+      color: #cbd5e1;
+      padding: 4px 8px;
       border-radius: 12px;
       border: 1px solid #334155;
+      font-weight: bold;
     }
 
     /* 1. Calculator Display */
@@ -97,33 +105,33 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      min-height: 56px;
+      min-height: 58px;
       flex-shrink: 0;
     }
     .expr-line {
-      font-size: 12px;
+      font-size: 13px;
       color: #94a3b8;
-      min-height: 14px;
+      min-height: 15px;
       line-height: 1.15;
       word-break: break-all;
     }
     .main-num {
-      font-size: 26px;
-      font-weight: bold;
+      font-size: 28px;
+      font-weight: 900;
       color: #ffffff;
       margin-top: 1px;
       line-height: 1.15;
       word-break: break-all;
     }
 
-    /* 1. Calculator Keypad (Full button & big bold symbols) */
+    /* 1. Calculator Keypad - Large Bold Symbols Filling Each Button */
     .num-panel {
-      flex: 0.9;
+      flex: 0.92;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       grid-template-rows: repeat(5, 1fr);
       gap: 5px;
-      min-height: 195px;
+      min-height: 205px;
     }
     .key-btn {
       width: 100%;
@@ -131,7 +139,8 @@
       padding: 0;
       border: none;
       border-radius: 10px;
-      font-size: 19px;
+      font-size: 24px;
+      line-height: 1;
       font-weight: 900;
       cursor: pointer;
       background: #334155;
@@ -145,40 +154,44 @@
       transform: scale(0.96);
     }
     .key-op {
-      font-size: 21px;
+      font-size: 26px;
+      line-height: 1;
       background: #0284c7;
       color: #ffffff;
     }
     .key-disc {
-      font-size: 13px;
-      letter-spacing: 0.4px;
+      font-size: 16px;
+      line-height: 1;
+      letter-spacing: 0.5px;
       background: #d97706;
       color: #ffffff;
     }
     .key-clear {
-      font-size: 16px;
+      font-size: 20px;
+      line-height: 1;
       background: #dc2626;
       color: #ffffff;
     }
     .key-eq {
-      font-size: 22px;
+      font-size: 28px;
+      line-height: 1;
       background: #16a34a;
       color: #ffffff;
       grid-column: span 2;
     }
 
-    /* 2. GST Section (Enlarged + row & - row with big bold text) */
+    /* 2. GST Section (+ row & - row) - Large Bold Labels */
     .gst-section {
       flex: 0.45;
       background: #0f172a;
       border-radius: 12px;
-      padding: 8px 9px;
+      padding: 8px;
       border: 1px solid #475569;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 6px;
-      min-height: 124px;
+      min-height: 126px;
     }
     .section-top-row {
       display: flex;
@@ -188,26 +201,26 @@
       flex-shrink: 0;
     }
     .gst-title {
-      font-size: 11.5px;
-      font-weight: bold;
+      font-size: 13px;
+      font-weight: 900;
       color: #facc15;
       letter-spacing: 0.3px;
     }
     .gst-clear-btn {
-      padding: 4px 10px;
+      padding: 5px 10px;
       border-radius: 7px;
       border: 1px solid #475569;
       background: #1e293b;
-      color: #e2e8f0;
-      font-size: 10.5px;
-      font-weight: bold;
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: 900;
       cursor: pointer;
     }
     .gst-body-grid {
       flex: 1;
       display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 8px;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 7px;
       align-items: stretch;
       min-height: 0;
     }
@@ -227,10 +240,11 @@
     .gst-btn {
       width: 100%;
       height: 100%;
-      padding: 4px 2px;
+      padding: 2px;
       border: none;
       border-radius: 8px;
-      font-size: 13.5px;
+      font-size: 16px;
+      line-height: 1;
       font-weight: 900;
       cursor: pointer;
       display: flex;
@@ -252,7 +266,8 @@
       border-radius: 10px;
       padding: 7px 9px;
       border: 1px dashed #64748b;
-      font-size: 11.5px;
+      font-size: 12px;
+      font-weight: bold;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -261,19 +276,19 @@
     .summary-line {
       display: flex;
       justify-content: space-between;
-      color: #cbd5e1;
+      color: #e2e8f0;
       gap: 4px;
     }
     .summary-line.total-line {
       margin-top: 2px;
       padding-top: 4px;
       border-top: 1px solid #334155;
-      font-weight: bold;
+      font-weight: 900;
       color: #4ade80;
-      font-size: 13px;
+      font-size: 14px;
     }
 
-    /* 3. Currency Section (Full big currency buttons) */
+    /* 3. Currency Section - Large Bold Buttons */
     .fx-section {
       background: #0f172a;
       border-radius: 12px;
@@ -285,19 +300,19 @@
       flex-shrink: 0;
     }
     .fx-title {
-      font-size: 11.5px;
-      font-weight: bold;
+      font-size: 13px;
+      font-weight: 900;
       color: #38bdf8;
       letter-spacing: 0.3px;
     }
     .fx-dir-btn {
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 7px;
       border: 1px solid #0284c7;
       background: #0c4a6e;
       color: #e0f2fe;
-      font-size: 10.5px;
-      font-weight: bold;
+      font-size: 12px;
+      font-weight: 900;
       cursor: pointer;
     }
     .fx-row-buttons {
@@ -307,12 +322,13 @@
     }
     .fx-btn {
       width: 100%;
-      padding: 8px 2px;
+      padding: 9px 2px;
       border-radius: 8px;
       border: 1px solid #334155;
       background: #1e293b;
       color: #f8fafc;
-      font-size: 12px;
+      font-size: 15px;
+      line-height: 1.1;
       font-weight: 900;
       cursor: pointer;
       display: flex;
@@ -327,19 +343,19 @@
       color: #ffffff;
     }
     .fx-rate-sub {
-      font-size: 9.5px;
-      color: #cbd5e1;
+      font-size: 11px;
+      color: #e2e8f0;
       font-weight: bold;
     }
     .fx-btn.active .fx-rate-sub {
-      color: #e0f2fe;
+      color: #ffffff;
     }
     .fx-summary-bar {
       background: #1e293b;
       border-radius: 9px;
       padding: 6px 9px;
       border: 1px dashed #475569;
-      font-size: 11px;
+      font-size: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -349,8 +365,9 @@
       display: flex;
       flex-direction: column;
       gap: 1px;
-      color: #cbd5e1;
-      font-size: 10.5px;
+      color: #e2e8f0;
+      font-size: 11.5px;
+      font-weight: bold;
     }
     .fx-result-box {
       text-align: right;
@@ -359,12 +376,13 @@
       gap: 1px;
     }
     .fx-result-lbl {
-      font-size: 9.5px;
+      font-size: 10.5px;
       color: #94a3b8;
+      font-weight: bold;
     }
     .fx-result-val {
-      font-size: 13px;
-      font-weight: bold;
+      font-size: 15px;
+      font-weight: 900;
       color: #38bdf8;
     }
 
@@ -384,7 +402,7 @@
       gap: 4px;
     }
     .loan-label {
-      font-size: 12px;
+      font-size: 13px;
       color: #cbd5e1;
       font-weight: bold;
     }
@@ -395,7 +413,7 @@
       border: 1px solid #475569;
       background: #1e293b;
       color: #ffffff;
-      font-size: 15px;
+      font-size: 16px;
       font-weight: bold;
       user-select: text;
     }
@@ -406,23 +424,23 @@
       margin-top: 4px;
     }
     .loan-calc-btn {
-      padding: 11px;
+      padding: 12px;
       border-radius: 8px;
       border: none;
       background: #16a34a;
       color: #ffffff;
-      font-size: 13px;
-      font-weight: bold;
+      font-size: 14px;
+      font-weight: 900;
       cursor: pointer;
     }
     .loan-reset-btn {
-      padding: 11px;
+      padding: 12px;
       border-radius: 8px;
       border: 1px solid #475569;
       background: #334155;
       color: #f8fafc;
-      font-size: 13px;
-      font-weight: bold;
+      font-size: 14px;
+      font-weight: 900;
       cursor: pointer;
     }
     .loan-result-card {
@@ -434,7 +452,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      font-size: 13px;
+      font-size: 14px;
     }
     .loan-res-row {
       display: flex;
@@ -442,8 +460,8 @@
       color: #cbd5e1;
     }
     .loan-emi-highlight {
-      font-size: 17px;
-      font-weight: bold;
+      font-size: 18px;
+      font-weight: 900;
       color: #4ade80;
       padding-top: 8px;
       border-top: 1px solid #1e293b;
@@ -897,7 +915,7 @@
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function() {
-        navigator.serviceWorker.register('./sw.js').catch(function() {});
+        navigator.serviceWorker.register('./sw.js?v=2').catch(function() {});
       });
     }
 
