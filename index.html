@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="google" content="notranslate" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>GST & Currency Calculator</title>
+  <title>GST, Currency & Loan Calculator</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#0f172a" />
   <style>
@@ -39,8 +39,8 @@
       justify-content: space-between;
       align-items: center;
       gap: 6px;
-      margin-bottom: 6px;
-      padding-bottom: 5px;
+      margin-bottom: 5px;
+      padding-bottom: 4px;
       border-bottom: 1px solid #334155;
     }
     .app-name {
@@ -240,7 +240,7 @@
       padding: 11px 1px;
       border: none;
       border-radius: 8px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: bold;
       cursor: pointer;
       background: #334155;
@@ -249,6 +249,12 @@
     }
     .key-op {
       background: #0284c7;
+      color: #ffffff;
+    }
+    .key-disc {
+      padding: 6px 1px;
+      font-size: 10px;
+      background: #d97706;
       color: #ffffff;
     }
     .key-clear {
@@ -261,86 +267,97 @@
       grid-column: span 2;
     }
 
-    /* Second Screen: Watch-Only Market Prices */
-    .watch-box {
-      margin-top: 6px;
+    /* Loan Calculator Screen */
+    .loan-box {
       background: #0f172a;
       border-radius: 10px;
-      padding: 8px;
+      padding: 10px;
       border: 1px solid #334155;
-    }
-    .watch-title {
-      font-size: 10.5px;
-      font-weight: bold;
-      color: #facc15;
-      letter-spacing: 0.3px;
-      margin-bottom: 6px;
-      display: block;
-    }
-    .dubai-title { color: #34d399; }
-    .crude-title { color: #38bdf8; }
-    .item-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
-    }
-    .price-card {
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 8px;
-      padding: 8px 9px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 8px;
     }
-    .price-card-top {
+    .loan-field {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .loan-label {
       font-size: 11px;
+      color: #cbd5e1;
       font-weight: bold;
     }
-    .unit-tag {
-      font-size: 9px;
-      color: #94a3b8;
-      font-weight: normal;
-    }
-    .gold22-txt { color: #fde047; }
-    .gold24-txt { color: #facc15; }
-    .silver-txt { color: #e2e8f0; }
-    .plat-txt { color: #67e8f9; }
-    .brent-txt { color: #38bdf8; }
-    .wti-txt { color: #c4b5fd; }
-
-    .price-val-big {
+    .loan-input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #ffffff;
       font-size: 14px;
       font-weight: bold;
+      user-select: text;
+    }
+    .loan-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .loan-calc-btn {
+      padding: 9px;
+      border-radius: 8px;
+      border: none;
+      background: #16a34a;
       color: #ffffff;
-      text-align: right;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
     }
-    .dubai-val {
-      color: #6ee7b7;
+    .loan-reset-btn {
+      padding: 9px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #334155;
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
     }
-    .crude-val {
-      color: #7dd3fc;
+    .loan-result-card {
+      margin-top: 8px;
+      background: #0f172a;
+      border-radius: 10px;
+      padding: 10px;
+      border: 1px dashed #475569;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
     }
-    .lock-note {
-      margin-top: 6px;
-      font-size: 9px;
-      color: #94a3b8;
-      text-align: right;
+    .loan-res-row {
+      display: flex;
+      justify-content: space-between;
+      color: #cbd5e1;
+    }
+    .loan-emi-highlight {
+      font-size: 16px;
+      font-weight: bold;
+      color: #4ade80;
+      padding-top: 6px;
+      border-top: 1px solid #1e293b;
     }
   </style>
 </head>
 <body>
 
-  <!-- SCREEN 1: Main Calculator -->
+  <!-- SCREEN 1: Main Calculator (GST + Numbers + DISC + Rupee Conversion) -->
   <div id="calcScreen" class="calc-app">
     <div class="top-bar">
       <h1 class="app-name">Smart GST & INR Calc</h1>
       <div class="header-right">
-        <button type="button" id="openRatesBtn" class="nav-screen-btn">Gold & HSD Prices</button>
-        <span id="rateStatusTag" class="mode-tag">Syncing...</span>
+        <button type="button" id="openLoanBtn" class="nav-screen-btn">Loan Calc</button>
+        <span id="rateStatusTag" class="mode-tag">Rates: Approx</span>
       </div>
     </div>
 
@@ -406,7 +423,7 @@
       <div class="num-panel">
         <button type="button" class="key-btn key-clear" onclick="clearAll()">AC</button>
         <button type="button" class="key-btn key-op" onclick="backspace()">⌫</button>
-        <button type="button" class="key-btn key-op" onclick="appendOp('%')">%</button>
+        <button type="button" class="key-btn key-disc" onclick="applyDiscountMode()">DISC</button>
         <button type="button" class="key-btn key-op" onclick="appendOp('/')">÷</button>
 
         <button type="button" class="key-btn" onclick="appendNum('7')">7</button>
@@ -456,135 +473,65 @@
     </div>
   </div>
 
-  <!-- SCREEN 2: Gold, Silver, Platinum & Crude Watch Screen -->
-  <div id="ratesScreen" class="calc-app hidden">
+  <!-- SCREEN 2: Loan EMI Calculator -->
+  <div id="loanScreen" class="calc-app hidden">
     <div class="top-bar">
-      <h1 class="app-name">Gold & HSD Prices</h1>
+      <h1 class="app-name">Loan Calculator</h1>
       <button type="button" id="backToCalcBtn" class="nav-screen-btn">← Back to Calc</button>
     </div>
 
-    <!-- 1. Bombay Rates (INR) -->
-    <div class="watch-box" style="margin-top: 0;">
-      <span class="watch-title">BOMBAY RATES (₹ INR / 1g)</span>
-      <div class="item-grid-2">
-        <div class="price-card">
-          <div class="price-card-top">
-            <span class="gold22-txt">Gold 22K</span>
-            <span class="unit-tag">/1g</span>
-          </div>
-          <div id="bomGold22Price" class="price-val-big">₹ 11,860.00</div>
-        </div>
+    <div class="loan-box">
+      <div class="loan-field">
+        <label class="loan-label" for="loanAmountInput">Loan Amount (₹)</label>
+        <input type="number" id="loanAmountInput" class="loan-input" placeholder="e.g. 500000" oninput="calculateLoanEMI()" />
+      </div>
 
-        <div class="price-card">
-          <div class="price-card-top">
-            <span class="gold24-txt">Gold 24K</span>
-            <span class="unit-tag">/1g</span>
-          </div>
-          <div id="bomGold24Price" class="price-val-big">₹ 12,938.00</div>
-        </div>
+      <div class="loan-field">
+        <label class="loan-label" for="loanRateInput">Interest Rate (% per year)</label>
+        <input type="number" step="0.01" id="loanRateInput" class="loan-input" placeholder="e.g. 8.5" oninput="calculateLoanEMI()" />
+      </div>
 
-        <div class="price-card">
-          <div class="price-card-top">
-            <span class="silver-txt">Silver 999</span>
-            <span class="unit-tag">/1g</span>
-          </div>
-          <div id="bomSilverPrice" class="price-val-big">₹ 170.85</div>
-        </div>
+      <div class="loan-field">
+        <label class="loan-label" for="loanTenureInput">Tenure (Months)</label>
+        <input type="number" id="loanTenureInput" class="loan-input" placeholder="e.g. 36" oninput="calculateLoanEMI()" />
+      </div>
 
-        <div class="price-card">
-          <div class="price-card-top">
-            <span class="plat-txt">Platinum</span>
-            <span class="unit-tag">/1g</span>
-          </div>
-          <div id="bomPlatPrice" class="price-val-big">₹ 2,850.00</div>
-        </div>
+      <div class="loan-btn-row">
+        <button type="button" class="loan-calc-btn" onclick="calculateLoanEMI()">Calculate EMI</button>
+        <button type="button" class="loan-reset-btn" onclick="resetLoanInputs()">Clear</button>
       </div>
     </div>
 
-    <!-- 2. Dubai Rates (AED Dirhams) -->
-    <div class="watch-box">
-      <span class="watch-title dubai-title">DUBAI RATES (AED / 1g)</span>
-      <div class="item-grid-2">
-        <div class="price-card">
-          <div class="price-card-top">
-            <span class="gold22-txt">Gold 22K</span>
-            <span class="unit-tag">/1g</span>
-          </div>
-          <div id="dxbGold22Price" class="price-val-big dubai-val">AED 471.38</div>
-        </div>
-
-        <div class="price-card">
-          <div class="price-card-top">
-            <span class="gold24-txt">Gold 24K</span>
-            <span class="unit-tag">/1g</span>
-          </div>
-          <div id="dxbGold24Price" class="price-val-big dubai-val">AED 514.23</div>
-        </div>
-
-        <div class="price-card">
-          <div class="price-card-top">
-            <span class="silver-txt">Silver 999</span>
-            <span class="unit-tag">/1g</span>
-          </div>
-          <div id="dxbSilverPrice" class="price-val-big dubai-val">AED 6.79</div>
-        </div>
-
-        <div class="price-card">
-          <div class="price-card-top">
-            <span class="plat-txt">Platinum</span>
-            <span class="unit-tag">/1g</span>
-          </div>
-          <div id="dxbPlatPrice" class="price-val-big dubai-val">AED 113.28</div>
-        </div>
+    <div class="loan-result-card">
+      <div class="loan-res-row">
+        <span>Principal Amount:</span>
+        <span id="loanPrincipalOut">₹ 0.00</span>
       </div>
-    </div>
-
-    <!-- 3. International Crude Oil (Brent & WTI) -->
-    <div class="watch-box">
-      <span class="watch-title crude-title">INTERNATIONAL CRUDE OIL ($ USD / bbl)</span>
-      <div class="item-grid-2">
-        <div class="price-card">
-          <div class="price-card-top">
-            <span class="brent-txt">Brent Crude</span>
-            <span class="unit-tag">/bbl</span>
-          </div>
-          <div id="brentPriceText" class="price-val-big crude-val">$ 84.77</div>
-        </div>
-
-        <div class="price-card">
-          <div class="price-card-top">
-            <span class="wti-txt">WTI Crude</span>
-            <span class="unit-tag">/bbl</span>
-          </div>
-          <div id="wtiPriceText" class="price-val-big crude-val">$ 77.20</div>
-        </div>
+      <div class="loan-res-row">
+        <span>Total Interest:</span>
+        <span id="loanInterestOut">₹ 0.00</span>
       </div>
-      <div id="syncNoteText" class="lock-note">Watch-only • Auto-updates on refresh</div>
+      <div class="loan-res-row">
+        <span>Total Payable:</span>
+        <span id="loanTotalOut">₹ 0.00</span>
+      </div>
+      <div class="loan-res-row loan-emi-highlight">
+        <span>Monthly EMI:</span>
+        <span id="loanEmiOut">₹ 0.00</span>
+      </div>
     </div>
   </div>
 
   <script>
     var calcScreen = document.getElementById('calcScreen');
-    var ratesScreen = document.getElementById('ratesScreen');
+    var loanScreen = document.getElementById('loanScreen');
 
     var currentExpr = '';
     var selectedCurrency = 'USD';
     var isInrToForeign = true;
 
-    var TROY_OUNCE_GRAMS = 31.1034768;
-
-    var MARKET = {
-      bomGold22: 11860.00,
-      bomGold24: 12938.00,
-      bomSilver: 170.85,
-      bomPlat: 2850.00,
-      dxbGold22: 471.38,
-      dxbGold24: 514.23,
-      dxbSilver: 6.79,
-      dxbPlat: 113.28,
-      brent: 84.77,
-      wti: 77.20
-    };
+    var discountBaseAmt = null;
+    var isDiscountInput = false;
 
     var inrPerUnit = {
       USD: 92.40,
@@ -602,39 +549,66 @@
       SGD: 'S$'
     };
 
-    function openRatesScreen() {
+    function openLoanScreen() {
       calcScreen.classList.add('hidden');
-      ratesScreen.classList.remove('hidden');
-      renderWatchPrices();
+      loanScreen.classList.remove('hidden');
+      var curVal = currentExpr ? safeEval(currentExpr) : 0;
+      var amtInput = document.getElementById('loanAmountInput');
+      if (curVal > 0 && !amtInput.value) {
+        amtInput.value = curVal;
+      }
+      calculateLoanEMI();
     }
 
     function openCalcScreen() {
-      ratesScreen.classList.add('hidden');
+      loanScreen.classList.add('hidden');
       calcScreen.classList.remove('hidden');
     }
 
-    document.getElementById('openRatesBtn').addEventListener('click', openRatesScreen);
+    document.getElementById('openLoanBtn').addEventListener('click', openLoanScreen);
     document.getElementById('backToCalcBtn').addEventListener('click', openCalcScreen);
 
-    function renderWatchPrices() {
-      document.getElementById('bomGold22Price').textContent = '₹ ' + MARKET.bomGold22.toFixed(2);
-      document.getElementById('bomGold24Price').textContent = '₹ ' + MARKET.bomGold24.toFixed(2);
-      document.getElementById('bomSilverPrice').textContent = '₹ ' + MARKET.bomSilver.toFixed(2);
-      document.getElementById('bomPlatPrice').textContent = '₹ ' + MARKET.bomPlat.toFixed(2);
+    function calculateLoanEMI() {
+      var p = parseFloat(document.getElementById('loanAmountInput').value) || 0;
+      var annualRate = parseFloat(document.getElementById('loanRateInput').value) || 0;
+      var n = parseInt(document.getElementById('loanTenureInput').value, 10) || 0;
 
-      document.getElementById('dxbGold22Price').textContent = 'AED ' + MARKET.dxbGold22.toFixed(2);
-      document.getElementById('dxbGold24Price').textContent = 'AED ' + MARKET.dxbGold24.toFixed(2);
-      document.getElementById('dxbSilverPrice').textContent = 'AED ' + MARKET.dxbSilver.toFixed(2);
-      document.getElementById('dxbPlatPrice').textContent = 'AED ' + MARKET.dxbPlat.toFixed(2);
+      if (p <= 0 || n <= 0) {
+        document.getElementById('loanPrincipalOut').textContent = '₹ ' + p.toFixed(2);
+        document.getElementById('loanInterestOut').textContent = '₹ 0.00';
+        document.getElementById('loanTotalOut').textContent = '₹ 0.00';
+        document.getElementById('loanEmiOut').textContent = '₹ 0.00';
+        return;
+      }
 
-      document.getElementById('brentPriceText').textContent = '$ ' + MARKET.brent.toFixed(2);
-      document.getElementById('wtiPriceText').textContent = '$ ' + MARKET.wti.toFixed(2);
+      var r = (annualRate / 12) / 100;
+      var emi = 0;
+
+      if (r === 0) {
+        emi = p / n;
+      } else {
+        var factor = Math.pow(1 + r, n);
+        emi = (p * r * factor) / (factor - 1);
+      }
+
+      var totalPayable = emi * n;
+      var totalInterest = totalPayable - p;
+
+      document.getElementById('loanPrincipalOut').textContent = '₹ ' + p.toFixed(2);
+      document.getElementById('loanInterestOut').textContent = '₹ ' + totalInterest.toFixed(2);
+      document.getElementById('loanTotalOut').textContent = '₹ ' + totalPayable.toFixed(2);
+      document.getElementById('loanEmiOut').textContent = '₹ ' + emi.toFixed(2);
     }
 
-    function syncLiveMarketRates() {
-      var aedPerUsd = 3.6725;
+    function resetLoanInputs() {
+      document.getElementById('loanAmountInput').value = '';
+      document.getElementById('loanRateInput').value = '';
+      document.getElementById('loanTenureInput').value = '';
+      calculateLoanEMI();
+    }
 
-      var fxPromise = fetch('https://open.er-api.com/v6/latest/INR')
+    function fetchLiveRates() {
+      fetch('https://open.er-api.com/v6/latest/INR')
         .then(function(res) { return res.json(); })
         .then(function(data) {
           if (data && data.result === 'success' && data.rates) {
@@ -645,67 +619,24 @@
                 if (el) el.textContent = inrPerUnit[code].toFixed(1);
               }
             });
-            if (data.rates.USD && data.rates.AED) {
-              aedPerUsd = data.rates.AED / data.rates.USD;
-            }
+            document.getElementById('rateStatusTag').textContent = 'Rates: Live';
+            refreshFxPreview();
           }
         })
-        .catch(function() {});
-
-      function fetchMetalUsd(sym) {
-        return fetch('https://api.gold-api.com/price/' + sym)
-          .then(function(res) { return res.json(); })
-          .then(function(d) {
-            return (d && typeof d.price === 'number' && d.price > 0) ? d.price : null;
-          })
-          .catch(function() { return null; });
-      }
-
-      Promise.all([
-        fxPromise,
-        fetchMetalUsd('XAU'),
-        fetchMetalUsd('XAG'),
-        fetchMetalUsd('XPT')
-      ]).then(function(results) {
-        var xauUsdOz = results[1];
-        var xagUsdOz = results[2];
-        var xptUsdOz = results[3];
-        var usdInr = inrPerUnit.USD || 92.40;
-        var updatedMetal = false;
-
-        if (xauUsdOz) {
-          var g24Inr = (xauUsdOz * usdInr) / TROY_OUNCE_GRAMS;
-          var g24Aed = (xauUsdOz * aedPerUsd) / TROY_OUNCE_GRAMS;
-          MARKET.bomGold24 = Number(g24Inr.toFixed(2));
-          MARKET.bomGold22 = Number((g24Inr * (22 / 24)).toFixed(2));
-          MARKET.dxbGold24 = Number(g24Aed.toFixed(2));
-          MARKET.dxbGold22 = Number((g24Aed * (22 / 24)).toFixed(2));
-          updatedMetal = true;
-        }
-        if (xagUsdOz) {
-          MARKET.bomSilver = Number(((xagUsdOz * usdInr) / TROY_OUNCE_GRAMS).toFixed(2));
-          MARKET.dxbSilver = Number(((xagUsdOz * aedPerUsd) / TROY_OUNCE_GRAMS).toFixed(2));
-          updatedMetal = true;
-        }
-        if (xptUsdOz) {
-          MARKET.bomPlat = Number(((xptUsdOz * usdInr) / TROY_OUNCE_GRAMS).toFixed(2));
-          MARKET.dxbPlat = Number(((xptUsdOz * aedPerUsd) / TROY_OUNCE_GRAMS).toFixed(2));
-          updatedMetal = true;
-        }
-
-        renderWatchPrices();
-        refreshFxPreview();
-        document.getElementById('rateStatusTag').textContent = updatedMetal ? 'Auto: Live' : 'Auto: Refreshed';
-        document.getElementById('syncNoteText').textContent =
-          (updatedMetal ? 'Live prices updated on refresh' : 'Refreshed with baseline') + ' • Watch-only';
-      });
+        .catch(function() {
+          document.getElementById('rateStatusTag').textContent = 'Rates: Offline';
+        });
     }
 
     function updateDisplay(val) {
       document.getElementById('mainNum').textContent = val || '0';
-      document.getElementById('exprLine').textContent = currentExpr
-        .replace(/\*/g, '×')
-        .replace(/\//g, '÷');
+      if (!isDiscountInput) {
+        document.getElementById('exprLine').textContent = currentExpr
+          .replace(/\*/g, '×')
+          .replace(/\//g, '÷');
+      } else {
+        document.getElementById('exprLine').textContent = '₹' + discountBaseAmt.toFixed(2) + ' - ' + (currentExpr || '0') + '%';
+      }
       refreshFxPreview();
     }
 
@@ -719,6 +650,10 @@
     }
 
     function appendOp(op) {
+      if (isDiscountInput) {
+        isDiscountInput = false;
+        discountBaseAmt = null;
+      }
       if (!currentExpr) return;
       var last = currentExpr.slice(-1);
       if ('+-*/%'.indexOf(last) !== -1) {
@@ -729,6 +664,16 @@
       updateDisplay(currentExpr);
     }
 
+    function applyDiscountMode() {
+      var amt = currentExpr ? safeEval(currentExpr) : 0;
+      if (amt <= 0) return;
+      discountBaseAmt = amt;
+      isDiscountInput = true;
+      currentExpr = '';
+      document.getElementById('exprLine').textContent = '₹' + amt.toFixed(2) + ' - Disc %:';
+      document.getElementById('mainNum').textContent = '0';
+    }
+
     function backspace() {
       currentExpr = currentExpr.slice(0, -1);
       updateDisplay(currentExpr || '0');
@@ -736,6 +681,8 @@
 
     function clearAll() {
       currentExpr = '';
+      discountBaseAmt = null;
+      isDiscountInput = false;
       updateDisplay('0');
       resetGSTBox();
       refreshFxPreview();
@@ -761,6 +708,21 @@
     }
 
     function calculateResult() {
+      if (isDiscountInput && discountBaseAmt !== null) {
+        var discPct = currentExpr ? safeEval(currentExpr) : 0;
+        var savedAmt = (discountBaseAmt * discPct) / 100;
+        var payableAmt = discountBaseAmt - savedAmt;
+
+        document.getElementById('exprLine').textContent =
+          'Disc ' + discPct + '% (-₹' + savedAmt.toFixed(2) + ')';
+        currentExpr = payableAmt.toFixed(2);
+        document.getElementById('mainNum').textContent = currentExpr;
+        isDiscountInput = false;
+        discountBaseAmt = null;
+        refreshFxPreview();
+        return;
+      }
+
       if (!currentExpr) return;
       var result = safeEval(currentExpr);
       document.getElementById('exprLine').textContent = currentExpr
@@ -832,9 +794,8 @@
       refreshFxPreview();
     }
 
-    renderWatchPrices();
+    fetchLiveRates();
     refreshFxPreview();
-    syncLiveMarketRates();
   </script>
 </body>
 </html>
