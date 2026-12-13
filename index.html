@@ -9,42 +9,53 @@
   <meta name="theme-color" content="#0f172a" />
   <style>
     * { box-sizing: border-box; user-select: none; }
-    body {
+    html, body {
       margin: 0;
-      padding: 6px;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      min-height: 100dvh;
       font-family: Arial, sans-serif;
       background-color: #0f172a;
       color: #f8fafc;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
       overflow-x: hidden;
     }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: stretch;
+      padding: 6px;
+    }
+
     .hidden { display: none !important; }
 
     .calc-app {
       width: 100%;
-      max-width: 460px;
+      min-height: calc(100dvh - 12px);
       background: #1e293b;
-      border-radius: 14px;
-      padding: 8px;
+      border-radius: 16px;
+      padding: 10px;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
       border: 1px solid #334155;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
+    /* Header */
     .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 6px;
-      margin-bottom: 5px;
-      padding-bottom: 4px;
+      padding-bottom: 6px;
       border-bottom: 1px solid #334155;
+      flex-shrink: 0;
     }
     .app-name {
-      font-size: 13px;
+      font-size: 14px;
       font-weight: bold;
       color: #38bdf8;
       margin: 0;
@@ -52,124 +63,143 @@
     .header-right {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
     }
     .nav-screen-btn {
-      padding: 3px 8px;
-      border-radius: 7px;
+      padding: 5px 10px;
+      border-radius: 8px;
       border: 1px solid #eab308;
       background: #facc15;
       color: #111827;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: bold;
       cursor: pointer;
     }
     .mode-tag {
-      font-size: 9px;
+      font-size: 10px;
       background: #0f172a;
       color: #94a3b8;
-      padding: 2px 6px;
+      padding: 3px 8px;
       border-radius: 12px;
       border: 1px solid #334155;
     }
 
+    /* Display Screen */
     .display-box {
       background: #0f172a;
-      border-radius: 10px;
-      padding: 6px 10px;
-      margin-bottom: 6px;
+      border-radius: 12px;
+      padding: 10px 12px;
       border: 1px solid #334155;
       text-align: right;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 76px;
+      flex-shrink: 0;
     }
     .expr-line {
-      font-size: 11px;
+      font-size: 12px;
       color: #94a3b8;
-      min-height: 13px;
-      line-height: 1.2;
+      min-height: 16px;
+      line-height: 1.25;
       word-break: break-all;
     }
     .main-num {
-      font-size: 22px;
+      font-size: 30px;
       font-weight: bold;
       color: #ffffff;
-      margin-top: 0px;
-      line-height: 1.2;
+      margin-top: 2px;
+      line-height: 1.15;
       word-break: break-all;
     }
 
+    /* Live Breakdown Strip (GST + Currency Result) */
     .summary-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      margin-bottom: 6px;
+      gap: 8px;
+      flex-shrink: 0;
     }
     .gst-summary, .fx-summary {
       background: #0f172a;
-      border-radius: 9px;
-      padding: 6px 8px;
+      border-radius: 10px;
+      padding: 8px 10px;
       border: 1px dashed #475569;
-      font-size: 10px;
+      font-size: 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
     .gst-row {
       display: flex;
       justify-content: space-between;
-      margin-bottom: 2px;
+      margin-bottom: 3px;
       color: #cbd5e1;
-      gap: 3px;
+      gap: 4px;
     }
     .gst-row:last-child {
       margin-bottom: 0;
-      padding-top: 3px;
+      padding-top: 4px;
       border-top: 1px solid #1e293b;
       font-weight: bold;
       color: #4ade80;
-      font-size: 11px;
+      font-size: 12px;
     }
     .fx-highlight {
       color: #38bdf8 !important;
     }
 
+    /* 3-Column Workspace stretching to fill screen height */
     .split-grid {
+      flex: 1;
       display: grid;
-      grid-template-columns: 28% 44% 28%;
-      gap: 5px;
+      grid-template-columns: 27% 46% 27%;
+      gap: 6px;
+      min-height: 0;
     }
 
     .gst-panel, .fx-panel {
       background: #0f172a;
-      border-radius: 10px;
-      padding: 5px 4px;
+      border-radius: 12px;
+      padding: 6px 5px;
       border: 1px solid #334155;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 5px;
+      height: 100%;
     }
     .panel-label {
-      font-size: 9px;
+      font-size: 10px;
       font-weight: bold;
       text-align: center;
       color: #facc15;
-      margin-bottom: 1px;
-      letter-spacing: 0.2px;
+      letter-spacing: 0.3px;
+      flex-shrink: 0;
     }
     .fx-label {
       color: #38bdf8;
     }
     .gst-pair {
+      flex: 1;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 3px;
+      gap: 4px;
+      min-height: 0;
     }
     .gst-btn {
-      padding: 8px 1px;
+      width: 100%;
+      height: 100%;
       border: none;
-      border-radius: 6px;
-      font-size: 9.5px;
+      border-radius: 8px;
+      font-size: 11px;
       font-weight: bold;
       cursor: pointer;
       transition: transform 0.08s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .gst-btn:active, .fx-btn:active, .key-btn:active { transform: scale(0.95); }
+    .gst-btn:active, .fx-btn:active, .key-btn:active { transform: scale(0.96); }
     .gst-add {
       background: #14532d;
       color: #86efac;
@@ -181,41 +211,46 @@
       border: 1px solid #991b1b;
     }
     .gst-clear-btn {
-      margin-top: auto;
-      padding: 6px 2px;
-      border-radius: 6px;
+      padding: 8px 4px;
+      border-radius: 8px;
       border: 1px solid #475569;
       background: #1e293b;
       color: #e2e8f0;
-      font-size: 9px;
+      font-size: 10px;
       font-weight: bold;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
+    /* Right Currency Panel */
     .fx-dir-btn {
-      padding: 4px 2px;
-      border-radius: 6px;
+      padding: 6px 4px;
+      border-radius: 7px;
       border: 1px solid #0284c7;
       background: #0c4a6e;
       color: #e0f2fe;
-      font-size: 8.5px;
+      font-size: 9.5px;
       font-weight: bold;
       cursor: pointer;
       text-align: center;
+      flex-shrink: 0;
     }
     .fx-btn {
-      padding: 6px 4px;
-      border-radius: 6px;
+      flex: 1;
+      width: 100%;
+      padding: 4px 6px;
+      border-radius: 8px;
       border: 1px solid #334155;
       background: #1e293b;
       color: #f8fafc;
-      font-size: 9.5px;
+      font-size: 10.5px;
       font-weight: bold;
       cursor: pointer;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 2px;
+      min-height: 0;
     }
     .fx-btn.active {
       background: #0369a1;
@@ -223,7 +258,7 @@
       color: #ffffff;
     }
     .fx-rate-sub {
-      font-size: 8.5px;
+      font-size: 9px;
       color: #94a3b8;
       font-weight: normal;
     }
@@ -231,29 +266,35 @@
       color: #e0f2fe;
     }
 
+    /* Center Number Keypad */
     .num-panel {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
+      grid-template-rows: repeat(5, 1fr);
+      gap: 5px;
+      height: 100%;
     }
     .key-btn {
-      padding: 11px 1px;
+      width: 100%;
+      height: 100%;
       border: none;
-      border-radius: 8px;
-      font-size: 12px;
+      border-radius: 10px;
+      font-size: 15px;
       font-weight: bold;
       cursor: pointer;
       background: #334155;
       color: #ffffff;
       transition: transform 0.08s, background 0.12s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .key-op {
       background: #0284c7;
       color: #ffffff;
     }
     .key-disc {
-      padding: 6px 1px;
-      font-size: 10px;
+      font-size: 11px;
       background: #d97706;
       color: #ffffff;
     }
@@ -270,31 +311,31 @@
     /* Loan Calculator Screen */
     .loan-box {
       background: #0f172a;
-      border-radius: 10px;
-      padding: 10px;
+      border-radius: 12px;
+      padding: 12px;
       border: 1px solid #334155;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
     .loan-field {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
     }
     .loan-label {
-      font-size: 11px;
+      font-size: 12px;
       color: #cbd5e1;
       font-weight: bold;
     }
     .loan-input {
       width: 100%;
-      padding: 8px 10px;
+      padding: 10px 12px;
       border-radius: 8px;
       border: 1px solid #475569;
       background: #1e293b;
       color: #ffffff;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: bold;
       user-select: text;
     }
@@ -302,38 +343,38 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-top: 2px;
+      margin-top: 4px;
     }
     .loan-calc-btn {
-      padding: 9px;
+      padding: 11px;
       border-radius: 8px;
       border: none;
       background: #16a34a;
       color: #ffffff;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: bold;
       cursor: pointer;
     }
     .loan-reset-btn {
-      padding: 9px;
+      padding: 11px;
       border-radius: 8px;
       border: 1px solid #475569;
       background: #334155;
       color: #f8fafc;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: bold;
       cursor: pointer;
     }
     .loan-result-card {
-      margin-top: 8px;
+      margin-top: 4px;
       background: #0f172a;
-      border-radius: 10px;
-      padding: 10px;
+      border-radius: 12px;
+      padding: 12px;
       border: 1px dashed #475569;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      font-size: 12px;
+      gap: 8px;
+      font-size: 13px;
     }
     .loan-res-row {
       display: flex;
@@ -341,17 +382,29 @@
       color: #cbd5e1;
     }
     .loan-emi-highlight {
-      font-size: 16px;
+      font-size: 17px;
       font-weight: bold;
       color: #4ade80;
-      padding-top: 6px;
+      padding-top: 8px;
       border-top: 1px solid #1e293b;
+    }
+
+    /* Desktop / Tablet view keeps clean centered framing */
+    @media (min-width: 600px) {
+      body {
+        align-items: center;
+        justify-content: center;
+      }
+      .calc-app {
+        max-width: 480px;
+        min-height: 760px;
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- SCREEN 1: Main Calculator (GST + Numbers + DISC + Rupee Conversion) -->
+  <!-- SCREEN 1: Main Calculator -->
   <div id="calcScreen" class="calc-app">
     <div class="top-bar">
       <h1 class="app-name">Smart GST & INR Calc</h1>
@@ -792,6 +845,12 @@
         if (btn) btn.classList.toggle('active', c === code);
       });
       refreshFxPreview();
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('./sw.js').catch(function() {});
+      });
     }
 
     fetchLiveRates();
