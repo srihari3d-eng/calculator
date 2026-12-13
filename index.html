@@ -8,7 +8,7 @@
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#0f172a" />
   <style>
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; user-select: none; }
     body {
       margin: 0;
       padding: 6px;
@@ -82,7 +82,6 @@
       margin-bottom: 6px;
       border: 1px solid #334155;
       text-align: right;
-      user-select: none;
     }
     .expr-line {
       font-size: 11px;
@@ -138,7 +137,6 @@
       display: grid;
       grid-template-columns: 28% 44% 28%;
       gap: 5px;
-      user-select: none;
     }
 
     .gst-panel, .fx-panel {
@@ -269,7 +267,7 @@
       grid-column: span 2;
     }
 
-    /* Second Screen: Metals & Fuel */
+    /* Second Screen: Standard Locked Rates */
     .extra-box {
       margin-top: 7px;
       background: #0f172a;
@@ -277,46 +275,35 @@
       padding: 8px;
       border: 1px solid #334155;
     }
-    .extra-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-    }
     .extra-title {
       font-size: 11px;
       font-weight: bold;
       color: #facc15;
       letter-spacing: 0.3px;
+      margin-bottom: 6px;
+      display: block;
     }
     .fuel-title {
       color: #fb923c;
     }
-    .mode-switch-btn {
-      padding: 4px 8px;
-      border-radius: 6px;
-      border: 1px solid #475569;
-      background: #1e293b;
-      color: #e2e8f0;
-      font-size: 10px;
-      font-weight: bold;
-      cursor: pointer;
+    .crude-title {
+      color: #38bdf8;
     }
     .item-grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 6px;
     }
-    .rate-card {
+    .std-card {
       background: #1e293b;
       border: 1px solid #334155;
       border-radius: 8px;
-      padding: 7px;
+      padding: 8px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
     }
-    .rate-card-top {
+    .std-card-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -327,37 +314,25 @@
     .gold24-txt { color: #facc15; }
     .silver-txt { color: #e2e8f0; }
     .plat-txt { color: #67e8f9; }
-    .hsd-txt { color: #fdba74; }
     .petrol-txt { color: #86efac; }
+    .brent-txt { color: #38bdf8; }
+    .wti-txt { color: #c4b5fd; }
 
-    .rate-input-row {
-      display: flex;
-      align-items: center;
-      gap: 4px;
+    .std-rate-line {
       font-size: 10px;
       color: #94a3b8;
     }
-    .rate-input {
-      width: 100%;
-      background: #0f172a;
-      border: 1px solid #475569;
-      border-radius: 5px;
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: bold;
-      padding: 3px 5px;
-      text-align: right;
-    }
-    .conv-out {
-      font-size: 11px;
+    .std-amount-out {
+      font-size: 13px;
       font-weight: bold;
       color: #4ade80;
       text-align: right;
       border-top: 1px dashed #334155;
-      padding-top: 3px;
+      padding-top: 4px;
+      margin-top: 2px;
     }
-    .note-hint {
-      margin-top: 5px;
+    .lock-note {
+      margin-top: 6px;
       font-size: 9px;
       color: #94a3b8;
       text-align: right;
@@ -371,7 +346,7 @@
     <div class="top-bar">
       <h1 class="app-name">Smart GST & INR Calc</h1>
       <div class="header-right">
-        <button type="button" id="openRatesBtn" class="nav-screen-btn">Rates & Fuel</button>
+        <button type="button" id="openRatesBtn" class="nav-screen-btn">Standard Rates</button>
         <span id="rateStatusTag" class="mode-tag">Rates: Approx</span>
       </div>
     </div>
@@ -498,113 +473,98 @@
     </div>
   </div>
 
-  <!-- SCREEN 2: Gold (22K, 24K), Silver 999, Platinum & Fuel Prices -->
+  <!-- SCREEN 2: Standard Locked Rates (Bombay Gold/Silver, Platinum, Petrol, Brent & WTI Crude) -->
   <div id="ratesScreen" class="calc-app hidden">
     <div class="top-bar">
-      <h1 class="app-name">Metals & Fuel Prices</h1>
+      <h1 class="app-name">Standard Rates (Locked)</h1>
       <button type="button" id="backToCalcBtn" class="nav-screen-btn">← Back to Calc</button>
     </div>
 
     <div class="display-box">
-      <div class="expr-line">Current Calculator Value</div>
-      <div id="ratesScreenValue" class="main-num">₹ 0</div>
+      <div class="expr-line">Entered Qty / Value</div>
+      <div id="ratesScreenValue" class="main-num">0</div>
     </div>
 
-    <!-- Precious Metals Section: Gold 22K, Gold 24K, Silver 999, Platinum -->
+    <!-- Bombay Gold (22K, 24K), Bombay Silver 999 & Platinum -->
     <div class="extra-box">
-      <div class="extra-header">
-        <span class="extra-title">GOLD (22K, 24K), SILVER 999 & PLATINUM</span>
-        <button type="button" id="metalModeBtn" class="mode-switch-btn" onclick="toggleMetalMode()">₹ → Weight</button>
-      </div>
+      <span class="extra-title">BOMBAY GOLD, SILVER 999 & PLATINUM</span>
       <div class="item-grid-2">
-        <!-- Gold 22K (/10g) -->
-        <div class="rate-card">
-          <div class="rate-card-top">
+        <div class="std-card">
+          <div class="std-card-top">
             <span class="gold22-txt">Gold 22K</span>
-            <span style="font-size:9px; color:#94a3b8;">/10g</span>
+            <span style="font-size:9px; color:#94a3b8;">/1g</span>
           </div>
-          <div class="rate-input-row">
-            <span>₹</span>
-            <input type="number" id="gold22RateInput" class="rate-input" value="72000" oninput="saveCustomRates()" />
-          </div>
-          <div id="gold22ConvOut" class="conv-out">0.00 g</div>
+          <div class="std-rate-line">Rate: ₹ 7,200 /g</div>
+          <div id="gold22AmtOut" class="std-amount-out">₹ 0.00</div>
         </div>
 
-        <!-- Gold 24K (/10g) -->
-        <div class="rate-card">
-          <div class="rate-card-top">
+        <div class="std-card">
+          <div class="std-card-top">
             <span class="gold24-txt">Gold 24K</span>
-            <span style="font-size:9px; color:#94a3b8;">/10g</span>
+            <span style="font-size:9px; color:#94a3b8;">/1g</span>
           </div>
-          <div class="rate-input-row">
-            <span>₹</span>
-            <input type="number" id="gold24RateInput" class="rate-input" value="78500" oninput="saveCustomRates()" />
-          </div>
-          <div id="gold24ConvOut" class="conv-out">0.00 g</div>
+          <div class="std-rate-line">Rate: ₹ 7,850 /g</div>
+          <div id="gold24AmtOut" class="std-amount-out">₹ 0.00</div>
         </div>
 
-        <!-- Silver 999 (/1kg) -->
-        <div class="rate-card">
-          <div class="rate-card-top">
+        <div class="std-card">
+          <div class="std-card-top">
             <span class="silver-txt">Silver 999</span>
-            <span style="font-size:9px; color:#94a3b8;">/1kg</span>
+            <span style="font-size:9px; color:#94a3b8;">/1g</span>
           </div>
-          <div class="rate-input-row">
-            <span>₹</span>
-            <input type="number" id="silver999RateInput" class="rate-input" value="94000" oninput="saveCustomRates()" />
-          </div>
-          <div id="silver999ConvOut" class="conv-out">0.00 g</div>
+          <div class="std-rate-line">Rate: ₹ 94.00 /g</div>
+          <div id="silver999AmtOut" class="std-amount-out">₹ 0.00</div>
         </div>
 
-        <!-- Platinum (/10g) -->
-        <div class="rate-card">
-          <div class="rate-card-top">
+        <div class="std-card">
+          <div class="std-card-top">
             <span class="plat-txt">Platinum</span>
-            <span style="font-size:9px; color:#94a3b8;">/10g</span>
+            <span style="font-size:9px; color:#94a3b8;">/1g</span>
           </div>
-          <div class="rate-input-row">
-            <span>₹</span>
-            <input type="number" id="platRateInput" class="rate-input" value="28500" oninput="saveCustomRates()" />
-          </div>
-          <div id="platConvOut" class="conv-out">0.00 g</div>
+          <div class="std-rate-line">Rate: ₹ 2,850 /g</div>
+          <div id="platAmtOut" class="std-amount-out">₹ 0.00</div>
         </div>
       </div>
     </div>
 
-    <!-- Fuel Prices Section: HSD & Petrol -->
+    <!-- Petrol (INR) -->
     <div class="extra-box">
-      <div class="extra-header">
-        <span class="extra-title fuel-title">FUEL PRICES (₹ / LITRE)</span>
-        <button type="button" id="fuelModeBtn" class="mode-switch-btn" onclick="toggleFuelMode()">₹ → Litres</button>
-      </div>
+      <span class="extra-title fuel-title">PETROL PRICE</span>
       <div class="item-grid-2">
-        <!-- HSD (Diesel) -->
-        <div class="rate-card">
-          <div class="rate-card-top">
-            <span class="hsd-txt">HSD (Diesel)</span>
-            <span style="font-size:9px; color:#94a3b8;">/Litre</span>
-          </div>
-          <div class="rate-input-row">
-            <span>₹</span>
-            <input type="number" step="0.01" id="hsdRateInput" class="rate-input" value="95.65" oninput="saveCustomRates()" />
-          </div>
-          <div id="hsdConvOut" class="conv-out">0.00 L</div>
-        </div>
-
-        <!-- Petrol -->
-        <div class="rate-card">
-          <div class="rate-card-top">
+        <div class="std-card" style="grid-column: span 2;">
+          <div class="std-card-top">
             <span class="petrol-txt">Petrol</span>
             <span style="font-size:9px; color:#94a3b8;">/Litre</span>
           </div>
-          <div class="rate-input-row">
-            <span>₹</span>
-            <input type="number" step="0.01" id="petrolRateInput" class="rate-input" value="107.41" oninput="saveCustomRates()" />
-          </div>
-          <div id="petrolConvOut" class="conv-out">0.00 L</div>
+          <div class="std-rate-line">Rate: ₹ 107.41 /L</div>
+          <div id="petrolAmtOut" class="std-amount-out">₹ 0.00</div>
         </div>
       </div>
-      <div class="note-hint">* Edit any ₹ rate to save & auto-convert</div>
+    </div>
+
+    <!-- International Brent Crude & WTI Crude -->
+    <div class="extra-box">
+      <span class="extra-title crude-title">INTERNATIONAL CRUDE (BRENT & WTI)</span>
+      <div class="item-grid-2">
+        <div class="std-card">
+          <div class="std-card-top">
+            <span class="brent-txt">Brent Crude</span>
+            <span style="font-size:9px; color:#94a3b8;">/bbl</span>
+          </div>
+          <div class="std-rate-line">Rate: $ 73.50 /bbl</div>
+          <div id="brentAmtOut" class="std-amount-out">$ 0.00</div>
+        </div>
+
+        <div class="std-card">
+          <div class="std-card-top">
+            <span class="wti-txt">WTI Crude</span>
+            <span style="font-size:9px; color:#94a3b8;">/bbl</span>
+          </div>
+          <div class="std-rate-line">Rate: $ 69.80 /bbl</div>
+          <div id="wtiAmtOut" class="std-amount-out">$ 0.00</div>
+        </div>
+      </div>
+      <div class="lock-note">Standard locked rates • Amendment disabled</div>
     </div>
   </div>
 
@@ -615,8 +575,17 @@
     var currentExpr = '';
     var selectedCurrency = 'USD';
     var isInrToForeign = true;
-    var isInrToMetalWeight = true;
-    var isInrToFuelLitres = true;
+
+    // Standard Locked Rates (No manual edit)
+    var STD_RATES = Object.freeze({
+      gold22PerGram: 7200.00,   // Bombay 22K per gram (INR)
+      gold24PerGram: 7850.00,   // Bombay 24K per gram (INR)
+      silver999PerGram: 94.00,  // Bombay Silver 999 per gram (INR)
+      platinumPerGram: 2850.00, // Platinum per gram (INR)
+      petrolPerLitre: 107.41,   // Petrol per litre (INR)
+      brentPerBbl: 73.50,       // Brent Crude per barrel (USD)
+      wtiPerBbl: 69.80          // WTI Crude per barrel (USD)
+    });
 
     var inrPerUnit = {
       USD: 84.50,
@@ -648,33 +617,6 @@
 
     document.getElementById('openRatesBtn').addEventListener('click', openRatesScreen);
     document.getElementById('backToCalcBtn').addEventListener('click', openCalcScreen);
-
-    function loadSavedRates() {
-      try {
-        var saved = JSON.parse(localStorage.getItem('calc_custom_rates_v2') || '{}');
-        if (saved.gold22) document.getElementById('gold22RateInput').value = saved.gold22;
-        if (saved.gold24) document.getElementById('gold24RateInput').value = saved.gold24;
-        if (saved.silver999) document.getElementById('silver999RateInput').value = saved.silver999;
-        if (saved.plat) document.getElementById('platRateInput').value = saved.plat;
-        if (saved.hsd) document.getElementById('hsdRateInput').value = saved.hsd;
-        if (saved.petrol) document.getElementById('petrolRateInput').value = saved.petrol;
-      } catch (e) {}
-    }
-
-    function saveCustomRates() {
-      try {
-        var data = {
-          gold22: document.getElementById('gold22RateInput').value,
-          gold24: document.getElementById('gold24RateInput').value,
-          silver999: document.getElementById('silver999RateInput').value,
-          plat: document.getElementById('platRateInput').value,
-          hsd: document.getElementById('hsdRateInput').value,
-          petrol: document.getElementById('petrolRateInput').value
-        };
-        localStorage.setItem('calc_custom_rates_v2', JSON.stringify(data));
-      } catch (e) {}
-      refreshAllConversions();
-    }
 
     function fetchLiveRates() {
       fetch('https://open.er-api.com/v6/latest/INR')
@@ -802,21 +744,9 @@
       refreshAllConversions();
     }
 
-    function toggleMetalMode() {
-      isInrToMetalWeight = !isInrToMetalWeight;
-      document.getElementById('metalModeBtn').textContent = isInrToMetalWeight ? '₹ → Weight' : 'Grams → ₹';
-      refreshAllConversions();
-    }
-
-    function toggleFuelMode() {
-      isInrToFuelLitres = !isInrToFuelLitres;
-      document.getElementById('fuelModeBtn').textContent = isInrToFuelLitres ? '₹ → Litres' : 'Litres → ₹';
-      refreshAllConversions();
-    }
-
     function refreshAllConversions() {
-      var amt = currentExpr ? safeEval(currentExpr) : 0;
-      document.getElementById('ratesScreenValue').textContent = '₹ ' + amt.toFixed(2);
+      var qty = currentExpr ? safeEval(currentExpr) : 0;
+      document.getElementById('ratesScreenValue').textContent = qty.toFixed(2);
 
       // 1. Foreign Currency
       var rate = inrPerUnit[selectedCurrency] || 1;
@@ -825,48 +755,22 @@
 
       if (isInrToForeign) {
         document.getElementById('fxDirectionText').textContent = 'INR→' + selectedCurrency;
-        document.getElementById('fxInputAmt').textContent = '₹ ' + amt.toFixed(2);
-        document.getElementById('fxResultAmt').textContent = sym + ' ' + (amt / rate).toFixed(2);
+        document.getElementById('fxInputAmt').textContent = '₹ ' + qty.toFixed(2);
+        document.getElementById('fxResultAmt').textContent = sym + ' ' + (qty / rate).toFixed(2);
       } else {
         document.getElementById('fxDirectionText').textContent = selectedCurrency + '→INR';
-        document.getElementById('fxInputAmt').textContent = sym + ' ' + amt.toFixed(2);
-        document.getElementById('fxResultAmt').textContent = '₹ ' + (amt * rate).toFixed(2);
+        document.getElementById('fxInputAmt').textContent = sym + ' ' + qty.toFixed(2);
+        document.getElementById('fxResultAmt').textContent = '₹ ' + (qty * rate).toFixed(2);
       }
 
-      // 2. Metals (Gold 22K /10g, Gold 24K /10g, Silver 999 /1000g, Platinum /10g)
-      var gold22_10g = parseFloat(document.getElementById('gold22RateInput').value) || 0;
-      var gold24_10g = parseFloat(document.getElementById('gold24RateInput').value) || 0;
-      var silver999_1kg = parseFloat(document.getElementById('silver999RateInput').value) || 0;
-      var plat10g = parseFloat(document.getElementById('platRateInput').value) || 0;
-
-      var gold22PerG = gold22_10g / 10;
-      var gold24PerG = gold24_10g / 10;
-      var silver999PerG = silver999_1kg / 1000;
-      var platPerG = plat10g / 10;
-
-      if (isInrToMetalWeight) {
-        document.getElementById('gold22ConvOut').textContent = gold22PerG > 0 ? (amt / gold22PerG).toFixed(2) + ' g' : '0.00 g';
-        document.getElementById('gold24ConvOut').textContent = gold24PerG > 0 ? (amt / gold24PerG).toFixed(2) + ' g' : '0.00 g';
-        document.getElementById('silver999ConvOut').textContent = silver999PerG > 0 ? (amt / silver999PerG).toFixed(2) + ' g' : '0.00 g';
-        document.getElementById('platConvOut').textContent = platPerG > 0 ? (amt / platPerG).toFixed(2) + ' g' : '0.00 g';
-      } else {
-        document.getElementById('gold22ConvOut').textContent = '₹ ' + (amt * gold22PerG).toFixed(0);
-        document.getElementById('gold24ConvOut').textContent = '₹ ' + (amt * gold24PerG).toFixed(0);
-        document.getElementById('silver999ConvOut').textContent = '₹ ' + (amt * silver999PerG).toFixed(0);
-        document.getElementById('platConvOut').textContent = '₹ ' + (amt * platPerG).toFixed(0);
-      }
-
-      // 3. Fuel (HSD & Petrol per Litre)
-      var hsdRate = parseFloat(document.getElementById('hsdRateInput').value) || 0;
-      var petrolRate = parseFloat(document.getElementById('petrolRateInput').value) || 0;
-
-      if (isInrToFuelLitres) {
-        document.getElementById('hsdConvOut').textContent = hsdRate > 0 ? (amt / hsdRate).toFixed(2) + ' L' : '0.00 L';
-        document.getElementById('petrolConvOut').textContent = petrolRate > 0 ? (amt / petrolRate).toFixed(2) + ' L' : '0.00 L';
-      } else {
-        document.getElementById('hsdConvOut').textContent = '₹ ' + (amt * hsdRate).toFixed(2);
-        document.getElementById('petrolConvOut').textContent = '₹ ' + (amt * petrolRate).toFixed(2);
-      }
+      // 2. Standard Locked Amount Calculation (Qty * Standard Rate)
+      document.getElementById('gold22AmtOut').textContent = '₹ ' + (qty * STD_RATES.gold22PerGram).toFixed(2);
+      document.getElementById('gold24AmtOut').textContent = '₹ ' + (qty * STD_RATES.gold24PerGram).toFixed(2);
+      document.getElementById('silver999AmtOut').textContent = '₹ ' + (qty * STD_RATES.silver999PerGram).toFixed(2);
+      document.getElementById('platAmtOut').textContent = '₹ ' + (qty * STD_RATES.platinumPerGram).toFixed(2);
+      document.getElementById('petrolAmtOut').textContent = '₹ ' + (qty * STD_RATES.petrolPerLitre).toFixed(2);
+      document.getElementById('brentAmtOut').textContent = '$ ' + (qty * STD_RATES.brentPerBbl).toFixed(2);
+      document.getElementById('wtiAmtOut').textContent = '$ ' + (qty * STD_RATES.wtiPerBbl).toFixed(2);
     }
 
     function convertCurrency(code) {
@@ -878,7 +782,6 @@
       refreshAllConversions();
     }
 
-    loadSavedRates();
     fetchLiveRates();
     refreshAllConversions();
   </script>
