@@ -11,7 +11,7 @@
     * { box-sizing: border-box; user-select: none; }
     body {
       margin: 0;
-      padding: 8px;
+      padding: 6px;
       font-family: Arial, sans-serif;
       background-color: #0f172a;
       color: #f8fafc;
@@ -20,61 +20,65 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      overflow-x: hidden;
     }
 
     .calc-app {
       width: 100%;
-      max-width: 620px;
+      max-width: 460px;
       background: #1e293b;
-      border-radius: 16px;
-      padding: 12px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      border-radius: 14px;
+      padding: 8px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
       border: 1px solid #334155;
     }
 
+    /* Compact Header */
     .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
-      padding-bottom: 6px;
+      margin-bottom: 5px;
+      padding-bottom: 4px;
       border-bottom: 1px solid #334155;
     }
     .app-name {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: bold;
       color: #38bdf8;
       margin: 0;
     }
     .mode-tag {
-      font-size: 10px;
+      font-size: 9px;
       background: #0f172a;
       color: #94a3b8;
-      padding: 3px 8px;
-      border-radius: 20px;
+      padding: 2px 6px;
+      border-radius: 12px;
       border: 1px solid #334155;
     }
 
-    /* Display Screen */
+    /* Compact Display Screen (Less top space above text) */
     .display-box {
       background: #0f172a;
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
+      border-radius: 10px;
+      padding: 6px 10px;
+      margin-bottom: 6px;
       border: 1px solid #334155;
       text-align: right;
     }
     .expr-line {
-      font-size: 12px;
+      font-size: 11px;
       color: #94a3b8;
-      min-height: 16px;
+      min-height: 13px;
+      line-height: 1.2;
       word-break: break-all;
     }
     .main-num {
-      font-size: 26px;
+      font-size: 22px;
       font-weight: bold;
       color: #ffffff;
-      margin-top: 2px;
+      margin-top: 0px;
+      line-height: 1.2;
       word-break: break-all;
     }
 
@@ -82,30 +86,30 @@
     .summary-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 10px;
+      gap: 6px;
+      margin-bottom: 6px;
     }
     .gst-summary, .fx-summary {
       background: #0f172a;
-      border-radius: 10px;
-      padding: 8px 10px;
+      border-radius: 9px;
+      padding: 6px 8px;
       border: 1px dashed #475569;
-      font-size: 11px;
+      font-size: 10px;
     }
     .gst-row {
       display: flex;
       justify-content: space-between;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
       color: #cbd5e1;
-      gap: 4px;
+      gap: 3px;
     }
     .gst-row:last-child {
       margin-bottom: 0;
-      padding-top: 4px;
+      padding-top: 3px;
       border-top: 1px solid #1e293b;
       font-weight: bold;
       color: #4ade80;
-      font-size: 12px;
+      font-size: 11px;
     }
     .fx-highlight {
       color: #38bdf8 !important;
@@ -114,27 +118,27 @@
     /* 3-Column Workspace: Left GST | Center Keypad | Right Rupee Conversion */
     .split-grid {
       display: grid;
-      grid-template-columns: 27% 46% 27%;
-      gap: 7px;
+      grid-template-columns: 28% 44% 28%;
+      gap: 5px;
     }
 
     /* Left GST & Right FX Panels */
     .gst-panel, .fx-panel {
       background: #0f172a;
-      border-radius: 12px;
-      padding: 7px;
+      border-radius: 10px;
+      padding: 5px 4px;
       border: 1px solid #334155;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
     }
     .panel-label {
-      font-size: 10px;
+      font-size: 9px;
       font-weight: bold;
       text-align: center;
       color: #facc15;
       margin-bottom: 1px;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.2px;
     }
     .fx-label {
       color: #38bdf8;
@@ -142,13 +146,13 @@
     .gst-pair {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 4px;
+      gap: 3px;
     }
     .gst-btn {
-      padding: 10px 2px;
+      padding: 8px 1px;
       border: none;
-      border-radius: 7px;
-      font-size: 10px;
+      border-radius: 6px;
+      font-size: 9.5px;
       font-weight: bold;
       cursor: pointer;
       transition: transform 0.08s;
@@ -166,40 +170,41 @@
     }
     .gst-clear-btn {
       margin-top: auto;
-      padding: 7px 4px;
-      border-radius: 7px;
+      padding: 6px 2px;
+      border-radius: 6px;
       border: 1px solid #475569;
       background: #1e293b;
       color: #e2e8f0;
-      font-size: 10px;
+      font-size: 9px;
       font-weight: bold;
       cursor: pointer;
     }
 
     /* Right Currency Panel */
     .fx-dir-btn {
-      padding: 5px 4px;
+      padding: 4px 2px;
       border-radius: 6px;
       border: 1px solid #0284c7;
       background: #0c4a6e;
       color: #e0f2fe;
-      font-size: 9px;
+      font-size: 8.5px;
       font-weight: bold;
       cursor: pointer;
       text-align: center;
     }
     .fx-btn {
-      padding: 7px 5px;
-      border-radius: 7px;
+      padding: 6px 4px;
+      border-radius: 6px;
       border: 1px solid #334155;
       background: #1e293b;
       color: #f8fafc;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: bold;
       cursor: pointer;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 2px;
     }
     .fx-btn.active {
       background: #0369a1;
@@ -207,7 +212,7 @@
       color: #ffffff;
     }
     .fx-rate-sub {
-      font-size: 9px;
+      font-size: 8.5px;
       color: #94a3b8;
       font-weight: normal;
     }
@@ -219,13 +224,13 @@
     .num-panel {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
+      gap: 4px;
     }
     .key-btn {
-      padding: 13px 2px;
+      padding: 11px 1px;
       border: none;
-      border-radius: 9px;
-      font-size: 14px;
+      border-radius: 8px;
+      font-size: 13px;
       font-weight: bold;
       cursor: pointer;
       background: #334155;
@@ -246,40 +251,13 @@
       color: #ffffff;
       grid-column: span 2;
     }
-
-    /* Responsive adjustments for narrow mobile screens */
-    @media (max-width: 480px) {
-      .summary-grid {
-        grid-template-columns: 1fr;
-        gap: 6px;
-      }
-      .split-grid {
-        grid-template-columns: 28% 44% 28%;
-        gap: 4px;
-      }
-      .gst-panel, .fx-panel {
-        padding: 5px 4px;
-      }
-      .gst-btn {
-        font-size: 9px;
-        padding: 9px 1px;
-      }
-      .fx-btn {
-        font-size: 9px;
-        padding: 6px 4px;
-      }
-      .key-btn {
-        font-size: 13px;
-        padding: 12px 1px;
-      }
-    }
   </style>
 </head>
 <body>
 
   <div class="calc-app">
     <div class="top-bar">
-      <h1 class="app-name">Smart GST & INR Calculator</h1>
+      <h1 class="app-name">Smart GST & INR Calc</h1>
       <span id="rateStatusTag" class="mode-tag">Rates: Approx</span>
     </div>
 
@@ -294,15 +272,15 @@
       <!-- GST Details -->
       <div class="gst-summary">
         <div class="gst-row">
-          <span>Base Amt:</span>
+          <span>Base:</span>
           <span id="baseAmt">₹ 0.00</span>
         </div>
         <div class="gst-row">
           <span id="gstRateLabel">GST (0%):</span>
-          <span id="gstAmt">₹ 0.00 (C: 0 + S: 0)</span>
+          <span id="gstAmt">₹ 0.00</span>
         </div>
         <div class="gst-row">
-          <span>GST Total:</span>
+          <span>Total:</span>
           <span id="finalAmt">₹ 0.00</span>
         </div>
       </div>
@@ -315,10 +293,10 @@
         </div>
         <div class="gst-row">
           <span id="fxRateUsed">1 USD = ₹ 84.50</span>
-          <span id="fxDirectionText">INR → USD</span>
+          <span id="fxDirectionText">INR→USD</span>
         </div>
         <div class="gst-row fx-highlight">
-          <span>Converted:</span>
+          <span>Result:</span>
           <span id="fxResultAmt">$ 0.00</span>
         </div>
       </div>
@@ -328,7 +306,7 @@
     <div class="split-grid">
       <!-- Left Column: GST Slabs (3%, 5%, 18%, 40%) -->
       <div class="gst-panel">
-        <div class="panel-label">GST SLABS</div>
+        <div class="panel-label">GST %</div>
 
         <div class="gst-pair">
           <button type="button" class="gst-btn gst-add" onclick="calcGST(3, true)">+3%</button>
@@ -379,9 +357,9 @@
 
       <!-- Right Column: Rupee Conversion -->
       <div class="fx-panel">
-        <div class="panel-label fx-label">₹ CONVERSION</div>
+        <div class="panel-label fx-label">₹ FX</div>
 
-        <button type="button" id="fxDirBtn" class="fx-dir-btn" onclick="toggleFxDirection()">₹ INR → Foreign</button>
+        <button type="button" id="fxDirBtn" class="fx-dir-btn" onclick="toggleFxDirection()">INR → FX</button>
 
         <button type="button" id="btnUSD" class="fx-btn active" onclick="convertCurrency('USD')">
           <span>$ USD</span>
@@ -392,7 +370,7 @@
           <span id="rateGBP" class="fx-rate-sub">107.0</span>
         </button>
         <button type="button" id="btnAED" class="fx-btn" onclick="convertCurrency('AED')">
-          <span>د.إ AED</span>
+          <span>AED</span>
           <span id="rateAED" class="fx-rate-sub">23.0</span>
         </button>
         <button type="button" id="btnEUR" class="fx-btn" onclick="convertCurrency('EUR')">
@@ -412,7 +390,6 @@
     var selectedCurrency = 'USD';
     var isInrToForeign = true;
 
-    // Approximate fallback rates (1 Foreign Unit = X INR)
     var inrPerUnit = {
       USD: 84.50,
       GBP: 107.00,
@@ -493,7 +470,7 @@
     function resetGSTBox() {
       document.getElementById('baseAmt').textContent = '₹ 0.00';
       document.getElementById('gstRateLabel').textContent = 'GST (0%):';
-      document.getElementById('gstAmt').textContent = '₹ 0.00 (C: 0 + S: 0)';
+      document.getElementById('gstAmt').textContent = '₹ 0.00';
       document.getElementById('finalAmt').textContent = '₹ 0.00';
     }
 
@@ -537,14 +514,11 @@
         finalTotal = amt;
         base = finalTotal / (1 + rate / 100);
         gstTotal = finalTotal - base;
-        document.getElementById('gstRateLabel').textContent = '-' + rate + '% GST (Incl.):';
+        document.getElementById('gstRateLabel').textContent = '-' + rate + '% GST:';
       }
 
-      var halfGst = gstTotal / 2;
-
       document.getElementById('baseAmt').textContent = '₹ ' + base.toFixed(2);
-      document.getElementById('gstAmt').textContent =
-        '₹ ' + gstTotal.toFixed(2) + ' (C: ' + halfGst.toFixed(2) + ' + S: ' + halfGst.toFixed(2) + ')';
+      document.getElementById('gstAmt').textContent = '₹ ' + gstTotal.toFixed(2);
       document.getElementById('finalAmt').textContent = '₹ ' + finalTotal.toFixed(2);
 
       currentExpr = finalTotal.toFixed(2);
@@ -554,7 +528,7 @@
 
     function toggleFxDirection() {
       isInrToForeign = !isInrToForeign;
-      document.getElementById('fxDirBtn').textContent = isInrToForeign ? '₹ INR → Foreign' : 'Foreign → ₹ INR';
+      document.getElementById('fxDirBtn').textContent = isInrToForeign ? 'INR → FX' : 'FX → INR';
       refreshFxPreview();
     }
 
@@ -566,12 +540,12 @@
       document.getElementById('fxRateUsed').textContent = '1 ' + selectedCurrency + ' = ₹ ' + rate.toFixed(2);
 
       if (isInrToForeign) {
-        document.getElementById('fxDirectionText').textContent = 'INR → ' + selectedCurrency;
+        document.getElementById('fxDirectionText').textContent = 'INR→' + selectedCurrency;
         document.getElementById('fxInputAmt').textContent = '₹ ' + amt.toFixed(2);
         var converted = amt / rate;
         document.getElementById('fxResultAmt').textContent = sym + ' ' + converted.toFixed(2);
       } else {
-        document.getElementById('fxDirectionText').textContent = selectedCurrency + ' → INR';
+        document.getElementById('fxDirectionText').textContent = selectedCurrency + '→INR';
         document.getElementById('fxInputAmt').textContent = sym + ' ' + amt.toFixed(2);
         var inrVal = amt * rate;
         document.getElementById('fxResultAmt').textContent = '₹ ' + inrVal.toFixed(2);
