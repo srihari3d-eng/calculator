@@ -58,7 +58,7 @@
       flex-shrink: 0;
     }
     .app-name {
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: bold;
       color: #38bdf8;
       margin: 0;
@@ -69,20 +69,20 @@
       gap: 6px;
     }
     .nav-screen-btn {
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 8px;
       border: 1px solid #eab308;
       background: #facc15;
       color: #111827;
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: bold;
       cursor: pointer;
     }
     .mode-tag {
-      font-size: 9.5px;
+      font-size: 10px;
       background: #0f172a;
       color: #94a3b8;
-      padding: 3px 7px;
+      padding: 3px 8px;
       border-radius: 12px;
       border: 1px solid #334155;
     }
@@ -91,47 +91,48 @@
     .display-box {
       background: #0f172a;
       border-radius: 11px;
-      padding: 6px 11px;
+      padding: 6px 12px;
       border: 1px solid #334155;
       text-align: right;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      min-height: 54px;
+      min-height: 56px;
       flex-shrink: 0;
     }
     .expr-line {
-      font-size: 11px;
+      font-size: 12px;
       color: #94a3b8;
-      min-height: 13px;
+      min-height: 14px;
       line-height: 1.15;
       word-break: break-all;
     }
     .main-num {
-      font-size: 24px;
+      font-size: 26px;
       font-weight: bold;
       color: #ffffff;
       margin-top: 1px;
-      line-height: 1.1;
+      line-height: 1.15;
       word-break: break-all;
     }
 
-    /* 1. Calculator Keypad */
+    /* 1. Calculator Keypad (Full button & big bold symbols) */
     .num-panel {
-      flex: 0.85;
+      flex: 0.9;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       grid-template-rows: repeat(5, 1fr);
-      gap: 4px;
-      min-height: 185px;
+      gap: 5px;
+      min-height: 195px;
     }
     .key-btn {
       width: 100%;
       height: 100%;
+      padding: 0;
       border: none;
-      border-radius: 9px;
-      font-size: 14.5px;
-      font-weight: bold;
+      border-radius: 10px;
+      font-size: 19px;
+      font-weight: 900;
       cursor: pointer;
       background: #334155;
       color: #ffffff;
@@ -144,27 +145,31 @@
       transform: scale(0.96);
     }
     .key-op {
+      font-size: 21px;
       background: #0284c7;
       color: #ffffff;
     }
     .key-disc {
-      font-size: 11px;
+      font-size: 13px;
+      letter-spacing: 0.4px;
       background: #d97706;
       color: #ffffff;
     }
     .key-clear {
+      font-size: 16px;
       background: #dc2626;
       color: #ffffff;
     }
     .key-eq {
+      font-size: 22px;
       background: #16a34a;
       color: #ffffff;
       grid-column: span 2;
     }
 
-    /* 2. GST Section (+ row & - row) */
+    /* 2. GST Section (Enlarged + row & - row with big bold text) */
     .gst-section {
-      flex: 0.42;
+      flex: 0.45;
       background: #0f172a;
       border-radius: 12px;
       padding: 8px 9px;
@@ -173,7 +178,7 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 6px;
-      min-height: 118px;
+      min-height: 124px;
     }
     .section-top-row {
       display: flex;
@@ -183,25 +188,25 @@
       flex-shrink: 0;
     }
     .gst-title {
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: bold;
       color: #facc15;
       letter-spacing: 0.3px;
     }
     .gst-clear-btn {
-      padding: 4px 9px;
-      border-radius: 6px;
+      padding: 4px 10px;
+      border-radius: 7px;
       border: 1px solid #475569;
       background: #1e293b;
       color: #e2e8f0;
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: bold;
       cursor: pointer;
     }
     .gst-body-grid {
       flex: 1;
       display: grid;
-      grid-template-columns: 1.35fr 1fr;
+      grid-template-columns: 1.4fr 1fr;
       gap: 8px;
       align-items: stretch;
       min-height: 0;
@@ -222,11 +227,11 @@
     .gst-btn {
       width: 100%;
       height: 100%;
-      padding: 6px 2px;
+      padding: 4px 2px;
       border: none;
       border-radius: 8px;
-      font-size: 11.5px;
-      font-weight: bold;
+      font-size: 13.5px;
+      font-weight: 900;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -265,10 +270,10 @@
       border-top: 1px solid #334155;
       font-weight: bold;
       color: #4ade80;
-      font-size: 12.5px;
+      font-size: 13px;
     }
 
-    /* 3. Currency Section */
+    /* 3. Currency Section (Full big currency buttons) */
     .fx-section {
       background: #0f172a;
       border-radius: 12px;
@@ -276,45 +281,45 @@
       border: 1px solid #334155;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
       flex-shrink: 0;
     }
     .fx-title {
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: bold;
       color: #38bdf8;
       letter-spacing: 0.3px;
     }
     .fx-dir-btn {
-      padding: 3px 9px;
-      border-radius: 6px;
+      padding: 4px 10px;
+      border-radius: 7px;
       border: 1px solid #0284c7;
       background: #0c4a6e;
       color: #e0f2fe;
-      font-size: 9.5px;
+      font-size: 10.5px;
       font-weight: bold;
       cursor: pointer;
     }
     .fx-row-buttons {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 4px;
+      gap: 5px;
     }
     .fx-btn {
       width: 100%;
-      padding: 5px 2px;
-      border-radius: 7px;
+      padding: 8px 2px;
+      border-radius: 8px;
       border: 1px solid #334155;
       background: #1e293b;
       color: #f8fafc;
-      font-size: 9.5px;
-      font-weight: bold;
+      font-size: 12px;
+      font-weight: 900;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 1px;
+      gap: 2px;
     }
     .fx-btn.active {
       background: #0369a1;
@@ -322,9 +327,9 @@
       color: #ffffff;
     }
     .fx-rate-sub {
-      font-size: 8.5px;
-      color: #94a3b8;
-      font-weight: normal;
+      font-size: 9.5px;
+      color: #cbd5e1;
+      font-weight: bold;
     }
     .fx-btn.active .fx-rate-sub {
       color: #e0f2fe;
@@ -332,9 +337,9 @@
     .fx-summary-bar {
       background: #1e293b;
       border-radius: 9px;
-      padding: 5px 8px;
+      padding: 6px 9px;
       border: 1px dashed #475569;
-      font-size: 10px;
+      font-size: 11px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -345,7 +350,7 @@
       flex-direction: column;
       gap: 1px;
       color: #cbd5e1;
-      font-size: 9.5px;
+      font-size: 10.5px;
     }
     .fx-result-box {
       text-align: right;
@@ -354,11 +359,11 @@
       gap: 1px;
     }
     .fx-result-lbl {
-      font-size: 8.5px;
+      font-size: 9.5px;
       color: #94a3b8;
     }
     .fx-result-val {
-      font-size: 11.5px;
+      font-size: 13px;
       font-weight: bold;
       color: #38bdf8;
     }
@@ -447,7 +452,7 @@
 </head>
 <body>
 
-  <!-- SCREEN 1: Direct Calculator -> GST -> Currency -->
+  <!-- SCREEN 1: Calculator -> GST -> Currency -->
   <div id="calcScreen" class="calc-app">
     <div class="top-bar">
       <h1 class="app-name">Smart GST & INR Calc</h1>
@@ -536,11 +541,11 @@
       </div>
       <div class="fx-row-buttons">
         <button type="button" id="btnUSD" class="fx-btn active" onclick="convertCurrency('USD')">
-          <span>$ USD</span>
+          <span>USD</span>
           <span id="rateUSD" class="fx-rate-sub">92.4</span>
         </button>
         <button type="button" id="btnGBP" class="fx-btn" onclick="convertCurrency('GBP')">
-          <span>£ GBP</span>
+          <span>GBP</span>
           <span id="rateGBP" class="fx-rate-sub">117.0</span>
         </button>
         <button type="button" id="btnAED" class="fx-btn" onclick="convertCurrency('AED')">
@@ -548,11 +553,11 @@
           <span id="rateAED" class="fx-rate-sub">25.2</span>
         </button>
         <button type="button" id="btnEUR" class="fx-btn" onclick="convertCurrency('EUR')">
-          <span>€ EUR</span>
+          <span>EUR</span>
           <span id="rateEUR" class="fx-rate-sub">100.0</span>
         </button>
         <button type="button" id="btnSGD" class="fx-btn" onclick="convertCurrency('SGD')">
-          <span>S$ SGD</span>
+          <span>SGD</span>
           <span id="rateSGD" class="fx-rate-sub">69.0</span>
         </button>
       </div>
