@@ -39,7 +39,7 @@
       min-height: calc(100dvh - 12px);
       background: #1e293b;
       border-radius: 16px;
-      padding: 10px;
+      padding: 9px;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
       border: 1px solid #334155;
       display: flex;
@@ -53,7 +53,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 6px;
-      padding-bottom: 5px;
+      padding-bottom: 4px;
       border-bottom: 1px solid #334155;
       flex-shrink: 0;
     }
@@ -69,7 +69,7 @@
       gap: 6px;
     }
     .nav-screen-btn {
-      padding: 5px 10px;
+      padding: 4px 10px;
       border-radius: 8px;
       border: 1px solid #eab308;
       background: #facc15;
@@ -87,7 +87,7 @@
       border: 1px solid #334155;
     }
 
-    /* Display Screen */
+    /* 1. Calculator Display */
     .display-box {
       background: #0f172a;
       border-radius: 12px;
@@ -97,18 +97,18 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      min-height: 70px;
+      min-height: 64px;
       flex-shrink: 0;
     }
     .expr-line {
-      font-size: 12px;
+      font-size: 11.5px;
       color: #94a3b8;
-      min-height: 15px;
+      min-height: 14px;
       line-height: 1.2;
       word-break: break-all;
     }
     .main-num {
-      font-size: 28px;
+      font-size: 27px;
       font-weight: bold;
       color: #ffffff;
       margin-top: 2px;
@@ -116,119 +116,14 @@
       word-break: break-all;
     }
 
-    /* Live Breakdown Strip (GST + Currency Result) */
-    .summary-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 7px;
-      flex-shrink: 0;
-    }
-    .gst-summary, .fx-summary {
-      background: #0f172a;
-      border-radius: 10px;
-      padding: 7px 10px;
-      border: 1px dashed #475569;
-      font-size: 11px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .gst-row {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 2px;
-      color: #cbd5e1;
-      gap: 4px;
-    }
-    .gst-row:last-child {
-      margin-bottom: 0;
-      padding-top: 3px;
-      border-top: 1px solid #1e293b;
-      font-weight: bold;
-      color: #4ade80;
-      font-size: 12px;
-    }
-    .fx-highlight {
-      color: #38bdf8 !important;
-    }
-
-    /* 2-Column Workspace: Left GST | Right Wide Keypad */
-    .split-grid {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 32% 68%;
-      gap: 7px;
-      min-height: 0;
-    }
-
-    .gst-panel {
-      background: #0f172a;
-      border-radius: 12px;
-      padding: 6px;
-      border: 1px solid #334155;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      height: 100%;
-    }
-    .panel-label {
-      font-size: 10px;
-      font-weight: bold;
-      text-align: center;
-      color: #facc15;
-      letter-spacing: 0.3px;
-      flex-shrink: 0;
-    }
-    .gst-pair {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5px;
-      min-height: 0;
-    }
-    .gst-btn {
-      width: 100%;
-      height: 100%;
-      border: none;
-      border-radius: 9px;
-      font-size: 12px;
-      font-weight: bold;
-      cursor: pointer;
-      transition: transform 0.08s;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .gst-btn:active, .fx-btn:active, .key-btn:active, .fx-dir-btn:active { transform: scale(0.96); }
-    .gst-add {
-      background: #14532d;
-      color: #86efac;
-      border: 1px solid #166534;
-    }
-    .gst-sub {
-      background: #7f1d1d;
-      color: #fca5a5;
-      border: 1px solid #991b1b;
-    }
-    .gst-clear-btn {
-      padding: 8px 4px;
-      border-radius: 9px;
-      border: 1px solid #475569;
-      background: #1e293b;
-      color: #e2e8f0;
-      font-size: 10.5px;
-      font-weight: bold;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    /* Wide Number Keypad */
+    /* 1. Calculator Keypad */
     .num-panel {
+      flex: 1;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       grid-template-rows: repeat(5, 1fr);
-      gap: 6px;
-      height: 100%;
+      gap: 5px;
+      min-height: 0;
     }
     .key-btn {
       width: 100%;
@@ -244,6 +139,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+    .key-btn:active, .gst-btn:active, .fx-btn:active, .fx-dir-btn:active, .gst-clear-btn:active {
+      transform: scale(0.96);
     }
     .key-op {
       background: #0284c7;
@@ -264,59 +162,144 @@
       grid-column: span 2;
     }
 
-    /* Bottom Row-Wise Currency Bar */
-    .fx-bottom-bar {
+    /* 2. GST Section (Below Calculator) */
+    .gst-section {
       background: #0f172a;
       border-radius: 12px;
-      padding: 6px;
+      padding: 7px 8px;
       border: 1px solid #334155;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
       flex-shrink: 0;
     }
-    .fx-top-row {
+    .section-top-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 6px;
     }
-    .fx-label {
-      font-size: 10px;
+    .gst-title {
+      font-size: 10.5px;
+      font-weight: bold;
+      color: #facc15;
+      letter-spacing: 0.3px;
+    }
+    .gst-clear-btn {
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #e2e8f0;
+      font-size: 9.5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .gst-body-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 7px;
+      align-items: stretch;
+    }
+    .gst-buttons-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+    .gst-btn {
+      padding: 7px 2px;
+      border: none;
+      border-radius: 7px;
+      font-size: 10.5px;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gst-add {
+      background: #14532d;
+      color: #86efac;
+      border: 1px solid #166534;
+    }
+    .gst-sub {
+      background: #7f1d1d;
+      color: #fca5a5;
+      border: 1px solid #991b1b;
+    }
+    .gst-summary {
+      background: #1e293b;
+      border-radius: 9px;
+      padding: 6px 8px;
+      border: 1px dashed #475569;
+      font-size: 10.5px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+    }
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      color: #cbd5e1;
+      gap: 4px;
+    }
+    .summary-line.total-line {
+      margin-top: 2px;
+      padding-top: 3px;
+      border-top: 1px solid #334155;
+      font-weight: bold;
+      color: #4ade80;
+      font-size: 11.5px;
+    }
+
+    /* 3. Currency Section (Below GST) */
+    .fx-section {
+      background: #0f172a;
+      border-radius: 12px;
+      padding: 7px 8px;
+      border: 1px solid #334155;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .fx-title {
+      font-size: 10.5px;
       font-weight: bold;
       color: #38bdf8;
-      padding-left: 2px;
+      letter-spacing: 0.3px;
     }
     .fx-dir-btn {
-      padding: 4px 10px;
-      border-radius: 7px;
+      padding: 3px 9px;
+      border-radius: 6px;
       border: 1px solid #0284c7;
       background: #0c4a6e;
       color: #e0f2fe;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: bold;
       cursor: pointer;
     }
     .fx-row-buttons {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 5px;
+      gap: 4px;
     }
     .fx-btn {
       width: 100%;
-      padding: 7px 3px;
-      border-radius: 8px;
+      padding: 6px 2px;
+      border-radius: 7px;
       border: 1px solid #334155;
       background: #1e293b;
       color: #f8fafc;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: bold;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
+      gap: 1px;
     }
     .fx-btn.active {
       background: #0369a1;
@@ -324,12 +307,45 @@
       color: #ffffff;
     }
     .fx-rate-sub {
-      font-size: 9px;
+      font-size: 8.5px;
       color: #94a3b8;
       font-weight: normal;
     }
     .fx-btn.active .fx-rate-sub {
       color: #e0f2fe;
+    }
+    .fx-summary-bar {
+      background: #1e293b;
+      border-radius: 9px;
+      padding: 6px 8px;
+      border: 1px dashed #475569;
+      font-size: 10.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .fx-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      color: #cbd5e1;
+      font-size: 10px;
+    }
+    .fx-result-box {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .fx-result-lbl {
+      font-size: 9px;
+      color: #94a3b8;
+    }
+    .fx-result-val {
+      font-size: 12px;
+      font-weight: bold;
+      color: #38bdf8;
     }
 
     /* Loan Calculator Screen */
@@ -416,7 +432,7 @@
 </head>
 <body>
 
-  <!-- SCREEN 1: Main Calculator -->
+  <!-- SCREEN 1: Calculator -> GST -> Currency -->
   <div id="calcScreen" class="calc-app">
     <div class="top-bar">
       <h1 class="app-name">Smart GST & INR Calc</h1>
@@ -426,97 +442,78 @@
       </div>
     </div>
 
+    <!-- 1. Calculator Display & Keypad -->
     <div class="display-box">
       <div id="exprLine" class="expr-line"></div>
       <div id="mainNum" class="main-num">0</div>
     </div>
 
-    <div class="summary-grid">
-      <div class="gst-summary">
-        <div class="gst-row">
-          <span>Base:</span>
-          <span id="baseAmt">₹ 0.00</span>
-        </div>
-        <div class="gst-row">
-          <span id="gstRateLabel">GST (0%):</span>
-          <span id="gstAmt">₹ 0.00</span>
-        </div>
-        <div class="gst-row">
-          <span>Total:</span>
-          <span id="finalAmt">₹ 0.00</span>
-        </div>
-      </div>
+    <div class="num-panel">
+      <button type="button" class="key-btn key-clear" onclick="clearAll()">AC</button>
+      <button type="button" class="key-btn key-op" onclick="backspace()">⌫</button>
+      <button type="button" class="key-btn key-disc" onclick="applyDiscountMode()">DISC</button>
+      <button type="button" class="key-btn key-op" onclick="appendOp('/')">÷</button>
 
-      <div class="fx-summary">
-        <div class="gst-row">
-          <span>Input:</span>
-          <span id="fxInputAmt">₹ 0.00</span>
-        </div>
-        <div class="gst-row">
-          <span id="fxRateUsed">1 USD = ₹ 92.40</span>
-          <span id="fxDirectionText">INR→USD</span>
-        </div>
-        <div class="gst-row fx-highlight">
-          <span>Result:</span>
-          <span id="fxResultAmt">$ 0.00</span>
-        </div>
-      </div>
+      <button type="button" class="key-btn" onclick="appendNum('7')">7</button>
+      <button type="button" class="key-btn" onclick="appendNum('8')">8</button>
+      <button type="button" class="key-btn" onclick="appendNum('9')">9</button>
+      <button type="button" class="key-btn key-op" onclick="appendOp('*')">×</button>
+
+      <button type="button" class="key-btn" onclick="appendNum('4')">4</button>
+      <button type="button" class="key-btn" onclick="appendNum('5')">5</button>
+      <button type="button" class="key-btn" onclick="appendNum('6')">6</button>
+      <button type="button" class="key-btn key-op" onclick="appendOp('-')">−</button>
+
+      <button type="button" class="key-btn" onclick="appendNum('1')">1</button>
+      <button type="button" class="key-btn" onclick="appendNum('2')">2</button>
+      <button type="button" class="key-btn" onclick="appendNum('3')">3</button>
+      <button type="button" class="key-btn key-op" onclick="appendOp('+')">+</button>
+
+      <button type="button" class="key-btn" onclick="appendNum('0')">0</button>
+      <button type="button" class="key-btn" onclick="appendNum('.')">.</button>
+      <button type="button" class="key-btn key-eq" onclick="calculateResult()">=</button>
     </div>
 
-    <!-- 2-Column Workspace: Left GST | Right Wide Keypad -->
-    <div class="split-grid">
-      <div class="gst-panel">
-        <div class="panel-label">GST %</div>
-        <div class="gst-pair">
+    <!-- 2. GST Calculation Section -->
+    <div class="gst-section">
+      <div class="section-top-row">
+        <span class="gst-title">GST CALCULATION</span>
+        <button type="button" class="gst-clear-btn" onclick="resetGSTBox()">Clear GST</button>
+      </div>
+      <div class="gst-body-grid">
+        <div class="gst-buttons-grid">
           <button type="button" class="gst-btn gst-add" onclick="calcGST(3, true)">+3%</button>
           <button type="button" class="gst-btn gst-sub" onclick="calcGST(3, false)">-3%</button>
-        </div>
-        <div class="gst-pair">
           <button type="button" class="gst-btn gst-add" onclick="calcGST(5, true)">+5%</button>
           <button type="button" class="gst-btn gst-sub" onclick="calcGST(5, false)">-5%</button>
-        </div>
-        <div class="gst-pair">
+
           <button type="button" class="gst-btn gst-add" onclick="calcGST(18, true)">+18%</button>
           <button type="button" class="gst-btn gst-sub" onclick="calcGST(18, false)">-18%</button>
-        </div>
-        <div class="gst-pair">
           <button type="button" class="gst-btn gst-add" onclick="calcGST(40, true)">+40%</button>
           <button type="button" class="gst-btn gst-sub" onclick="calcGST(40, false)">-40%</button>
         </div>
-        <button type="button" class="gst-clear-btn" onclick="resetGSTBox()">Clear GST</button>
-      </div>
 
-      <div class="num-panel">
-        <button type="button" class="key-btn key-clear" onclick="clearAll()">AC</button>
-        <button type="button" class="key-btn key-op" onclick="backspace()">⌫</button>
-        <button type="button" class="key-btn key-disc" onclick="applyDiscountMode()">DISC</button>
-        <button type="button" class="key-btn key-op" onclick="appendOp('/')">÷</button>
-
-        <button type="button" class="key-btn" onclick="appendNum('7')">7</button>
-        <button type="button" class="key-btn" onclick="appendNum('8')">8</button>
-        <button type="button" class="key-btn" onclick="appendNum('9')">9</button>
-        <button type="button" class="key-btn key-op" onclick="appendOp('*')">×</button>
-
-        <button type="button" class="key-btn" onclick="appendNum('4')">4</button>
-        <button type="button" class="key-btn" onclick="appendNum('5')">5</button>
-        <button type="button" class="key-btn" onclick="appendNum('6')">6</button>
-        <button type="button" class="key-btn key-op" onclick="appendOp('-')">−</button>
-
-        <button type="button" class="key-btn" onclick="appendNum('1')">1</button>
-        <button type="button" class="key-btn" onclick="appendNum('2')">2</button>
-        <button type="button" class="key-btn" onclick="appendNum('3')">3</button>
-        <button type="button" class="key-btn key-op" onclick="appendOp('+')">+</button>
-
-        <button type="button" class="key-btn" onclick="appendNum('0')">0</button>
-        <button type="button" class="key-btn" onclick="appendNum('.')">.</button>
-        <button type="button" class="key-btn key-eq" onclick="calculateResult()">=</button>
+        <div class="gst-summary">
+          <div class="summary-line">
+            <span>Base:</span>
+            <span id="baseAmt">₹ 0.00</span>
+          </div>
+          <div class="summary-line">
+            <span id="gstRateLabel">GST (0%):</span>
+            <span id="gstAmt">₹ 0.00</span>
+          </div>
+          <div class="summary-line total-line">
+            <span>Total:</span>
+            <span id="finalAmt">₹ 0.00</span>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- Bottom Row-Wise Currency Bar -->
-    <div class="fx-bottom-bar">
-      <div class="fx-top-row">
-        <span class="fx-label">₹ CURRENCY CONVERSION</span>
+    <!-- 3. Currency Conversion Section -->
+    <div class="fx-section">
+      <div class="section-top-row">
+        <span class="fx-title">CURRENCY CONVERSION</span>
         <button type="button" id="fxDirBtn" class="fx-dir-btn" onclick="toggleFxDirection()">INR → FX</button>
       </div>
       <div class="fx-row-buttons">
@@ -540,6 +537,16 @@
           <span>S$ SGD</span>
           <span id="rateSGD" class="fx-rate-sub">69.0</span>
         </button>
+      </div>
+      <div class="fx-summary-bar">
+        <div class="fx-meta">
+          <span id="fxInputAmt">Input: ₹ 0.00</span>
+          <span id="fxRateUsed">1 USD = ₹ 92.40 (INR→USD)</span>
+        </div>
+        <div class="fx-result-box">
+          <span class="fx-result-lbl">Converted</span>
+          <span id="fxResultAmt" class="fx-result-val">$ 0.00</span>
+        </div>
       </div>
     </div>
   </div>
@@ -843,15 +850,15 @@
       var amt = currentExpr ? safeEval(currentExpr) : 0;
       var rate = inrPerUnit[selectedCurrency] || 1;
       var sym = currencySymbols[selectedCurrency] || selectedCurrency;
-      document.getElementById('fxRateUsed').textContent = '1 ' + selectedCurrency + ' = ₹ ' + rate.toFixed(2);
+      var dirText = isInrToForeign ? ('INR→' + selectedCurrency) : (selectedCurrency + '→INR');
+
+      document.getElementById('fxRateUsed').textContent = '1 ' + selectedCurrency + ' = ₹ ' + rate.toFixed(2) + ' (' + dirText + ')';
 
       if (isInrToForeign) {
-        document.getElementById('fxDirectionText').textContent = 'INR→' + selectedCurrency;
-        document.getElementById('fxInputAmt').textContent = '₹ ' + amt.toFixed(2);
+        document.getElementById('fxInputAmt').textContent = 'Input: ₹ ' + amt.toFixed(2);
         document.getElementById('fxResultAmt').textContent = sym + ' ' + (amt / rate).toFixed(2);
       } else {
-        document.getElementById('fxDirectionText').textContent = selectedCurrency + '→INR';
-        document.getElementById('fxInputAmt').textContent = sym + ' ' + amt.toFixed(2);
+        document.getElementById('fxInputAmt').textContent = 'Input: ' + sym + ' ' + amt.toFixed(2);
         document.getElementById('fxResultAmt').textContent = '₹ ' + (amt * rate).toFixed(2);
       }
     }
