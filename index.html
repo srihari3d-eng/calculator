@@ -118,7 +118,7 @@
       gap: 7px;
     }
 
-    /* Left GST Panel */
+    /* Left GST & Right FX Panels */
     .gst-panel, .fx-panel {
       background: #0f172a;
       border-radius: 12px;
@@ -399,9 +399,9 @@
           <span>€ EUR</span>
           <span id="rateEUR" class="fx-rate-sub">91.5</span>
         </button>
-        <button type="button" id="btnSAR" class="fx-btn" onclick="convertCurrency('SAR')">
-          <span>﷼ SAR</span>
-          <span id="rateSAR" class="fx-rate-sub">22.5</span>
+        <button type="button" id="btnSGD" class="fx-btn" onclick="convertCurrency('SGD')">
+          <span>S$ SGD</span>
+          <span id="rateSGD" class="fx-rate-sub">63.0</span>
         </button>
       </div>
     </div>
@@ -410,7 +410,7 @@
   <script>
     var currentExpr = '';
     var selectedCurrency = 'USD';
-    var isInrToForeign = true; // true: INR -> Foreign, false: Foreign -> INR
+    var isInrToForeign = true;
 
     // Approximate fallback rates (1 Foreign Unit = X INR)
     var inrPerUnit = {
@@ -418,7 +418,7 @@
       GBP: 107.00,
       AED: 23.01,
       EUR: 91.50,
-      SAR: 22.53
+      SGD: 63.00
     };
 
     var currencySymbols = {
@@ -426,7 +426,7 @@
       GBP: '£',
       AED: 'AED',
       EUR: '€',
-      SAR: 'SAR'
+      SGD: 'S$'
     };
 
     function fetchLiveRates() {
@@ -434,7 +434,7 @@
         .then(function(res) { return res.json(); })
         .then(function(data) {
           if (data && data.result === 'success' && data.rates) {
-            ['USD', 'GBP', 'AED', 'EUR', 'SAR'].forEach(function(code) {
+            ['USD', 'GBP', 'AED', 'EUR', 'SGD'].forEach(function(code) {
               if (data.rates[code] && data.rates[code] > 0) {
                 inrPerUnit[code] = Number((1 / data.rates[code]).toFixed(2));
                 var el = document.getElementById('rate' + code);
@@ -580,7 +580,7 @@
 
     function convertCurrency(code) {
       selectedCurrency = code;
-      ['USD', 'GBP', 'AED', 'EUR', 'SAR'].forEach(function(c) {
+      ['USD', 'GBP', 'AED', 'EUR', 'SGD'].forEach(function(c) {
         var btn = document.getElementById('btn' + c);
         if (btn) btn.classList.toggle('active', c === code);
       });
