@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="google" content="notranslate" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>GST Calculator</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f172a" />
+  <style>
+    * { box-sizing: border-box; user-select: none; }
+    body {
+      margin: 0;
+      padding: 8px;
+      font-family: Arial, sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .calc-app {
+      width: 100%;
+      max-width: 440px;
+      background: #1e293b;
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      border: 1px solid #334155;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #334155;
+    }
+    .app-name {
+      font-size: 14px;
+      font-weight: bold;
+      color: #38bdf8;
+      margin: 0;
+    }
+    .mode-tag {
+      font-size: 10px;
+      background: #0f172a;
+      color: #94a3b8;
+      padding: 3px 8px;
+      border-radius: 20px;
+      border: 1px solid #334155;
+    }
+
+    /* Display Screen */
+    .display-box {
+      background: #0f172a;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      border: 1px solid #334155;
+      text-align: right;
+    }
+    .expr-line {
+      font-size: 12px;
+      color: #94a3b8;
+      min-height: 16px;
+      word-break: break-all;
+    }
+    .main-num {
+      font-size: 26px;
+      font-weight: bold;
+      color: #ffffff;
+      margin-top: 2px;
+      word-break: break-all;
+    }
+
+    /* GST Breakdown Strip */
+    .gst-summary {
+      background: #0f172a;
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      border: 1px dashed #475569;
+      font-size: 11px;
+    }
+    .gst-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 3px;
+      color: #cbd5e1;
+    }
+    .gst-row:last-child {
+      margin-bottom: 0;
+      padding-top: 4px;
+      border-top: 1px solid #1e293b;
+      font-weight: bold;
+      color: #4ade80;
+      font-size: 12px;
+    }
+
+    /* Split Workspace: Left GST | Right Keypad */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 38% 62%;
+      gap: 8px;
+    }
+
+    /* Left GST Panel */
+    .gst-panel {
+      background: #0f172a;
+      border-radius: 12px;
+      padding: 7px;
+      border: 1px solid #334155;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .panel-label {
+      font-size: 10px;
+      font-weight: bold;
+      text-align: center;
+      color: #facc15;
+      margin-bottom: 2px;
+      letter-spacing: 0.5px;
+    }
+    .gst-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+    }
+    .gst-btn {
+      padding: 9px 2px;
+      border: none;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.08s;
+    }
+    .gst-btn:active { transform: scale(0.95); }
+    .gst-add {
+      background: #14532d;
+      color: #86efac;
+      border: 1px solid #166534;
+    }
+    .gst-sub {
+      background: #7f1d1d;
+      color: #fca5a5;
+      border: 1px solid #991b1b;
+    }
+    .gst-clear-btn {
+      margin-top: auto;
+      padding: 7px 4px;
+      border-radius: 7px;
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #e2e8f0;
+      font-size: 10px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* Right Number Keypad */
+    .num-panel {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .key-btn {
+      padding: 13px 4px;
+      border: none;
+      border-radius: 9px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      background: #334155;
+      color: #ffffff;
+      transition: transform 0.08s, background 0.12s;
+    }
+    .key-btn:active { transform: scale(0.95); }
+    .key-op {
+      background: #0284c7;
+      color: #ffffff;
+    }
+    .key-clear {
+      background: #dc2626;
+      color: #ffffff;
+    }
+    .key-eq {
+      background: #16a34a;
+      color: #ffffff;
+      grid-column: span 2;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calc-app">
+    <div class="top-bar">
+      <h1 class="app-name">Smart GST Calculator</h1>
+      <span class="mode-tag">Split Mode</span>
+    </div>
+
+    <!-- Main Calculator Display -->
+    <div class="display-box">
+      <div id="exprLine" class="expr-line"></div>
+      <div id="mainNum" class="main-num">0</div>
+    </div>
+
+    <!-- Live GST Calculation Details -->
+    <div class="gst-summary">
+      <div class="gst-row">
+        <span>Base Amount:</span>
+        <span id="baseAmt">₹ 0.00</span>
+      </div>
+      <div class="gst-row">
+        <span id="gstRateLabel">GST (0%):</span>
+        <span id="gstAmt">₹ 0.00 (CGST 0 + SGST 0)</span>
+      </div>
+      <div class="gst-row">
+        <span>Final Total:</span>
+        <span id="finalAmt">₹ 0.00</span>
+      </div>
+    </div>
+
+    <!-- Two Sides: Left = GST | Right = Numbers -->
+    <div class="split-grid">
+      <!-- Left Side: GST Buttons -->
+      <div class="gst-panel">
+        <div class="panel-label">GST SLABS</div>
+
+        <div class="gst-pair">
+          <button type="button" class="gst-btn gst-add" onclick="calcGST(3, true)">+3%</button>
+          <button type="button" class="gst-btn gst-sub" onclick="calcGST(3, false)">-3%</button>
+        </div>
+        <div class="gst-pair">
+          <button type="button" class="gst-btn gst-add" onclick="calcGST(5, true)">+5%</button>
+          <button type="button" class="gst-btn gst-sub" onclick="calcGST(5, false)">-5%</button>
+        </div>
+        <div class="gst-pair">
+          <button type="button" class="gst-btn gst-add" onclick="calcGST(12, true)">+12%</button>
+          <button type="button" class="gst-btn gst-sub" onclick="calcGST(12, false)">-12%</button>
+        </div>
+        <div class="gst-pair">
+          <button type="button" class="gst-btn gst-add" onclick="calcGST(18, true)">+18%</button>
+          <button type="button" class="gst-btn gst-sub" onclick="calcGST(18, false)">-18%</button>
+        </div>
+        <div class="gst-pair">
+          <button type="button" class="gst-btn gst-add" onclick="calcGST(28, true)">+28%</button>
+          <button type="button" class="gst-btn gst-sub" onclick="calcGST(28, false)">-28%</button>
+        </div>
+
+        <button type="button" class="gst-clear-btn" onclick="resetGSTBox()">Clear GST</button>
+      </div>
+
+      <!-- Right Side: Numbers & Arithmetic -->
+      <div class="num-panel">
+        <button type="button" class="key-btn key-clear" onclick="clearAll()">AC</button>
+        <button type="button" class="key-btn key-op" onclick="backspace()">⌫</button>
+        <button type="button" class="key-btn key-op" onclick="appendOp('%')">%</button>
+        <button type="button" class="key-btn key-op" onclick="appendOp('/')">÷</button>
+
+        <button type="button" class="key-btn" onclick="appendNum('7')">7</button>
+        <button type="button" class="key-btn" onclick="appendNum('8')">8</button>
+        <button type="button" class="key-btn" onclick="appendNum('9')">9</button>
+        <button type="button" class="key-btn key-op" onclick="appendOp('*')">×</button>
+
+        <button type="button" class="key-btn" onclick="appendNum('4')">4</button>
+        <button type="button" class="key-btn" onclick="appendNum('5')">5</button>
+        <button type="button" class="key-btn" onclick="appendNum('6')">6</button>
+        <button type="button" class="key-btn key-op" onclick="appendOp('-')">−</button>
+
+        <button type="button" class="key-btn" onclick="appendNum('1')">1</button>
+        <button type="button" class="key-btn" onclick="appendNum('2')">2</button>
+        <button type="button" class="key-btn" onclick="appendNum('3')">3</button>
+        <button type="button" class="key-btn key-op" onclick="appendOp('+')">+</button>
+
+        <button type="button" class="key-btn" onclick="appendNum('0')">0</button>
+        <button type="button" class="key-btn" onclick="appendNum('.')">.</button>
+        <button type="button" class="key-btn key-eq" onclick="calculateResult()">=</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var currentExpr = '';
+
+    function updateDisplay(val) {
+      document.getElementById('mainNum').textContent = val || '0';
+      document.getElementById('exprLine').textContent = currentExpr
+        .replace(/\*/g, '×')
+        .replace(/\//g, '÷');
+    }
+
+    function appendNum(num) {
+      if (currentExpr === '0' && num !== '.') {
+        currentExpr = num;
+      } else {
+        currentExpr += num;
+      }
+      updateDisplay(currentExpr);
+    }
+
+    function appendOp(op) {
+      if (!currentExpr) return;
+      var last = currentExpr.slice(-1);
+      if ('+-*/%'.indexOf(last) !== -1) {
+        currentExpr = currentExpr.slice(0, -1) + op;
+      } else {
+        currentExpr += op;
+      }
+      updateDisplay(currentExpr);
+    }
+
+    function backspace() {
+      currentExpr = currentExpr.slice(0, -1);
+      updateDisplay(currentExpr || '0');
+    }
+
+    function clearAll() {
+      currentExpr = '';
+      updateDisplay('0');
+      resetGSTBox();
+    }
+
+    function resetGSTBox() {
+      document.getElementById('baseAmt').textContent = '₹ 0.00';
+      document.getElementById('gstRateLabel').textContent = 'GST (0%):';
+      document.getElementById('gstAmt').textContent = '₹ 0.00 (CGST 0 + SGST 0)';
+      document.getElementById('finalAmt').textContent = '₹ 0.00';
+    }
+
+    function safeEval(expr) {
+      if (!expr) return 0;
+      var cleaned = expr.replace(/[^0-9+\-*/.%]/g, '');
+      cleaned = cleaned.replace(/(\d+(\.\d+)?)%/g, '($1/100)');
+      try {
+        var res = Function('"use strict"; return (' + cleaned + ')')();
+        return isFinite(res) ? Number(res.toFixed(2)) : 0;
+      } catch (e) {
+        return parseFloat(document.getElementById('mainNum').textContent) || 0;
+      }
+    }
+
+    function calculateResult() {
+      if (!currentExpr) return;
+      var result = safeEval(currentExpr);
+      document.getElementById('exprLine').textContent = currentExpr
+        .replace(/\*/g, '×')
+        .replace(/\//g, '÷') + ' =';
+      currentExpr = String(result);
+      document.getElementById('mainNum').textContent = currentExpr;
+    }
+
+    function calcGST(rate, isAdd) {
+      var amt = currentExpr ? safeEval(currentExpr) : 0;
+      if (amt <= 0) return;
+
+      var base = 0;
+      var gstTotal = 0;
+      var finalTotal = 0;
+
+      if (isAdd) {
+        // Exclusive GST (+GST)
+        base = amt;
+        gstTotal = (base * rate) / 100;
+        finalTotal = base + gstTotal;
+        document.getElementById('gstRateLabel').textContent = '+' + rate + '% GST:';
+      } else {
+        // Inclusive GST (-GST / Reverse GST)
+        finalTotal = amt;
+        base = finalTotal / (1 + rate / 100);
+        gstTotal = finalTotal - base;
+        document.getElementById('gstRateLabel').textContent = '-' + rate + '% GST (Incl.):';
+      }
+
+      var halfGst = gstTotal / 2;
+
+      document.getElementById('baseAmt').textContent = '₹ ' + base.toFixed(2);
+      document.getElementById('gstAmt').textContent =
+        '₹ ' + gstTotal.toFixed(2) + ' (CGST ' + halfGst.toFixed(2) + ' + SGST ' + halfGst.toFixed(2) + ')';
+      document.getElementById('finalAmt').textContent = '₹ ' + finalTotal.toFixed(2);
+
+      currentExpr = finalTotal.toFixed(2);
+      document.getElementById('mainNum').textContent = currentExpr;
+    }
+  </script>
+</body>
+</html>
