@@ -45,10 +45,144 @@ jobs:
             "appId": "io.github.srihari3d_eng.Calc",
             "appName": "Smart Calculator",
             "webDir": "www",
-            "backgroundColor": "#0f172a"
+            "backgroundColor": "#0f172a",
+            "plugins": {
+              "SystemBars": {
+                "insetsHandling": "native",
+                "style": "DARK"
+              }
+            }
           }
           EOF
           npx cap add android
+
+      - name: Add built-in Android VoiceInput plugin (no npm plugin needed)
+        run: |
+          python3 - << 'PY'
+          import glob, os, re, textwrap
+
+          matches = glob.glob("android/app/src/main/java/**/MainActivity.java", recursive=True)
+          if not matches:
+              raise FileNotFoundError("MainActivity.java not found")
+          main_path = matches[0]
+          pkg_dir = os.path.dirname(main_path)
+
+          with open(main_path, "r", encoding="utf-8") as f:
+              orig = f.read()
+          m = re.search(r"package\s+([A-Za-z0-9_.]+)\s*;", orig)
+          if not m:
+              raise RuntimeError("Could not detect package name in MainActivity.java")
+          pkg = m.group(1)
+
+          voice_java = textwrap.dedent(f"""
+              package {pkg};
+
+              import android.app.Activity;
+              import android.content.ActivityNotFoundException;
+              import android.content.Intent;
+              import android.speech.RecognizerIntent;
+              import androidx.activity.result.ActivityResult;
+              import com.getcapacitor.JSArray;
+              import com.getcapacitor.JSObject;
+              import com.getcapacitor.Plugin;
+              import com.getcapacitor.PluginCall;
+              import com.getcapacitor.PluginMethod;
+              import com.getcapacitor.annotation.ActivityCallback;
+              import com.getcapacitor.annotation.CapacitorPlugin;
+              import java.util.ArrayList;
+
+              @CapacitorPlugin(name = "VoiceInput")
+              public class VoiceInputPlugin extends Plugin {{
+                  @PluginMethod
+                  public void start(PluginCall call) {{
+                      String language = call.getString("language", "en-IN");
+                      String prompt = call.getString("prompt", "Speak now");
+                      if (language == null || language.isEmpty()) language = "en-IN";
+                      if (prompt == null || prompt.isEmpty()) prompt = "Speak now";
+
+                      Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+                      intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+                      intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, language);
+                      intent.putExtra(RecognizerIntent.EXTRA_PROMPT, prompt);
+                      intent.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 3);
+
+                      try {{
+                          startActivityForResult(call, intent, "onVoiceResult");
+                      }} catch (ActivityNotFoundException e) {{
+                          call.reject("Voice input service not available on this phone");
+                      }} catch (Exception e) {{
+                          call.reject("Unable to start voice input: " + e.getMessage());
+                      }}
+                  }}
+
+                  @ActivityCallback
+                  public void onVoiceResult(PluginCall call, ActivityResult result) {{
+                      if (call == null) {{
+                          return;
+                      }}
+                      if (result.getResultCode() == Activity.RESULT_OK && result.getData() != null) {{
+                          ArrayList<String> matches = result.getData().getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
+                          JSArray arr = new JSArray();
+                          if (matches != null) {{
+                              for (String item : matches) {{
+                                  arr.put(item);
+                              }}
+                          }}
+                          JSObject ret = new JSObject();
+                          ret.put("matches", arr);
+                          call.resolve(ret);
+                      }} else if (result.getResultCode() == Activity.RESULT_CANCELED) {{
+                          call.reject("Voice cancelled");
+                      }} else {{
+                          call.reject("No speech detected");
+                      }}
+                  }}
+              }}
+          """).lstrip()
+          with open(os.path.join(pkg_dir, "VoiceInputPlugin.java"), "w", encoding="utf-8") as f:
+              f.write(voice_java)
+
+          main_java = textwrap.dedent(f"""
+              package {pkg};
+
+              import android.os.Bundle;
+              import com.getcapacitor.BridgeActivity;
+
+              public class MainActivity extends BridgeActivity {{
+                  @Override
+                  public void onCreate(Bundle savedInstanceState) {{
+                      registerPlugin(VoiceInputPlugin.class);
+                      super.onCreate(savedInstanceState);
+                  }}
+              }}
+          """).lstrip()
+          with open(main_path, "w", encoding="utf-8") as f:
+              f.write(main_java)
+
+          manifest_path = "android/app/src/main/AndroidManifest.xml"
+          with open(manifest_path, "r", encoding="utf-8") as f:
+              xml = f.read()
+
+          additions = []
+          if "android.permission.INTERNET" not in xml:
+              additions.append('    <uses-permission android:name="android.permission.INTERNET" />')
+          if "android.speech.action.RECOGNIZE_SPEECH" not in xml:
+              additions.append(
+                  '    <queries>\n'
+                  '        <intent>\n'
+                  '            <action android:name="android.speech.action.RECOGNIZE_SPEECH" />\n'
+                  '        </intent>\n'
+                  '        <intent>\n'
+                  '            <action android:name="android.speech.RecognitionService" />\n'
+                  '        </intent>\n'
+                  '    </queries>'
+              )
+
+          if additions:
+              xml = xml.replace("</manifest>", "\n".join(additions) + "\n</manifest>")
+              with open(manifest_path, "w", encoding="utf-8") as f:
+                  f.write(xml)
+          PY
 
       - name: Apply app icon from icon-192.png
         run: |
