@@ -204,7 +204,7 @@
       word-break: break-word;
     }
 
-    /* 2. Main Keypad (4x5: Row 4 has %, Row 5 has AC, ⌫, DISC, +) */
+    /* 2. Main Keypad (4x5: Row 4 = 0 . % +, Row 5 = AC ⌫ DISC =) */
     .num-panel {
       flex: 1.25;
       display: grid;
@@ -568,7 +568,7 @@
       </div>
     </div>
 
-    <!-- Main Keypad: % and + INTERCHANGED -->
+    <!-- Main Keypad: Row 4 = 0 . % + | Row 5 = AC ⌫ DISC = -->
     <div id="calcKeypad" class="num-panel">
       <!-- Row 1 -->
       <button type="button" class="key-btn" data-num="7">7</button>
@@ -588,17 +588,17 @@
       <button type="button" class="key-btn" data-num="3">3</button>
       <button type="button" class="key-btn key-op" data-op="-">−</button>
 
-      <!-- Row 4: % moved here (was +) -->
+      <!-- Row 4: % in previous = place, + directly above = -->
       <button type="button" class="key-btn" data-num="0">0</button>
       <button type="button" class="key-btn" data-num=".">.</button>
-      <button type="button" class="key-btn key-eq" data-action="eq">=</button>
       <button type="button" class="key-btn key-pct" data-action="pct">%</button>
+      <button type="button" class="key-btn key-op" data-op="+">+</button>
 
-      <!-- Row 5: AC, Delete, DISC, + (+ moved here, was %) -->
+      <!-- Row 5: AC, Delete, DISC, = in bottom-right corner -->
       <button type="button" class="key-btn key-clear" data-action="ac">AC</button>
       <button type="button" class="key-btn key-del" data-action="del" aria-label="Delete" title="Delete">⌫</button>
       <button type="button" class="key-btn key-disc" data-action="disc">DISC</button>
-      <button type="button" class="key-btn key-op" data-op="+">+</button>
+      <button type="button" class="key-btn key-eq" data-action="eq">=</button>
     </div>
 
     <div id="gstSection" class="gst-section">
@@ -818,7 +818,6 @@
           }
         }
 
-        // Surface unexpected JS errors visibly instead of freezing silently
         window.addEventListener('error', function(ev) {
           if (ev && ev.message) {
             showStatus(calcStatusEl, 'Error: ' + ev.message, true, 5000);
@@ -1382,7 +1381,7 @@
           s = s.replace(/₹|\brupees?\b|\brs\.?\b|\binr\b|\bcalculate\b|\bwhat is\b|\bplease\b/g, ' ');
           s = s.replace(/×/g, ' * ').replace(/÷/g, ' / ').replace(/−|–/g, ' - ');
           s = s.replace(/([+*/%])/g, ' $1 ');
-          s = s.replace(/(\d)-(\d)/g, '$1 - $2');
+          s = s.replace(/(\d)-/g, '$1 - ').replace(/-(\d)/g, ' - $1');
           s = s.replace(/\bper\s+cent\b|\bpercentage\b|\bpercent\b|\bpct\b/g, ' % ');
           s = s.replace(/\bpoint\b|\bdot\b/g, ' . ');
           s = s.replace(/\s+/g, ' ').trim();
@@ -1440,298 +1439,4 @@
               currentExpr = String(Number(payable.toFixed(2)));
               mainNumEl.textContent = currentExpr;
               isDiscountInput = false;
-              discountBaseAmt = null;
-              justCalculated = true;
-              showStatus(calcStatusEl, 'Heard: "' + orig + '"', false, 3500);
-              return;
-            }
-          }
-
-          var ofMatch = norm.match(/^(\d+(?:\.\d+)?)\s*%\s*of\s*(\d+(?:\.\d+)?)$/);
-          if (ofMatch) {
-            currentExpr = ofMatch[2] + '*' + ofMatch[1] + '%';
-            isDiscountInput = false;
-            discountBaseAmt = null;
-            calculateResult();
-            showStatus(calcStatusEl, 'Heard: "' + orig + '"', false, 3500);
-            return;
-          }
-
-          var expr = norm
-            .replace(/\b(is equal to|equals?|total|answer)\b/g, ' ')
-            .replace(/\b(plus|add|added to|and)\b/g, ' + ')
-            .replace(/\b(minus|subtract|less|take away)\b/g, ' - ')
-            .replace(/\b(multiplied by|multiply by|multiply|times|into|x)\b/g, ' * ')
-            .replace(/\b(divided by|divide by|divide|over|by)\b/g, ' / ')
-            .replace(/\bof\b/g, ' * ')
-            .replace(/[^0-9+\-*/.%]/g, '')
-            .replace(/([+\-*/]){2,}/g, function(m) { return m.slice(-1); })
-            .replace(/^[+*/]+/, '')
-            .replace(/[+\-*/]+$/, '');
-
-          if (!expr || !/\d/.test(expr)) {
-            showStatus(calcStatusEl, 'Could not read math: "' + orig + '"', true, 3200);
-            return;
-          }
-
-          isDiscountInput = false;
-          discountBaseAmt = null;
-          currentExpr = expr;
-          if (/[+\-*/%]/.test(expr.slice(1))) calculateResult();
-          else { justCalculated = false; updateDisplay(currentExpr); }
-          showStatus(calcStatusEl, 'Heard: "' + orig + '"', false, 3500);
-        }
-
-        function handleVoiceTranscriptFx(rawText) {
-          var orig = String(rawText || '').trim();
-          if (!orig) return;
-          var norm = normalizeSpokenMath(orig);
-          if (/\b(clear|reset)\b/.test(norm)) {
-            resetFxAmount();
-            showStatus(fxStatusEl, 'Cleared', false, 1800);
-            return;
-          }
-          var numMatch = norm.match(/\d+(?:\.\d+)?/);
-          if (!numMatch) {
-            showStatus(fxStatusEl, 'No amount heard: "' + orig + '"', true, 3000);
-            return;
-          }
-          fxAmountStr = numMatch[0].slice(0, 14);
-          updateFxInputUI();
-          showStatus(fxStatusEl, 'Heard: "' + orig + '"', false, 3000);
-        }
-
-        function setListeningUI(targetMode, active) {
-          isListening = active;
-          var calcBtn = document.getElementById('voiceCalcBtn');
-          var calcLbl = document.getElementById('voiceCalcLbl');
-          var fxBtn = document.getElementById('voiceFxBtn');
-          if (calcBtn) calcBtn.classList.toggle('listening', active && targetMode === 'calc');
-          if (calcLbl) calcLbl.textContent = (active && targetMode === 'calc') ? 'STOP' : 'VOICE';
-          if (fxBtn) fxBtn.classList.toggle('listening', active && targetMode === 'fx');
-        }
-
-        function stopVoiceIfActive() {
-          if (activeWebRec) {
-            try { activeWebRec.abort(); } catch (e) {}
-            activeWebRec = null;
-          }
-          setListeningUI('', false);
-        }
-
-        function startVoiceInput(targetMode) {
-          var statusTarget = targetMode === 'fx' ? fxStatusEl : calcStatusEl;
-          var onText = targetMode === 'fx' ? handleVoiceTranscriptFx : handleVoiceTranscriptCalc;
-          var promptMsg = targetMode === 'fx'
-            ? 'Speak amount (e.g. 10000 or 2 lakh)'
-            : 'Speak math (e.g. 455 plus 10 percent)';
-
-          if (isListening) {
-            stopVoiceIfActive();
-            if (isNativeCapacitor()) {
-              var nativeStop = window.Capacitor.Plugins && window.Capacitor.Plugins.SpeechRecognition;
-              if (nativeStop && typeof nativeStop.stop === 'function') {
-                try { nativeStop.stop(); } catch (e) {}
-              }
-            }
-            showStatus(statusTarget, 'Voice stopped', false, 1500);
-            return;
-          }
-
-          if (isNativeCapacitor()) {
-            var plugin = window.Capacitor.Plugins && window.Capacitor.Plugins.SpeechRecognition;
-            if (!plugin) {
-              showStatus(statusTarget, 'Rebuild APK with SpeechRecognition plugin', true, 4500);
-              return;
-            }
-            setListeningUI(targetMode, true);
-            showStatus(statusTarget, 'Listening...', false, 0);
-
-            plugin.available()
-              .then(function(availRes) {
-                if (!availRes || !availRes.available) throw new Error('Speech service not available');
-                return plugin.requestPermissions();
-              })
-              .then(function(permRes) {
-                var state = permRes && (permRes.speechRecognition || permRes.microphone);
-                if (state && state !== 'granted') throw new Error('Allow Microphone permission in Settings');
-                return plugin.start({
-                  language: 'en-IN',
-                  maxResults: 3,
-                  partialResults: false,
-                  popup: true,
-                  prompt: promptMsg
-                });
-              })
-              .then(function(res) {
-                setListeningUI('', false);
-                var text = res && res.matches && res.matches[0];
-                if (text) onText(text);
-                else showStatus(statusTarget, 'Did not catch that — try again', false, 2200);
-              })
-              .catch(function(err) {
-                setListeningUI('', false);
-                var msg = (err && err.message) ? err.message : 'Voice cancelled';
-                var isCancel = /cancel|dismiss|no match|no speech/i.test(msg);
-                showStatus(statusTarget, isCancel ? 'Voice cancelled' : msg, !isCancel, 3200);
-              });
-            return;
-          }
-
-          var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-          if (!SpeechRec) {
-            showStatus(statusTarget, 'Voice needs Chrome or Android APK', true, 3500);
-            return;
-          }
-
-          try {
-            var rec = new SpeechRec();
-            rec.lang = 'en-IN';
-            rec.interimResults = false;
-            rec.maxAlternatives = 3;
-            activeWebRec = rec;
-
-            rec.onstart = function() {
-              setListeningUI(targetMode, true);
-              showStatus(statusTarget, 'Listening... speak now', false, 0);
-            };
-            rec.onresult = function(event) {
-              var transcript = (event && event.results && event.results[0] && event.results[0][0])
-                ? event.results[0][0].transcript
-                : '';
-              setListeningUI('', false);
-              activeWebRec = null;
-              if (transcript) onText(transcript);
-              else showStatus(statusTarget, 'Did not catch that', false, 2200);
-            };
-            rec.onerror = function(event) {
-              setListeningUI('', false);
-              activeWebRec = null;
-              var code = (event && event.error) ? event.error : 'error';
-              var msg = code === 'not-allowed'
-                ? 'Allow Microphone permission'
-                : (code === 'no-speech' ? 'No speech heard — try again' : 'Voice error: ' + code);
-              showStatus(statusTarget, msg, code !== 'no-speech', 3200);
-            };
-            rec.onend = function() { setListeningUI('', false); activeWebRec = null; };
-            rec.start();
-          } catch (e) {
-            setListeningUI('', false);
-            activeWebRec = null;
-            showStatus(statusTarget, 'Could not start microphone', true, 3000);
-          }
-        }
-
-        /* ---------- Bind All Events ---------- */
-        function bindAllEvents() {
-          document.getElementById('openLoanBtn').addEventListener('click', openLoanScreen);
-          document.getElementById('openFxBtn').addEventListener('click', openFxScreen);
-          document.getElementById('backFromLoanBtn').addEventListener('click', openCalcScreen);
-          document.getElementById('backFromFxBtn').addEventListener('click', openCalcScreen);
-
-          document.getElementById('voiceCalcBtn').addEventListener('click', function() { startVoiceInput('calc'); });
-          document.getElementById('voiceFxBtn').addEventListener('click', function() { startVoiceInput('fx'); });
-
-          var calcKeypad = document.getElementById('calcKeypad');
-          calcKeypad.addEventListener('click', function(e) {
-            var btn = findButton(e.target, calcKeypad);
-            if (!btn) return;
-            var num = btn.getAttribute('data-num');
-            var op = btn.getAttribute('data-op');
-            var act = btn.getAttribute('data-action');
-            if (num !== null) appendNum(num);
-            else if (op !== null) appendOp(op);
-            else if (act === 'eq') calculateResult();
-            else if (act === 'ac') clearAll();
-            else if (act === 'del') backspace();
-            else if (act === 'disc') applyDiscountMode();
-            else if (act === 'pct') appendPercent();
-          });
-
-          document.getElementById('clearGstBtn').addEventListener('click', resetGSTBox);
-          var gstSection = document.getElementById('gstSection');
-          gstSection.addEventListener('click', function(e) {
-            var btn = findButton(e.target, gstSection);
-            if (!btn || !btn.classList.contains('gst-btn')) return;
-            calcGST(parseFloat(btn.getAttribute('data-gst-rate')), btn.getAttribute('data-gst-add') === 'true', btn);
-          });
-
-          document.getElementById('loanAmountInput').addEventListener('input', calculateLoanEMI);
-          document.getElementById('loanRateInput').addEventListener('input', calculateLoanEMI);
-          document.getElementById('loanTenureInput').addEventListener('input', calculateLoanEMI);
-          document.getElementById('loanCalcBtn').addEventListener('click', calculateLoanEMI);
-          document.getElementById('loanResetBtn').addEventListener('click', resetLoanInputs);
-
-          document.getElementById('fxDirBtn').addEventListener('click', toggleFxDirection);
-          document.getElementById('fxRefreshBtn').addEventListener('click', fetchLiveRates);
-          document.getElementById('fxAmountInput').addEventListener('input', function(e) {
-            var v = e.target.value.replace(/[^0-9.]/g, '');
-            var dotIdx = v.indexOf('.');
-            if (dotIdx !== -1) v = v.slice(0, dotIdx + 1) + v.slice(dotIdx + 1).replace(/\./g, '');
-            fxAmountStr = v.slice(0, 14);
-            if (e.target.value !== fxAmountStr) e.target.value = fxAmountStr;
-            refreshFxPreview();
-          });
-
-          var fxGrid = document.getElementById('fxCurrencyGrid');
-          fxGrid.addEventListener('click', function(e) {
-            var btn = findButton(e.target, fxGrid);
-            if (!btn) return;
-            var code = btn.getAttribute('data-fx-code');
-            if (code) convertCurrency(code);
-          });
-
-          var fxNumpad = document.getElementById('fxNumpad');
-          fxNumpad.addEventListener('click', function(e) {
-            var btn = findButton(e.target, fxNumpad);
-            if (!btn) return;
-            var k = btn.getAttribute('data-fx-key');
-            var act = btn.getAttribute('data-fx-action');
-            if (k !== null) fxAppend(k);
-            else if (act === 'del') fxBackspace();
-            else if (act === 'clear') resetFxAmount();
-            else if (act === 'use-calc') useCalcAmountForFx();
-          });
-
-          // Physical keyboard support (for desktop/browser testing)
-          document.addEventListener('keydown', function(e) {
-            var tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
-            if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-            if (!calcScreen.classList.contains('hidden')) {
-              if (/^[0-9.]$/.test(e.key)) { e.preventDefault(); appendNum(e.key); }
-              else if (e.key === '+' || e.key === '-' || e.key === '*' || e.key === '/') { e.preventDefault(); appendOp(e.key); }
-              else if (e.key === '%') { e.preventDefault(); appendPercent(); }
-              else if (e.key === 'Enter' || e.key === '=') { e.preventDefault(); calculateResult(); }
-              else if (e.key === 'Backspace') { e.preventDefault(); backspace(); }
-              else if (e.key === 'Escape') { e.preventDefault(); clearAll(); }
-            }
-          });
-        }
-
-        // 1. Wire all buttons immediately so nothing can block interactivity
-        renderCurrencyGrid();
-        bindAllEvents();
-        updateFxInputUI();
-
-        // 2. Register service worker (web/GitHub Pages only)
-        try {
-          if ('serviceWorker' in navigator && !isNativeCapacitor()) {
-            window.addEventListener('load', function() {
-              navigator.serviceWorker.register('./sw.js?v=4').catch(function() {});
-            });
-          }
-        } catch (e) {}
-
-        // 3. Fetch live FX rates in background
-        fetchLiveRates();
-      }
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
-      } else {
-        init();
-      }
-    })();
-  </script>
-</body>
-</html>
+              discountBaseAmt =
