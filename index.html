@@ -8,6 +8,63 @@
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#0f172a" />
   <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --panel: #0f172a;
+      --input-bg: #1e293b;
+      --border: #334155;
+      --border-soft: #475569;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --label: #cbd5e1;
+      --accent: #38bdf8;
+      --key-bg: #334155;
+      --key-text: #ffffff;
+      --op-bg: #0284c7;
+      --del-bg: #475569;
+      --pct-bg: #7c3aed;
+      --disc-bg: #d97706;
+      --ac-bg: #dc2626;
+      --eq-bg: #16a34a;
+      --num-text: #ffffff;
+      --gst-summary-bg: #1e293b;
+      --gst-text: #e2e8f0;
+      --gst-total: #4ade80;
+      --shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    body.theme-black {
+      --bg: #000000;
+      --card: #111111;
+      --panel: #050505;
+      --input-bg: #1a1a1a;
+      --border: #2a2a2a;
+      --border-soft: #3f3f46;
+      --key-bg: #27272a;
+      --gst-summary-bg: #18181b;
+    }
+
+    body.theme-light {
+      --bg: #e2e8f0;
+      --card: #ffffff;
+      --panel: #f1f5f9;
+      --input-bg: #ffffff;
+      --border: #cbd5e1;
+      --border-soft: #94a3b8;
+      --text: #0f172a;
+      --muted: #475569;
+      --label: #334155;
+      --accent: #0284c7;
+      --key-bg: #e2e8f0;
+      --key-text: #0f172a;
+      --num-text: #0f172a;
+      --gst-summary-bg: #ffffff;
+      --gst-text: #1e293b;
+      --gst-total: #15803d;
+      --shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
+    }
+
     *, *::before, *::after {
       box-sizing: border-box;
       -webkit-text-size-adjust: 100%;
@@ -22,8 +79,8 @@
       min-height: 100vh;
       min-height: 100dvh;
       font-family: Arial, sans-serif;
-      background-color: #0f172a;
-      color: #f8fafc;
+      background-color: var(--bg);
+      color: var(--text);
       overflow-x: hidden;
       overflow-y: auto;
     }
@@ -33,6 +90,7 @@
       flex-direction: column;
       align-items: stretch;
       justify-content: stretch;
+      padding: 6px;
       padding-top: calc(var(--safe-area-inset-top, env(safe-area-inset-top, 0px)) + 6px);
       padding-right: calc(var(--safe-area-inset-right, env(safe-area-inset-right, 0px)) + 6px);
       padding-bottom: calc(var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)) + 6px);
@@ -44,14 +102,16 @@
       user-select: none;
       -webkit-user-select: none;
       font-family: inherit;
-      position: relative;
-      z-index: 1;
+      cursor: pointer;
     }
 
-    input {
+    button span { pointer-events: none; }
+
+    input, select {
       user-select: text;
       -webkit-user-select: text;
       touch-action: manipulation;
+      font-family: inherit;
     }
 
     .hidden { display: none !important; }
@@ -59,17 +119,16 @@
     .calc-app {
       width: 100%;
       flex: 1 0 auto;
+      min-height: calc(100vh - 12px);
       min-height: calc(100dvh - 12px);
-      background: #1e293b;
+      background: var(--card);
       border-radius: 16px;
       padding: 8px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
-      border: 1px solid #334155;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       gap: 6px;
-      user-select: none;
-      -webkit-user-select: none;
     }
 
     /* Header */
@@ -77,37 +136,35 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       padding-bottom: 5px;
-      border-bottom: 1px solid #334155;
+      border-bottom: 1px solid var(--border);
       flex-shrink: 0;
-      flex-wrap: nowrap;
     }
     .app-name {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 900;
-      color: #38bdf8;
+      color: var(--accent);
       margin: 0;
+      white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      white-space: nowrap;
       min-width: 0;
     }
     .header-right {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       flex-shrink: 0;
     }
     .nav-screen-btn {
-      padding: 7px 10px;
+      padding: 6px 8px;
       border-radius: 8px;
       border: 1px solid #eab308;
       background: #facc15;
       color: #111827;
       font-size: 11px;
       font-weight: 900;
-      cursor: pointer;
       white-space: nowrap;
     }
     .nav-fx-btn {
@@ -115,24 +172,30 @@
       background: #38bdf8;
       color: #0f172a;
     }
+    .nav-set-btn {
+      border-color: var(--border-soft);
+      background: var(--panel);
+      color: var(--text);
+      padding: 6px 8px;
+    }
     .nav-screen-btn:active { transform: scale(0.95); }
     .mode-tag {
       font-size: 9.5px;
-      background: #0f172a;
-      color: #cbd5e1;
+      background: var(--panel);
+      color: var(--label);
       padding: 4px 7px;
       border-radius: 12px;
-      border: 1px solid #334155;
+      border: 1px solid var(--border);
       font-weight: bold;
       white-space: nowrap;
     }
 
-    /* 1. Calculator Display + Voice Button */
+    /* Display + Voice */
     .display-box {
-      background: #0f172a;
+      background: var(--panel);
       border-radius: 11px;
       padding: 7px 10px;
-      border: 1px solid #334155;
+      border: 1px solid var(--border);
       display: flex;
       align-items: center;
       gap: 8px;
@@ -147,27 +210,21 @@
       border: 1px solid #0ea5e9;
       background: #0c4a6e;
       color: #e0f2fe;
-      cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 1px;
+      gap: 2px;
       padding: 0;
     }
-    .voice-btn-icon { font-size: 18px; line-height: 1; pointer-events: none; }
-    .voice-btn-lbl { font-size: 8.5px; font-weight: 900; letter-spacing: 0.3px; line-height: 1; pointer-events: none; }
+    .voice-btn-icon { font-size: 18px; line-height: 1; }
+    .voice-btn-lbl { font-size: 8.5px; font-weight: 900; letter-spacing: 0.3px; line-height: 1; }
     .voice-btn.listening {
       background: #dc2626;
       border-color: #fca5a5;
       color: #ffffff;
-      animation: micPulse 1s infinite ease-in-out;
     }
     .voice-btn:active { transform: scale(0.94); }
-    @keyframes micPulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.65; }
-    }
     .display-text-col {
       flex: 1;
       min-width: 0;
@@ -179,32 +236,30 @@
     }
     .status-line {
       font-size: 10px;
-      color: #38bdf8;
+      color: var(--accent);
       min-height: 12px;
       line-height: 1.15;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .status-line.error { color: #fca5a5; }
+    .status-line.error { color: #ef4444; }
     .expr-line {
       font-size: 12px;
-      color: #94a3b8;
+      color: var(--muted);
       min-height: 14px;
       line-height: 1.15;
-      overflow-wrap: anywhere;
       word-break: break-word;
     }
     .main-num {
       font-size: 28px;
       font-weight: 900;
-      color: #ffffff;
+      color: var(--num-text);
       line-height: 1.15;
-      overflow-wrap: anywhere;
       word-break: break-word;
     }
 
-    /* 2. Main Keypad (4x5: Row 4 = 0 . % +, Row 5 = AC ⌫ DISC =) */
+    /* Main Keypad: Row 4 = 0 . % + | Row 5 = AC ⌫ DISC = */
     .num-panel {
       flex: 1.25;
       display: grid;
@@ -223,32 +278,30 @@
       font-size: 23px;
       line-height: 1;
       font-weight: 900;
-      cursor: pointer;
-      background: #334155;
-      color: #ffffff;
-      transition: transform 0.08s, background 0.12s;
+      background: var(--key-bg);
+      color: var(--key-text);
       display: flex;
       align-items: center;
       justify-content: center;
     }
     .key-btn:active, .gst-btn:active, .fx-btn:active, .fx-dir-btn:active,
-    .gst-clear-btn:active, .fx-key:active, .fx-mic-btn:active {
+    .gst-clear-btn:active, .fx-key:active, .fx-mic-btn:active, .seg-btn:active {
       transform: scale(0.95);
     }
-    .key-op { font-size: 25px; background: #0284c7; color: #ffffff; }
-    .key-del { font-size: 20px; background: #475569; color: #f8fafc; }
-    .key-pct { font-size: 22px; background: #7c3aed; color: #ffffff; }
-    .key-disc { font-size: 14px; letter-spacing: 0.4px; background: #d97706; color: #ffffff; }
-    .key-clear { font-size: 18px; background: #dc2626; color: #ffffff; }
-    .key-eq { font-size: 27px; background: #16a34a; color: #ffffff; }
+    .key-op { font-size: 25px; background: var(--op-bg); color: #ffffff; }
+    .key-del { font-size: 20px; background: var(--del-bg); color: #ffffff; }
+    .key-pct { font-size: 22px; background: var(--pct-bg); color: #ffffff; }
+    .key-disc { font-size: 14px; letter-spacing: 0.4px; background: var(--disc-bg); color: #ffffff; }
+    .key-clear { font-size: 18px; background: var(--ac-bg); color: #ffffff; }
+    .key-eq { font-size: 27px; background: var(--eq-bg); color: #ffffff; }
 
-    /* 3. GST Section (+ row & - row) */
+    /* GST Section */
     .gst-section {
       flex: 0.45;
-      background: #0f172a;
+      background: var(--panel);
       border-radius: 12px;
       padding: 7px 8px;
-      border: 1px solid #475569;
+      border: 1px solid var(--border-soft);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -263,16 +316,15 @@
       gap: 6px;
       flex-shrink: 0;
     }
-    .gst-title { font-size: 11.5px; font-weight: 900; color: #facc15; letter-spacing: 0.3px; }
+    .gst-title { font-size: 11.5px; font-weight: 900; color: #eab308; letter-spacing: 0.3px; }
     .gst-clear-btn {
       padding: 5px 9px;
       border-radius: 7px;
-      border: 1px solid #475569;
-      background: #1e293b;
-      color: #f8fafc;
+      border: 1px solid var(--border-soft);
+      background: var(--card);
+      color: var(--text);
       font-size: 10.5px;
       font-weight: 900;
-      cursor: pointer;
     }
     .gst-body-grid {
       flex: 1;
@@ -300,7 +352,6 @@
       font-size: 13.5px;
       line-height: 1;
       font-weight: 900;
-      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -310,10 +361,10 @@
     .gst-sub { background: #7f1d1d; color: #fca5a5; border-color: #991b1b; }
     .gst-sub.active { background: #dc2626; color: #ffffff; border-color: #fca5a5; }
     .gst-summary {
-      background: #1e293b;
+      background: var(--gst-summary-bg);
       border-radius: 10px;
       padding: 5px 7px;
-      border: 1px dashed #64748b;
+      border: 1px dashed var(--border-soft);
       font-size: 11px;
       font-weight: bold;
       display: flex;
@@ -322,24 +373,24 @@
       gap: 2px;
       min-width: 0;
     }
-    .summary-line { display: flex; justify-content: space-between; color: #e2e8f0; gap: 4px; white-space: nowrap; }
+    .summary-line { display: flex; justify-content: space-between; color: var(--gst-text); gap: 4px; white-space: nowrap; }
     .summary-line.total-line {
       margin-top: 2px;
       padding-top: 3px;
-      border-top: 1px solid #334155;
+      border-top: 1px solid var(--border);
       font-weight: 900;
-      color: #4ade80;
+      color: var(--gst-total);
       font-size: 12.5px;
     }
 
-    /* 4. Ad Slot */
+    /* Ad Slot */
     .ad-slot {
       width: 100%;
-      min-height: 48px;
-      max-height: 58px;
-      background: #0f172a;
+      min-height: 46px;
+      max-height: 56px;
+      background: var(--panel);
       border-radius: 10px;
-      border: 1px dashed #475569;
+      border: 1px dashed var(--border-soft);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -347,77 +398,93 @@
       flex-shrink: 0;
       overflow: hidden;
     }
-    .ad-placeholder-text { font-size: 10px; color: #64748b; font-weight: bold; letter-spacing: 0.4px; }
+    .ad-placeholder-text { font-size: 10px; color: var(--muted); font-weight: bold; letter-spacing: 0.4px; }
 
-    /* Loan Screen */
+    /* Sub-screen Shared Panels (Loan / Currency / Settings) */
     .panel-box {
-      background: #0f172a;
+      background: var(--panel);
       border-radius: 12px;
-      padding: 12px;
-      border: 1px solid #334155;
+      padding: 11px;
+      border: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
     .field-group { display: flex; flex-direction: column; gap: 4px; }
-    .field-label { font-size: 13px; color: #cbd5e1; font-weight: bold; }
-    .field-input {
+    .field-label { font-size: 12.5px; color: var(--label); font-weight: bold; }
+    .field-input, .field-select {
       width: 100%;
-      padding: 10px 12px;
+      padding: 10px 11px;
       border-radius: 8px;
-      border: 1px solid #475569;
-      background: #1e293b;
-      color: #ffffff;
-      font-size: 16px;
+      border: 1px solid var(--border-soft);
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 15px;
       font-weight: bold;
     }
     .btn-pair-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 2px; }
     .action-green-btn {
-      padding: 12px;
+      padding: 11px;
       border-radius: 8px;
       border: none;
       background: #16a34a;
       color: #ffffff;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 900;
-      cursor: pointer;
+    }
+    .action-blue-btn {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #0284c7;
+      background: #0c4a6e;
+      color: #e0f2fe;
+      font-size: 13px;
+      font-weight: 900;
     }
     .action-slate-btn {
-      padding: 12px;
+      padding: 11px;
       border-radius: 8px;
-      border: 1px solid #475569;
-      background: #334155;
-      color: #f8fafc;
-      font-size: 14px;
+      border: 1px solid var(--border-soft);
+      background: var(--key-bg);
+      color: var(--key-text);
+      font-size: 13.5px;
       font-weight: 900;
-      cursor: pointer;
+    }
+    .action-red-btn {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #b91c1c;
+      background: #7f1d1d;
+      color: #fee2e2;
+      font-size: 13px;
+      font-weight: 900;
     }
     .result-card {
-      background: #0f172a;
+      background: var(--panel);
       border-radius: 12px;
       padding: 12px;
-      border: 1px dashed #475569;
+      border: 1px dashed var(--border-soft);
       display: flex;
       flex-direction: column;
       gap: 8px;
       font-size: 14px;
     }
-    .res-row { display: flex; justify-content: space-between; align-items: center; color: #cbd5e1; gap: 8px; }
-    .res-highlight-green { font-size: 18px; font-weight: 900; color: #4ade80; padding-top: 8px; border-top: 1px solid #1e293b; }
+    .res-row { display: flex; justify-content: space-between; align-items: center; color: var(--label); gap: 8px; }
+    .res-highlight-green { font-size: 18px; font-weight: 900; color: var(--gst-total); padding-top: 8px; border-top: 1px solid var(--border); }
 
-    /* Currency Converter Screen */
+    /* Currency Converter */
     .fx-top-card {
-      background: #0f172a;
+      background: var(--panel);
       border-radius: 12px;
       padding: 8px 10px;
-      border: 1px solid #334155;
+      border: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       gap: 6px;
       flex-shrink: 0;
     }
     .fx-input-header { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-    .fx-input-lbl { font-size: 11.5px; color: #cbd5e1; font-weight: bold; }
+    .fx-input-lbl { font-size: 11.5px; color: var(--label); font-weight: bold; }
     .fx-dir-btn {
       padding: 5px 10px;
       border-radius: 7px;
@@ -426,7 +493,6 @@
       color: #e0f2fe;
       font-size: 11px;
       font-weight: 900;
-      cursor: pointer;
       white-space: nowrap;
     }
     .fx-input-row { display: flex; align-items: center; gap: 6px; }
@@ -439,26 +505,21 @@
       background: #0c4a6e;
       color: #e0f2fe;
       font-size: 17px;
-      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 0;
     }
-    .fx-mic-btn.listening {
-      background: #dc2626;
-      border-color: #fca5a5;
-      animation: micPulse 1s infinite ease-in-out;
-    }
+    .fx-mic-btn.listening { background: #dc2626; border-color: #fca5a5; }
     .fx-amount-display {
       flex: 1;
       min-width: 0;
       height: 40px;
       padding: 6px 10px;
       border-radius: 8px;
-      border: 1px solid #475569;
-      background: #1e293b;
-      color: #ffffff;
+      border: 1px solid var(--border-soft);
+      background: var(--input-bg);
+      color: var(--text);
       font-size: 20px;
       font-weight: 900;
       text-align: right;
@@ -470,56 +531,50 @@
       align-items: center;
       gap: 8px;
       padding-top: 6px;
-      border-top: 1px dashed #334155;
+      border-top: 1px dashed var(--border);
     }
-    .fx-meta-col { display: flex; flex-direction: column; gap: 1px; font-size: 11px; color: #94a3b8; font-weight: bold; }
+    .fx-meta-col { display: flex; flex-direction: column; gap: 1px; font-size: 11px; color: var(--muted); font-weight: bold; }
     .fx-out-col { text-align: right; display: flex; flex-direction: column; gap: 1px; }
-    .fx-out-lbl { font-size: 10px; color: #94a3b8; font-weight: bold; }
-    .fx-out-val { font-size: 19px; font-weight: 900; color: #38bdf8; line-height: 1.1; }
-
-    /* 14 Currencies Grid (Balanced 3-3-3-3-2 layout) */
+    .fx-out-lbl { font-size: 10px; color: var(--muted); font-weight: bold; }
+    .fx-out-val { font-size: 19px; font-weight: 900; color: var(--accent); line-height: 1.1; }
     .fx-grid-panel {
-      background: #0f172a;
+      background: var(--panel);
       border-radius: 12px;
       padding: 8px;
-      border: 1px solid #334155;
+      border: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       gap: 6px;
       flex-shrink: 0;
     }
-    .fx-grid-title { font-size: 11.5px; font-weight: 900; color: #38bdf8; letter-spacing: 0.3px; }
+    .fx-grid-title { font-size: 11.5px; font-weight: 900; color: var(--accent); letter-spacing: 0.3px; }
     .fx-grid-14 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
     .fx-btn {
       grid-column: span 2;
       width: 100%;
       padding: 6px 3px;
       border-radius: 8px;
-      border: 1px solid #334155;
-      background: #1e293b;
-      color: #f8fafc;
-      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 1px;
     }
-    .fx-btn span { pointer-events: none; }
     .fx-btn.fx-wide { grid-column: span 3; }
     .fx-btn.active { background: #0369a1; border-color: #38bdf8; color: #ffffff; }
     .fx-code { font-size: 12.5px; font-weight: 900; line-height: 1.1; }
-    .fx-name { font-size: 9px; color: #94a3b8; font-weight: bold; line-height: 1.1; white-space: nowrap; }
+    .fx-name { font-size: 9px; color: var(--muted); font-weight: bold; line-height: 1.1; white-space: nowrap; }
     .fx-btn.active .fx-name { color: #e0f2fe; }
-    .fx-rate-sub { font-size: 10px; color: #cbd5e1; font-weight: bold; line-height: 1.1; }
+    .fx-rate-sub { font-size: 10px; color: var(--label); font-weight: bold; line-height: 1.1; }
     .fx-btn.active .fx-rate-sub { color: #ffffff; }
-
-    /* Compact Small-Size Digits Keypad for Currency Screen */
     .fx-numpad-box {
-      background: #0f172a;
+      background: var(--panel);
       border-radius: 12px;
       padding: 7px;
-      border: 1px solid #334155;
+      border: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 5px;
@@ -529,30 +584,105 @@
       height: 38px;
       border: none;
       border-radius: 8px;
-      background: #334155;
-      color: #ffffff;
+      background: var(--key-bg);
+      color: var(--key-text);
       font-size: 15px;
       font-weight: 900;
-      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .fx-key-del { background: #475569; color: #f8fafc; font-size: 15px; }
-    .fx-key-clr { background: #dc2626; color: #ffffff; font-size: 14px; }
-    .fx-key-sub { background: #1e293b; border: 1px solid #475569; color: #e2e8f0; font-size: 13px; }
-    .fx-key-use { grid-column: span 2; background: #0284c7; color: #ffffff; font-size: 12.5px; letter-spacing: 0.2px; }
+    .fx-key-del { background: var(--del-bg); color: #ffffff; }
+    .fx-key-clr { background: var(--ac-bg); color: #ffffff; font-size: 14px; }
+    .fx-key-sub { background: var(--input-bg); border: 1px solid var(--border-soft); color: var(--text); font-size: 13px; }
+    .fx-key-use { grid-column: span 2; background: #0284c7; color: #ffffff; font-size: 12.5px; }
+
+    /* Settings Screen */
+    .set-section-title {
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--accent);
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      margin: 0 0 2px 0;
+    }
+    .set-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .set-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .set-row-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+    .set-row-title { font-size: 13px; font-weight: bold; color: var(--text); }
+    .set-row-sub { font-size: 10.5px; color: var(--muted); }
+    .toggle-btn {
+      min-width: 62px;
+      padding: 6px 10px;
+      border-radius: 16px;
+      border: 1px solid var(--border-soft);
+      background: var(--key-bg);
+      color: var(--key-text);
+      font-size: 11.5px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .toggle-btn.on {
+      background: #16a34a;
+      border-color: #86efac;
+      color: #ffffff;
+    }
+    .seg-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+    .seg-group-4 { grid-template-columns: repeat(4, 1fr); }
+    .seg-btn {
+      padding: 8px 4px;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .seg-btn.active {
+      background: #0284c7;
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
+    .diag-box {
+      background: var(--input-bg);
+      border: 1px dashed var(--border-soft);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      color: var(--label);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .set-link {
+      color: var(--accent);
+      font-weight: bold;
+      text-decoration: none;
+      font-size: 12.5px;
+    }
   </style>
 </head>
 <body>
 
-  <!-- SCREEN 1: Calculator -> GST -> Ad Slot -->
+  <!-- SCREEN 1: Main Calculator -->
   <div id="calcScreen" class="calc-app">
     <div class="top-bar">
-      <h1 class="app-name">Smart Calculator</h1>
+      <h1 class="app-name">Smart Calc</h1>
       <div class="header-right">
-        <button type="button" id="openLoanBtn" class="nav-screen-btn">Loan Calc</button>
+        <button type="button" id="openLoanBtn" class="nav-screen-btn">Loan</button>
         <button type="button" id="openFxBtn" class="nav-screen-btn nav-fx-btn">Currency</button>
+        <button type="button" id="openSettingsBtn" class="nav-screen-btn nav-set-btn" aria-label="Settings">⚙ Settings</button>
       </div>
     </div>
 
@@ -568,35 +698,30 @@
       </div>
     </div>
 
-    <!-- Main Keypad: Row 4 = 0 . % + | Row 5 = AC ⌫ DISC = -->
+    <!-- Keypad: Row 4 = 0 . % + | Row 5 = AC ⌫ DISC = -->
     <div id="calcKeypad" class="num-panel">
-      <!-- Row 1 -->
       <button type="button" class="key-btn" data-num="7">7</button>
       <button type="button" class="key-btn" data-num="8">8</button>
       <button type="button" class="key-btn" data-num="9">9</button>
       <button type="button" class="key-btn key-op" data-op="/">÷</button>
 
-      <!-- Row 2 -->
       <button type="button" class="key-btn" data-num="4">4</button>
       <button type="button" class="key-btn" data-num="5">5</button>
       <button type="button" class="key-btn" data-num="6">6</button>
       <button type="button" class="key-btn key-op" data-op="*">×</button>
 
-      <!-- Row 3 -->
       <button type="button" class="key-btn" data-num="1">1</button>
       <button type="button" class="key-btn" data-num="2">2</button>
       <button type="button" class="key-btn" data-num="3">3</button>
       <button type="button" class="key-btn key-op" data-op="-">−</button>
 
-      <!-- Row 4: % in previous = place, + directly above = -->
       <button type="button" class="key-btn" data-num="0">0</button>
       <button type="button" class="key-btn" data-num=".">.</button>
       <button type="button" class="key-btn key-pct" data-action="pct">%</button>
       <button type="button" class="key-btn key-op" data-op="+">+</button>
 
-      <!-- Row 5: AC, Delete, DISC, = in bottom-right corner -->
       <button type="button" class="key-btn key-clear" data-action="ac">AC</button>
-      <button type="button" class="key-btn key-del" data-action="del" aria-label="Delete" title="Delete">⌫</button>
+      <button type="button" class="key-btn key-del" data-action="del" aria-label="Delete">⌫</button>
       <button type="button" class="key-btn key-disc" data-action="disc">DISC</button>
       <button type="button" class="key-btn key-eq" data-action="eq">=</button>
     </div>
@@ -639,7 +764,7 @@
   <div id="loanScreen" class="calc-app hidden">
     <div class="top-bar">
       <h1 class="app-name">Loan Calculator</h1>
-      <button type="button" id="backFromLoanBtn" class="nav-screen-btn">← Back to Calc</button>
+      <button type="button" id="backFromLoanBtn" class="nav-screen-btn">← Calc</button>
     </div>
 
     <div class="panel-box">
@@ -672,7 +797,7 @@
   <!-- SCREEN 3: Currency Converter (14 Currencies + Voice + Mini Digits Keypad) -->
   <div id="fxScreen" class="calc-app hidden">
     <div class="top-bar">
-      <h1 class="app-name">Currency Converter</h1>
+      <h1 class="app-name">Currency</h1>
       <div class="header-right">
         <span id="rateStatusTag" class="mode-tag">Rates: Approx</span>
         <button type="button" id="backFromFxBtn" class="nav-screen-btn">← Calc</button>
@@ -685,7 +810,7 @@
         <button type="button" id="fxDirBtn" class="fx-dir-btn">INR → FX</button>
       </div>
       <div class="fx-input-row">
-        <button type="button" id="voiceFxBtn" class="fx-mic-btn" aria-label="Speak amount" title="Speak amount">🎤</button>
+        <button type="button" id="voiceFxBtn" class="fx-mic-btn" aria-label="Speak amount">🎤</button>
         <input type="text" id="fxAmountInput" class="fx-amount-display" inputmode="decimal" placeholder="0" aria-label="Currency amount" />
       </div>
       <div id="fxStatusLine" class="status-line"></div>
@@ -731,19 +856,136 @@
     </div>
   </div>
 
+  <!-- SCREEN 4: Settings Menu -->
+  <div id="settingsScreen" class="calc-app hidden">
+    <div class="top-bar">
+      <h1 class="app-name">⚙ Settings</h1>
+      <button type="button" id="backFromSettingsBtn" class="nav-screen-btn">← Calc</button>
+    </div>
+
+    <div class="panel-box">
+      <p class="set-section-title">Appearance</p>
+      <div id="themeGroup" class="seg-group">
+        <button type="button" class="seg-btn" data-theme="navy">Dark Navy</button>
+        <button type="button" class="seg-btn" data-theme="black">Black</button>
+        <button type="button" class="seg-btn" data-theme="light">Light</button>
+      </div>
+    </div>
+
+    <div class="panel-box">
+      <p class="set-section-title">Calculator & GST</p>
+
+      <div class="field-group">
+        <span class="field-label">Decimal Places (Calculator Result)</span>
+        <div id="decimalGroup" class="seg-group seg-group-4">
+          <button type="button" class="seg-btn" data-dec="0">0</button>
+          <button type="button" class="seg-btn" data-dec="2">2</button>
+          <button type="button" class="seg-btn" data-dec="3">3</button>
+          <button type="button" class="seg-btn" data-dec="4">4</button>
+        </div>
+      </div>
+
+      <div class="set-row">
+        <div class="set-row-text">
+          <span class="set-row-title">Keep Calculator Amount on GST</span>
+          <span class="set-row-sub">ON = GST box updates only</span>
+        </div>
+        <button type="button" id="toggleGstKeepBtn" class="toggle-btn on">ON</button>
+      </div>
+
+      <div class="set-row">
+        <div class="set-row-text">
+          <span class="set-row-title">Button Vibration</span>
+          <span class="set-row-sub">Short tap feedback on phones</span>
+        </div>
+        <button type="button" id="toggleVibeBtn" class="toggle-btn on">ON</button>
+      </div>
+
+      <div class="set-row">
+        <div class="set-row-text">
+          <span class="set-row-title">Button Click Sound</span>
+          <span class="set-row-sub">Soft beep on key press</span>
+        </div>
+        <button type="button" id="toggleSoundBtn" class="toggle-btn">OFF</button>
+      </div>
+    </div>
+
+    <div class="panel-box">
+      <p class="set-section-title">Voice & Currency</p>
+
+      <div class="field-group">
+        <label class="field-label" for="voiceLangSelect">Voice Recognition Language</label>
+        <select id="voiceLangSelect" class="field-select">
+          <option value="en-IN">English (India)</option>
+          <option value="te-IN">Telugu (India)</option>
+          <option value="hi-IN">Hindi (India)</option>
+          <option value="en-US">English (US)</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="defaultFxSelect">Default Currency</label>
+        <select id="defaultFxSelect" class="field-select"></select>
+      </div>
+
+      <div class="btn-pair-row">
+        <button type="button" id="settingsRefreshFxBtn" class="action-blue-btn">Refresh FX Rates</button>
+        <button type="button" id="resetSettingsBtn" class="action-red-btn">Reset Settings</button>
+      </div>
+    </div>
+
+    <div class="panel-box">
+      <p class="set-section-title">System Check & Info</p>
+      <div class="diag-box">
+        <span id="diagEnv">Environment: Checking...</span>
+        <span id="diagVoice">Voice Plugin: Checking...</span>
+        <span id="diagFx">FX Rates: Approx</span>
+        <span id="diagVer">Version: Smart Calculator v2.0</span>
+      </div>
+      <div class="set-row">
+        <a class="set-link" href="privacy-policy.html">Privacy Policy</a>
+        <span id="settingsStatusMsg" class="status-line"></span>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function() {
       'use strict';
 
-      function init() {
-        var calcScreen = document.getElementById('calcScreen');
-        var loanScreen = document.getElementById('loanScreen');
-        var fxScreen = document.getElementById('fxScreen');
+      var SETTINGS_KEY = 'smart_calc_settings_v2';
 
-        var exprLineEl = document.getElementById('exprLine');
-        var mainNumEl = document.getElementById('mainNum');
-        var calcStatusEl = document.getElementById('calcStatusLine');
-        var fxStatusEl = document.getElementById('fxStatusLine');
+      function byId(id) {
+        return document.getElementById(id);
+      }
+
+      function setClassOnList(nodeList, className, matchFn) {
+        for (var i = 0; i < nodeList.length; i++) {
+          var el = nodeList[i];
+          if (matchFn(el)) {
+            if (el.className.indexOf(className) === -1) el.className += ' ' + className;
+          } else {
+            el.className = el.className.replace(new RegExp('\\b' + className + '\\b', 'g'), '').replace(/\s+/g, ' ').trim();
+          }
+        }
+      }
+
+      function bindTap(el, handler) {
+        if (!el) return;
+        el.addEventListener('click', handler, false);
+      }
+
+      function init() {
+        var calcScreen = byId('calcScreen');
+        var loanScreen = byId('loanScreen');
+        var fxScreen = byId('fxScreen');
+        var settingsScreen = byId('settingsScreen');
+
+        var exprLineEl = byId('exprLine');
+        var mainNumEl = byId('mainNum');
+        var calcStatusEl = byId('calcStatusLine');
+        var fxStatusEl = byId('fxStatusLine');
+        var settingsStatusEl = byId('settingsStatusMsg');
 
         var currentExpr = '';
         var selectedCurrency = 'USD';
@@ -757,9 +999,28 @@
         var isListening = false;
         var activeWebRec = null;
         var statusTimer = null;
+        var audioCtx = null;
 
-        // 14 major currencies (OMR & QAR removed, Sri Lankan Rupee LKR added)
-        // Offline fallback rates (INR per 1 unit) — updated live when online
+        var defaultSettings = {
+          theme: 'navy',
+          decimals: 4,
+          gstKeepMain: true,
+          vibrate: true,
+          sound: false,
+          voiceLang: 'en-IN',
+          defaultFx: 'USD'
+        };
+
+        var settings = {
+          theme: defaultSettings.theme,
+          decimals: defaultSettings.decimals,
+          gstKeepMain: defaultSettings.gstKeepMain,
+          vibrate: defaultSettings.vibrate,
+          sound: defaultSettings.sound,
+          voiceLang: defaultSettings.voiceLang,
+          defaultFx: defaultSettings.defaultFx
+        };
+
         var currencies = [
           { code: 'USD', name: 'US Dollar',        sym: '$',   rate: 92.86 },
           { code: 'EUR', name: 'Euro',             sym: '€',   rate: 99.12 },
@@ -777,15 +1038,87 @@
           { code: 'LKR', name: 'Sri Lankan Rupee', sym: 'LKR', rate: 0.2784 }
         ];
 
-        function findButton(target, stopEl) {
-          var node = target;
-          while (node && node !== stopEl && node !== document) {
-            if (node.tagName && node.tagName.toUpperCase() === 'BUTTON') {
-              return node;
+        /* ---------- Storage & Settings ---------- */
+        function loadSettings() {
+          try {
+            var raw = window.localStorage ? window.localStorage.getItem(SETTINGS_KEY) : null;
+            if (!raw) return;
+            var saved = JSON.parse(raw);
+            if (!saved || typeof saved !== 'object') return;
+            if (saved.theme === 'navy' || saved.theme === 'black' || saved.theme === 'light') settings.theme = saved.theme;
+            if (typeof saved.decimals === 'number' && (saved.decimals === 0 || saved.decimals === 2 || saved.decimals === 3 || saved.decimals === 4)) {
+              settings.decimals = saved.decimals;
             }
-            node = node.parentNode;
+            if (typeof saved.gstKeepMain === 'boolean') settings.gstKeepMain = saved.gstKeepMain;
+            if (typeof saved.vibrate === 'boolean') settings.vibrate = saved.vibrate;
+            if (typeof saved.sound === 'boolean') settings.sound = saved.sound;
+            if (typeof saved.voiceLang === 'string' && saved.voiceLang) settings.voiceLang = saved.voiceLang;
+            if (typeof saved.defaultFx === 'string' && getCurrencyObj(saved.defaultFx)) settings.defaultFx = saved.defaultFx;
+          } catch (e) {}
+        }
+
+        function saveSettings() {
+          try {
+            if (window.localStorage) {
+              window.localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+            }
+          } catch (e) {}
+        }
+
+        function playFeedback() {
+          if (settings.vibrate) {
+            try {
+              if (navigator.vibrate) navigator.vibrate(12);
+            } catch (e) {}
           }
-          return null;
+          if (settings.sound) {
+            try {
+              var AudioCtor = window.AudioContext || window.webkitAudioContext;
+              if (AudioCtor) {
+                if (!audioCtx) audioCtx = new AudioCtor();
+                var osc = audioCtx.createOscillator();
+                var gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.value = 880;
+                gain.gain.value = 0.04;
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.035);
+              }
+            } catch (e) {}
+          }
+        }
+
+        function setToggleBtnUI(btn, isOn) {
+          if (!btn) return;
+          btn.textContent = isOn ? 'ON' : 'OFF';
+          btn.className = isOn ? 'toggle-btn on' : 'toggle-btn';
+        }
+
+        function applySettingsUI() {
+          document.body.className = settings.theme === 'black'
+            ? 'theme-black'
+            : (settings.theme === 'light' ? 'theme-light' : '');
+
+          setClassOnList(document.querySelectorAll('#themeGroup .seg-btn'), 'active', function(el) {
+            return el.getAttribute('data-theme') === settings.theme;
+          });
+          setClassOnList(document.querySelectorAll('#decimalGroup .seg-btn'), 'active', function(el) {
+            return parseInt(el.getAttribute('data-dec'), 10) === settings.decimals;
+          });
+
+          setToggleBtnUI(byId('toggleGstKeepBtn'), settings.gstKeepMain);
+          setToggleBtnUI(byId('toggleVibeBtn'), settings.vibrate);
+          setToggleBtnUI(byId('toggleSoundBtn'), settings.sound);
+
+          var langSel = byId('voiceLangSelect');
+          if (langSel) langSel.value = settings.voiceLang;
+
+          var fxSel = byId('defaultFxSelect');
+          if (fxSel) fxSel.value = settings.defaultFx;
+
+          updateDiagnostics();
         }
 
         function isNativeCapacitor() {
@@ -800,10 +1133,35 @@
           }
         }
 
+        function updateDiagnostics() {
+          var isNative = isNativeCapacitor();
+          var plugins = (window.Capacitor && window.Capacitor.Plugins) ? window.Capacitor.Plugins : null;
+          var hasVoiceInput = !!(plugins && plugins.VoiceInput && typeof plugins.VoiceInput.start === 'function');
+          var hasSpeechPlugin = !!(plugins && plugins.SpeechRecognition && typeof plugins.SpeechRecognition.start === 'function');
+          var hasWebSpeech = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+
+          var envText = isNative ? 'Android App (Capacitor)' : 'Web Browser';
+          var voiceText = 'Unavailable (use Chrome or rebuild APK)';
+          if (hasVoiceInput) voiceText = 'Ready (Built-in Android VoiceInput)';
+          else if (hasSpeechPlugin) voiceText = 'Ready (SpeechRecognition Plugin)';
+          else if (isNative) voiceText = 'Missing — rebuild APK with updated YAML';
+          else if (hasWebSpeech) voiceText = 'Ready (Browser Speech API)';
+
+          if (byId('diagEnv')) byId('diagEnv').textContent = 'Environment: ' + envText;
+          if (byId('diagVoice')) byId('diagVoice').textContent = 'Voice: ' + voiceText;
+          if (byId('diagFx') && byId('rateStatusTag')) {
+            byId('diagFx').textContent = 'FX ' + byId('rateStatusTag').textContent;
+          }
+        }
+
         function showStatus(targetEl, msg, isError, autoClearMs) {
           if (!targetEl) return;
           targetEl.textContent = msg || '';
-          targetEl.classList.toggle('error', !!isError);
+          if (isError) {
+            if (targetEl.className.indexOf('error') === -1) targetEl.className += ' error';
+          } else {
+            targetEl.className = targetEl.className.replace(/\berror\b/g, '').replace(/\s+/g, ' ').trim();
+          }
           if (statusTimer) {
             clearTimeout(statusTimer);
             statusTimer = null;
@@ -812,7 +1170,7 @@
             statusTimer = setTimeout(function() {
               if (targetEl.textContent === msg) {
                 targetEl.textContent = '';
-                targetEl.classList.remove('error');
+                targetEl.className = targetEl.className.replace(/\berror\b/g, '').replace(/\s+/g, ' ').trim();
               }
             }, autoClearMs);
           }
@@ -822,22 +1180,25 @@
           if (ev && ev.message) {
             showStatus(calcStatusEl, 'Error: ' + ev.message, true, 5000);
           }
-        });
+        }, false);
 
-        /* ---------- Navigation ---------- */
+        /* ---------- Screen Navigation ---------- */
         function showScreen(screenEl) {
           stopVoiceIfActive();
-          calcScreen.classList.add('hidden');
-          loanScreen.classList.add('hidden');
-          fxScreen.classList.add('hidden');
-          screenEl.classList.remove('hidden');
+          calcScreen.className = 'calc-app hidden';
+          loanScreen.className = 'calc-app hidden';
+          fxScreen.className = 'calc-app hidden';
+          settingsScreen.className = 'calc-app hidden';
+          screenEl.className = 'calc-app';
           try { window.scrollTo(0, 0); } catch (e) {}
         }
+
+        function openCalcScreen() { showScreen(calcScreen); }
 
         function openLoanScreen() {
           showScreen(loanScreen);
           var curVal = currentExpr ? safeEval(currentExpr) : 0;
-          var amtInput = document.getElementById('loanAmountInput');
+          var amtInput = byId('loanAmountInput');
           if (curVal > 0 && !amtInput.value) amtInput.value = Number(curVal.toFixed(2));
           calculateLoanEMI();
         }
@@ -849,9 +1210,12 @@
           updateFxInputUI();
         }
 
-        function openCalcScreen() { showScreen(calcScreen); }
+        function openSettingsScreen() {
+          applySettingsUI();
+          showScreen(settingsScreen);
+        }
 
-        /* ---------- Pure JS Arithmetic Evaluator (NO eval / NO Function) ---------- */
+        /* ---------- Pure JS Math Evaluator (NO eval / NO Function) ---------- */
         function evalPureMath(expr) {
           var tokens = expr.match(/(?:\d+\.\d+|\d+|\.\d+|[+\-*/()])/g);
           if (!tokens || tokens.length === 0) return 0;
@@ -931,7 +1295,7 @@
 
           var res = evalPureMath(rebuilt);
           if (!isFinite(res)) return { value: 0, lastPctAmt: null, valid: false };
-          return { value: Number(res.toFixed(4)), lastPctAmt: lastPctAmt, valid: true };
+          return { value: Number(res.toFixed(settings.decimals)), lastPctAmt: lastPctAmt, valid: true };
         }
 
         function safeEval(expr) {
@@ -952,8 +1316,9 @@
           }
         }
 
-        /* ---------- Main Calculator Actions ---------- */
+        /* ---------- Calculator Actions ---------- */
         function appendNum(num) {
+          playFeedback();
           if (justCalculated && !isDiscountInput) {
             currentExpr = '';
             justCalculated = false;
@@ -983,6 +1348,7 @@
         }
 
         function appendPercent() {
+          playFeedback();
           if (isDiscountInput) {
             showStatus(calcStatusEl, 'DISC already uses % — tap =', false, 2000);
             return;
@@ -998,6 +1364,7 @@
         }
 
         function appendOp(op) {
+          playFeedback();
           if (isDiscountInput) {
             isDiscountInput = false;
             discountBaseAmt = null;
@@ -1022,6 +1389,7 @@
         }
 
         function applyDiscountMode() {
+          playFeedback();
           var amt = currentExpr ? safeEval(currentExpr) : 0;
           if (amt <= 0) {
             showStatus(calcStatusEl, 'Enter amount first, then DISC', false, 2200);
@@ -1037,6 +1405,7 @@
         }
 
         function backspace() {
+          playFeedback();
           justCalculated = false;
           if (isDiscountInput && !currentExpr) {
             currentExpr = String(discountBaseAmt || '');
@@ -1050,6 +1419,7 @@
         }
 
         function clearAll() {
+          playFeedback();
           currentExpr = '';
           discountBaseAmt = null;
           isDiscountInput = false;
@@ -1060,6 +1430,7 @@
         }
 
         function calculateResult() {
+          playFeedback();
           if (isDiscountInput && discountBaseAmt !== null) {
             var discPct = currentExpr ? safeEval(currentExpr.replace(/%/g, '')) : 0;
             var savedAmt = (discountBaseAmt * discPct) / 100;
@@ -1090,16 +1461,17 @@
           justCalculated = true;
         }
 
-        /* ---------- GST Section (NEVER modifies main calculator display) ---------- */
+        /* ---------- GST Calculation ---------- */
         function resetGSTBox() {
-          document.getElementById('baseAmt').textContent = '₹ 0.00';
-          document.getElementById('gstRateLabel').textContent = 'GST (0%):';
-          document.getElementById('gstAmt').textContent = '₹ 0.00';
-          document.getElementById('finalAmt').textContent = '₹ 0.00';
-          document.querySelectorAll('.gst-btn').forEach(function(b) { b.classList.remove('active'); });
+          byId('baseAmt').textContent = '₹ 0.00';
+          byId('gstRateLabel').textContent = 'GST (0%):';
+          byId('gstAmt').textContent = '₹ 0.00';
+          byId('finalAmt').textContent = '₹ 0.00';
+          setClassOnList(document.querySelectorAll('.gst-btn'), 'active', function() { return false; });
         }
 
         function calcGST(rate, isAdd, btnEl) {
+          playFeedback();
           var amt = 0;
           if (isDiscountInput && discountBaseAmt !== null) {
             var discPct = currentExpr ? safeEval(currentExpr.replace(/%/g, '')) : 0;
@@ -1117,40 +1489,42 @@
             base = amt;
             gstTotal = (base * rate) / 100;
             finalTotal = base + gstTotal;
-            document.getElementById('gstRateLabel').textContent = '+' + rate + '% GST:';
+            byId('gstRateLabel').textContent = '+' + rate + '% GST:';
           } else {
             finalTotal = amt;
             base = finalTotal / (1 + rate / 100);
             gstTotal = finalTotal - base;
-            document.getElementById('gstRateLabel').textContent = '-' + rate + '% GST:';
+            byId('gstRateLabel').textContent = '-' + rate + '% GST:';
           }
 
-          document.getElementById('baseAmt').textContent = '₹ ' + base.toFixed(2);
-          document.getElementById('gstAmt').textContent = '₹ ' + gstTotal.toFixed(2);
-          document.getElementById('finalAmt').textContent = '₹ ' + finalTotal.toFixed(2);
+          byId('baseAmt').textContent = '₹ ' + base.toFixed(2);
+          byId('gstAmt').textContent = '₹ ' + gstTotal.toFixed(2);
+          byId('finalAmt').textContent = '₹ ' + finalTotal.toFixed(2);
 
-          document.querySelectorAll('.gst-btn').forEach(function(b) { b.classList.remove('active'); });
-          if (btnEl) {
-            btnEl.classList.add('active');
-          } else {
-            var matchBtn = document.querySelector(
-              '.gst-btn[data-gst-rate="' + rate + '"][data-gst-add="' + (isAdd ? 'true' : 'false') + '"]'
-            );
-            if (matchBtn) matchBtn.classList.add('active');
+          if (!settings.gstKeepMain) {
+            currentExpr = finalTotal.toFixed(2);
+            mainNumEl.textContent = currentExpr;
+            justCalculated = true;
           }
+
+          setClassOnList(document.querySelectorAll('.gst-btn'), 'active', function(el) {
+            if (btnEl) return el === btnEl;
+            return el.getAttribute('data-gst-rate') === String(rate) &&
+              el.getAttribute('data-gst-add') === (isAdd ? 'true' : 'false');
+          });
         }
 
-        /* ---------- Loan Calculator ---------- */
+        /* ---------- Loan EMI Calculator ---------- */
         function calculateLoanEMI() {
-          var p = parseFloat(document.getElementById('loanAmountInput').value) || 0;
-          var annualRate = parseFloat(document.getElementById('loanRateInput').value) || 0;
-          var n = parseInt(document.getElementById('loanTenureInput').value, 10) || 0;
+          var p = parseFloat(byId('loanAmountInput').value) || 0;
+          var annualRate = parseFloat(byId('loanRateInput').value) || 0;
+          var n = parseInt(byId('loanTenureInput').value, 10) || 0;
 
           if (p <= 0 || n <= 0) {
-            document.getElementById('loanPrincipalOut').textContent = '₹ ' + p.toFixed(2);
-            document.getElementById('loanInterestOut').textContent = '₹ 0.00';
-            document.getElementById('loanTotalOut').textContent = '₹ 0.00';
-            document.getElementById('loanEmiOut').textContent = '₹ 0.00';
+            byId('loanPrincipalOut').textContent = '₹ ' + p.toFixed(2);
+            byId('loanInterestOut').textContent = '₹ 0.00';
+            byId('loanTotalOut').textContent = '₹ 0.00';
+            byId('loanEmiOut').textContent = '₹ 0.00';
             return;
           }
 
@@ -1159,16 +1533,17 @@
           var totalPayable = emi * n;
           var totalInterest = totalPayable - p;
 
-          document.getElementById('loanPrincipalOut').textContent = '₹ ' + p.toFixed(2);
-          document.getElementById('loanInterestOut').textContent = '₹ ' + totalInterest.toFixed(2);
-          document.getElementById('loanTotalOut').textContent = '₹ ' + totalPayable.toFixed(2);
-          document.getElementById('loanEmiOut').textContent = '₹ ' + emi.toFixed(2);
+          byId('loanPrincipalOut').textContent = '₹ ' + p.toFixed(2);
+          byId('loanInterestOut').textContent = '₹ ' + totalInterest.toFixed(2);
+          byId('loanTotalOut').textContent = '₹ ' + totalPayable.toFixed(2);
+          byId('loanEmiOut').textContent = '₹ ' + emi.toFixed(2);
         }
 
         function resetLoanInputs() {
-          document.getElementById('loanAmountInput').value = '';
-          document.getElementById('loanRateInput').value = '';
-          document.getElementById('loanTenureInput').value = '';
+          playFeedback();
+          byId('loanAmountInput').value = '';
+          byId('loanRateInput').value = '';
+          byId('loanTenureInput').value = '';
           calculateLoanEMI();
         }
 
@@ -1177,60 +1552,90 @@
           for (var i = 0; i < currencies.length; i++) {
             if (currencies[i].code === code) return currencies[i];
           }
-          return currencies[0];
+          return null;
         }
 
         function formatRate(rate) {
           return rate < 1 ? rate.toFixed(3) : rate.toFixed(2);
         }
 
-        function renderCurrencyGrid() {
-          var grid = document.getElementById('fxCurrencyGrid');
+        function renderCurrencySelectors() {
+          var grid = byId('fxCurrencyGrid');
+          var fxSel = byId('defaultFxSelect');
           grid.innerHTML = '';
-          currencies.forEach(function(c, idx) {
-            var btn = document.createElement('button');
-            btn.type = 'button';
-            btn.id = 'btn' + c.code;
-            btn.setAttribute('data-fx-code', c.code);
-            btn.className = 'fx-btn' + (idx >= 12 ? ' fx-wide' : '') + (c.code === selectedCurrency ? ' active' : '');
-            btn.innerHTML =
-              '<span class="fx-code">' + c.code + '</span>' +
-              '<span class="fx-name">' + c.name + '</span>' +
-              '<span id="rate' + c.code + '" class="fx-rate-sub">₹' + formatRate(c.rate) + '</span>';
-            grid.appendChild(btn);
-          });
+          if (fxSel) fxSel.innerHTML = '';
+
+          for (var i = 0; i < currencies.length; i++) {
+            (function(c, idx) {
+              var btn = document.createElement('button');
+              btn.type = 'button';
+              btn.id = 'btn' + c.code;
+              btn.setAttribute('data-fx-code', c.code);
+              btn.className = 'fx-btn' + (idx >= 12 ? ' fx-wide' : '') + (c.code === selectedCurrency ? ' active' : '');
+              btn.innerHTML =
+                '<span class="fx-code">' + c.code + '</span>' +
+                '<span class="fx-name">' + c.name + '</span>' +
+                '<span id="rate' + c.code + '" class="fx-rate-sub">₹' + formatRate(c.rate) + '</span>';
+              bindTap(btn, function() {
+                playFeedback();
+                convertCurrency(c.code);
+              });
+              grid.appendChild(btn);
+
+              if (fxSel) {
+                var opt = document.createElement('option');
+                opt.value = c.code;
+                opt.textContent = c.code + ' — ' + c.name;
+                fxSel.appendChild(opt);
+              }
+            })(currencies[i], i);
+          }
         }
 
-        function fetchLiveRates() {
-          var statusEl = document.getElementById('rateStatusTag');
+        function fetchLiveRates(notifySettings) {
+          var statusEl = byId('rateStatusTag');
           statusEl.textContent = 'Updating...';
+          updateDiagnostics();
           try {
-            fetch('https://open.er-api.com/v6/latest/INR')
+            if (!window.fetch) {
+              statusEl.textContent = 'Rates: Approx';
+              updateDiagnostics();
+              return;
+            }
+            window.fetch('https://open.er-api.com/v6/latest/INR')
               .then(function(res) { return res.json(); })
               .then(function(data) {
                 if (data && data.result === 'success' && data.rates) {
-                  currencies.forEach(function(c) {
+                  for (var i = 0; i < currencies.length; i++) {
+                    var c = currencies[i];
                     if (data.rates[c.code] && data.rates[c.code] > 0) {
                       c.rate = Number((1 / data.rates[c.code]).toFixed(6));
-                      var el = document.getElementById('rate' + c.code);
+                      var el = byId('rate' + c.code);
                       if (el) el.textContent = '₹' + formatRate(c.rate);
                     }
-                  });
+                  }
                   statusEl.textContent = 'Rates: Live';
                   refreshFxPreview();
+                  if (notifySettings) showStatus(settingsStatusEl, 'Rates updated', false, 2500);
                 } else {
                   statusEl.textContent = 'Rates: Approx';
+                  if (notifySettings) showStatus(settingsStatusEl, 'Using approx rates', false, 2500);
                 }
+                updateDiagnostics();
               })
               .catch(function() {
                 statusEl.textContent = 'Rates: Offline';
+                if (notifySettings) showStatus(settingsStatusEl, 'Offline — using saved rates', true, 2500);
+                updateDiagnostics();
               });
           } catch (e) {
             statusEl.textContent = 'Rates: Offline';
+            updateDiagnostics();
           }
         }
 
         function fxAppend(val) {
+          playFeedback();
           if (fxAmountStr.length >= 14) return;
           if (val === '.') {
             if (fxAmountStr.indexOf('.') !== -1) return;
@@ -1243,15 +1648,21 @@
           updateFxInputUI();
         }
 
-        function fxBackspace() { fxAmountStr = fxAmountStr.slice(0, -1); updateFxInputUI(); }
+        function fxBackspace() {
+          playFeedback();
+          fxAmountStr = fxAmountStr.slice(0, -1);
+          updateFxInputUI();
+        }
 
         function resetFxAmount() {
+          playFeedback();
           fxAmountStr = '';
           showStatus(fxStatusEl, '', false, 0);
           updateFxInputUI();
         }
 
         function useCalcAmountForFx() {
+          playFeedback();
           var curVal = currentExpr ? safeEval(currentExpr) : 0;
           if (curVal <= 0) {
             showStatus(fxStatusEl, 'Main calculator is 0', false, 2000);
@@ -1262,47 +1673,47 @@
         }
 
         function updateFxInputUI() {
-          document.getElementById('fxAmountInput').value = fxAmountStr;
+          byId('fxAmountInput').value = fxAmountStr;
           refreshFxPreview();
         }
 
         function toggleFxDirection() {
+          playFeedback();
           isInrToForeign = !isInrToForeign;
-          document.getElementById('fxDirBtn').textContent = isInrToForeign ? 'INR → FX' : 'FX → INR';
+          byId('fxDirBtn').textContent = isInrToForeign ? 'INR → FX' : 'FX → INR';
           refreshFxPreview();
         }
 
         function convertCurrency(code) {
           selectedCurrency = code;
-          currencies.forEach(function(c) {
-            var btn = document.getElementById('btn' + c.code);
-            if (btn) btn.classList.toggle('active', c.code === code);
+          setClassOnList(document.querySelectorAll('#fxCurrencyGrid .fx-btn'), 'active', function(el) {
+            return el.getAttribute('data-fx-code') === code;
           });
           refreshFxPreview();
         }
 
         function refreshFxPreview() {
           var amt = parseFloat(fxAmountStr) || 0;
-          var cur = getCurrencyObj(selectedCurrency);
+          var cur = getCurrencyObj(selectedCurrency) || currencies[0];
           var rate = cur.rate || 1;
           var sym = cur.sym || cur.code;
 
-          document.getElementById('fxRateUsed').textContent = '1 ' + cur.code + ' = ₹ ' + formatRate(rate);
+          byId('fxRateUsed').textContent = '1 ' + cur.code + ' = ₹ ' + formatRate(rate);
 
           if (isInrToForeign) {
-            document.getElementById('fxInputLabel').textContent = 'Amount in INR (₹)';
-            document.getElementById('fxInputAmt').textContent = 'Input: ₹ ' + amt.toFixed(2);
-            document.getElementById('fxResultLbl').textContent = 'Converted (' + cur.code + ')';
-            document.getElementById('fxResultAmt').textContent = sym + ' ' + (amt / rate).toFixed(2);
+            byId('fxInputLabel').textContent = 'Amount in INR (₹)';
+            byId('fxInputAmt').textContent = 'Input: ₹ ' + amt.toFixed(2);
+            byId('fxResultLbl').textContent = 'Converted (' + cur.code + ')';
+            byId('fxResultAmt').textContent = sym + ' ' + (amt / rate).toFixed(2);
           } else {
-            document.getElementById('fxInputLabel').textContent = 'Amount in ' + cur.code + ' (' + sym + ')';
-            document.getElementById('fxInputAmt').textContent = 'Input: ' + sym + ' ' + amt.toFixed(2);
-            document.getElementById('fxResultLbl').textContent = 'Converted (INR)';
-            document.getElementById('fxResultAmt').textContent = '₹ ' + (amt * rate).toFixed(2);
+            byId('fxInputLabel').textContent = 'Amount in ' + cur.code + ' (' + sym + ')';
+            byId('fxInputAmt').textContent = 'Input: ' + sym + ' ' + amt.toFixed(2);
+            byId('fxResultLbl').textContent = 'Converted (INR)';
+            byId('fxResultAmt').textContent = '₹ ' + (amt * rate).toFixed(2);
           }
         }
 
-        /* ---------- Voice Parser (English + Indian English Numbers & Math) ---------- */
+        /* ---------- Voice Parser ---------- */
         var WORD_NUMS = {
           zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9,
           ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16,
@@ -1315,6 +1726,10 @@
           million: 1000000, crore: 10000000, crores: 10000000
         };
 
+        function hasKey(obj, key) {
+          return Object.prototype.hasOwnProperty.call(obj, key);
+        }
+
         function convertWordsToNumbers(text) {
           var words = text.split(/\s+/);
           var out = [];
@@ -1324,18 +1739,18 @@
             var w = words[i];
             if (/^\d+(\.\d+)?$/.test(w)) {
               var numVal = parseFloat(w);
-              if (i + 1 < words.length && Object.prototype.hasOwnProperty.call(SCALES, words[i + 1])) {
+              if (i + 1 < words.length && hasKey(SCALES, words[i + 1])) {
                 var total = 0, current = numVal;
                 i++;
                 while (i < words.length) {
                   var nw = words[i];
                   if (nw === 'and') { i++; continue; }
-                  if (Object.prototype.hasOwnProperty.call(SCALES, nw)) {
+                  if (hasKey(SCALES, nw)) {
                     var sc = SCALES[nw];
                     if (sc === 100) current = (current === 0 ? 1 : current) * 100;
                     else { total += (current === 0 ? 1 : current) * sc; current = 0; }
                     i++;
-                  } else if (Object.prototype.hasOwnProperty.call(WORD_NUMS, nw)) {
+                  } else if (hasKey(WORD_NUMS, nw)) {
                     current += WORD_NUMS[nw]; i++;
                   } else if (/^\d+(\.\d+)?$/.test(nw)) {
                     current += parseFloat(nw); i++;
@@ -1347,18 +1762,18 @@
               out.push(w); i++; continue;
             }
 
-            if (Object.prototype.hasOwnProperty.call(WORD_NUMS, w) || Object.prototype.hasOwnProperty.call(SCALES, w)) {
+            if (hasKey(WORD_NUMS, w) || hasKey(SCALES, w)) {
               var totalW = 0, curW = 0;
               while (i < words.length) {
                 var tok = words[i];
                 if (tok === 'and') {
-                  if (i + 1 < words.length && (Object.prototype.hasOwnProperty.call(WORD_NUMS, words[i + 1]) || /^\d+(\.\d+)?$/.test(words[i + 1]))) {
+                  if (i + 1 < words.length && (hasKey(WORD_NUMS, words[i + 1]) || /^\d+(\.\d+)?$/.test(words[i + 1]))) {
                     i++; continue;
                   }
                   break;
                 }
-                if (Object.prototype.hasOwnProperty.call(WORD_NUMS, tok)) { curW += WORD_NUMS[tok]; i++; }
-                else if (Object.prototype.hasOwnProperty.call(SCALES, tok)) {
+                if (hasKey(WORD_NUMS, tok)) { curW += WORD_NUMS[tok]; i++; }
+                else if (hasKey(SCALES, tok)) {
                   var scaleVal = SCALES[tok];
                   if (scaleVal === 100) curW = (curW === 0 ? 1 : curW) * 100;
                   else { totalW += (curW === 0 ? 1 : curW) * scaleVal; curW = 0; }
@@ -1439,4 +1854,383 @@
               currentExpr = String(Number(payable.toFixed(2)));
               mainNumEl.textContent = currentExpr;
               isDiscountInput = false;
-              discountBaseAmt =
+              discountBaseAmt = null;
+              justCalculated = true;
+              showStatus(calcStatusEl, 'Heard: "' + orig + '"', false, 3500);
+              return;
+            }
+          }
+
+          var ofMatch = norm.match(/^(\d+(?:\.\d+)?)\s*%\s*of\s*(\d+(?:\.\d+)?)$/);
+          if (ofMatch) {
+            currentExpr = ofMatch[2] + '*' + ofMatch[1] + '%';
+            isDiscountInput = false;
+            discountBaseAmt = null;
+            calculateResult();
+            showStatus(calcStatusEl, 'Heard: "' + orig + '"', false, 3500);
+            return;
+          }
+
+          var expr = norm
+            .replace(/\b(is equal to|equals?|total|answer)\b/g, ' ')
+            .replace(/\b(plus|add|added to|and)\b/g, ' + ')
+            .replace(/\b(minus|subtract|less|take away)\b/g, ' - ')
+            .replace(/\b(multiplied by|multiply by|multiply|times|into|x)\b/g, ' * ')
+            .replace(/\b(divided by|divide by|divide|over|by)\b/g, ' / ')
+            .replace(/\bof\b/g, ' * ')
+            .replace(/[^0-9+\-*/.%]/g, '')
+            .replace(/([+\-*/]){2,}/g, function(m) { return m.slice(-1); })
+            .replace(/^[+*/]+/, '')
+            .replace(/[+\-*/]+$/, '');
+
+          if (!expr || !/\d/.test(expr)) {
+            showStatus(calcStatusEl, 'Could not read math: "' + orig + '"', true, 3200);
+            return;
+          }
+
+          isDiscountInput = false;
+          discountBaseAmt = null;
+          currentExpr = expr;
+          if (/[+\-*/%]/.test(expr.slice(1))) calculateResult();
+          else { justCalculated = false; updateDisplay(currentExpr); }
+          showStatus(calcStatusEl, 'Heard: "' + orig + '"', false, 3500);
+        }
+
+        function handleVoiceTranscriptFx(rawText) {
+          var orig = String(rawText || '').trim();
+          if (!orig) return;
+          var norm = normalizeSpokenMath(orig);
+          if (/\b(clear|reset)\b/.test(norm)) {
+            resetFxAmount();
+            showStatus(fxStatusEl, 'Cleared', false, 1800);
+            return;
+          }
+          var numMatch = norm.match(/\d+(?:\.\d+)?/);
+          if (!numMatch) {
+            showStatus(fxStatusEl, 'No amount heard: "' + orig + '"', true, 3000);
+            return;
+          }
+          fxAmountStr = numMatch[0].slice(0, 14);
+          updateFxInputUI();
+          showStatus(fxStatusEl, 'Heard: "' + orig + '"', false, 3000);
+        }
+
+        function setListeningUI(targetMode, active) {
+          isListening = active;
+          var calcBtn = byId('voiceCalcBtn');
+          var calcLbl = byId('voiceCalcLbl');
+          var fxBtn = byId('voiceFxBtn');
+          if (calcBtn) calcBtn.className = (active && targetMode === 'calc') ? 'voice-btn listening' : 'voice-btn';
+          if (calcLbl) calcLbl.textContent = (active && targetMode === 'calc') ? 'STOP' : 'VOICE';
+          if (fxBtn) fxBtn.className = (active && targetMode === 'fx') ? 'fx-mic-btn listening' : 'fx-mic-btn';
+        }
+
+        function stopVoiceIfActive() {
+          if (activeWebRec) {
+            try { activeWebRec.abort(); } catch (e) {}
+            activeWebRec = null;
+          }
+          setListeningUI('', false);
+        }
+
+        function startVoiceInput(targetMode) {
+          playFeedback();
+          var statusTarget = targetMode === 'fx' ? fxStatusEl : calcStatusEl;
+          var onText = targetMode === 'fx' ? handleVoiceTranscriptFx : handleVoiceTranscriptCalc;
+          var promptMsg = targetMode === 'fx'
+            ? 'Speak amount (e.g. 10000 or 2 lakh)'
+            : 'Speak math (e.g. 455 plus 10 percent)';
+
+          if (isListening) {
+            stopVoiceIfActive();
+            showStatus(statusTarget, 'Voice stopped', false, 1500);
+            return;
+          }
+
+          var plugins = (window.Capacitor && window.Capacitor.Plugins) ? window.Capacitor.Plugins : null;
+
+          if (plugins && plugins.VoiceInput && typeof plugins.VoiceInput.start === 'function') {
+            setListeningUI(targetMode, true);
+            showStatus(statusTarget, 'Opening voice...', false, 0);
+            plugins.VoiceInput.start({ language: settings.voiceLang, prompt: promptMsg })
+              .then(function(res) {
+                setListeningUI('', false);
+                var text = res && res.matches && res.matches[0];
+                if (text) onText(text);
+                else showStatus(statusTarget, 'Did not catch that — try again', false, 2400);
+              })
+              .catch(function(err) {
+                setListeningUI('', false);
+                var msg = (err && err.message) ? err.message : 'Voice cancelled';
+                var isCancel = /cancel|dismiss|no speech/i.test(msg);
+                showStatus(statusTarget, msg, !isCancel, 3500);
+              });
+            return;
+          }
+
+          if (plugins && plugins.SpeechRecognition && typeof plugins.SpeechRecognition.start === 'function') {
+            var sp = plugins.SpeechRecognition;
+            setListeningUI(targetMode, true);
+            showStatus(statusTarget, 'Listening...', false, 0);
+            sp.requestPermissions()
+              .then(function() {
+                return sp.start({ language: settings.voiceLang, maxResults: 3, partialResults: false, popup: true, prompt: promptMsg });
+              })
+              .then(function(res) {
+                setListeningUI('', false);
+                var text = res && res.matches && res.matches[0];
+                if (text) onText(text);
+                else showStatus(statusTarget, 'Did not catch that — try again', false, 2400);
+              })
+              .catch(function(err) {
+                setListeningUI('', false);
+                var msg = (err && err.message) ? err.message : 'Voice cancelled';
+                showStatus(statusTarget, msg, !/cancel/i.test(msg), 3500);
+              });
+            return;
+          }
+
+          if (isNativeCapacitor()) {
+            showStatus(statusTarget, 'Rebuild APK with updated build-android.yml', true, 5000);
+            return;
+          }
+
+          var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+          if (!SpeechRec) {
+            showStatus(statusTarget, 'Voice needs Chrome or rebuilt APK', true, 3500);
+            return;
+          }
+
+          try {
+            var rec = new SpeechRec();
+            rec.lang = settings.voiceLang;
+            rec.interimResults = false;
+            rec.maxAlternatives = 3;
+            activeWebRec = rec;
+
+            rec.onstart = function() {
+              setListeningUI(targetMode, true);
+              showStatus(statusTarget, 'Listening... speak now', false, 0);
+            };
+            rec.onresult = function(event) {
+              var transcript = (event && event.results && event.results[0] && event.results[0][0])
+                ? event.results[0][0].transcript
+                : '';
+              setListeningUI('', false);
+              activeWebRec = null;
+              if (transcript) onText(transcript);
+              else showStatus(statusTarget, 'Did not catch that', false, 2200);
+            };
+            rec.onerror = function(event) {
+              setListeningUI('', false);
+              activeWebRec = null;
+              var code = (event && event.error) ? event.error : 'error';
+              var msg = code === 'not-allowed'
+                ? 'Allow Microphone permission'
+                : (code === 'no-speech' ? 'No speech heard — try again' : 'Voice error: ' + code);
+              showStatus(statusTarget, msg, code !== 'no-speech', 3200);
+            };
+            rec.onend = function() { setListeningUI('', false); activeWebRec = null; };
+            rec.start();
+          } catch (e) {
+            setListeningUI('', false);
+            activeWebRec = null;
+            showStatus(statusTarget, 'Could not start microphone', true, 3000);
+          }
+        }
+
+        /* ---------- Direct Event Binding on Every Button (Plain ES5) ---------- */
+        function bindAllEvents() {
+          bindTap(byId('openLoanBtn'), function() { playFeedback(); openLoanScreen(); });
+          bindTap(byId('openFxBtn'), function() { playFeedback(); openFxScreen(); });
+          bindTap(byId('openSettingsBtn'), function() { playFeedback(); openSettingsScreen(); });
+          bindTap(byId('backFromLoanBtn'), function() { playFeedback(); openCalcScreen(); });
+          bindTap(byId('backFromFxBtn'), function() { playFeedback(); openCalcScreen(); });
+          bindTap(byId('backFromSettingsBtn'), function() { playFeedback(); openCalcScreen(); });
+
+          bindTap(byId('voiceCalcBtn'), function() { startVoiceInput('calc'); });
+          bindTap(byId('voiceFxBtn'), function() { startVoiceInput('fx'); });
+
+          var calcBtns = document.querySelectorAll('#calcKeypad button');
+          for (var i = 0; i < calcBtns.length; i++) {
+            (function(btn) {
+              bindTap(btn, function() {
+                var num = btn.getAttribute('data-num');
+                var op = btn.getAttribute('data-op');
+                var act = btn.getAttribute('data-action');
+                if (num !== null) appendNum(num);
+                else if (op !== null) appendOp(op);
+                else if (act === 'eq') calculateResult();
+                else if (act === 'ac') clearAll();
+                else if (act === 'del') backspace();
+                else if (act === 'disc') applyDiscountMode();
+                else if (act === 'pct') appendPercent();
+              });
+            })(calcBtns[i]);
+          }
+
+          bindTap(byId('clearGstBtn'), function() { playFeedback(); resetGSTBox(); });
+          var gstBtns = document.querySelectorAll('.gst-btn');
+          for (var g = 0; g < gstBtns.length; g++) {
+            (function(btn) {
+              bindTap(btn, function() {
+                var rate = parseFloat(btn.getAttribute('data-gst-rate'));
+                var isAdd = btn.getAttribute('data-gst-add') === 'true';
+                calcGST(rate, isAdd, btn);
+              });
+            })(gstBtns[g]);
+          }
+
+          byId('loanAmountInput').addEventListener('input', calculateLoanEMI, false);
+          byId('loanRateInput').addEventListener('input', calculateLoanEMI, false);
+          byId('loanTenureInput').addEventListener('input', calculateLoanEMI, false);
+          bindTap(byId('loanCalcBtn'), function() { playFeedback(); calculateLoanEMI(); });
+          bindTap(byId('loanResetBtn'), resetLoanInputs);
+
+          bindTap(byId('fxDirBtn'), toggleFxDirection);
+          bindTap(byId('fxRefreshBtn'), function() { playFeedback(); fetchLiveRates(false); });
+          byId('fxAmountInput').addEventListener('input', function(e) {
+            var v = e.target.value.replace(/[^0-9.]/g, '');
+            var dotIdx = v.indexOf('.');
+            if (dotIdx !== -1) v = v.slice(0, dotIdx + 1) + v.slice(dotIdx + 1).replace(/\./g, '');
+            fxAmountStr = v.slice(0, 14);
+            if (e.target.value !== fxAmountStr) e.target.value = fxAmountStr;
+            refreshFxPreview();
+          }, false);
+
+          var fxBtns = document.querySelectorAll('#fxNumpad button');
+          for (var f = 0; f < fxBtns.length; f++) {
+            (function(btn) {
+              bindTap(btn, function() {
+                var k = btn.getAttribute('data-fx-key');
+                var act = btn.getAttribute('data-fx-action');
+                if (k !== null) fxAppend(k);
+                else if (act === 'del') fxBackspace();
+                else if (act === 'clear') resetFxAmount();
+                else if (act === 'use-calc') useCalcAmountForFx();
+              });
+            })(fxBtns[f]);
+          }
+
+          var themeBtns = document.querySelectorAll('#themeGroup .seg-btn');
+          for (var t = 0; t < themeBtns.length; t++) {
+            (function(btn) {
+              bindTap(btn, function() {
+                playFeedback();
+                settings.theme = btn.getAttribute('data-theme');
+                saveSettings();
+                applySettingsUI();
+              });
+            })(themeBtns[t]);
+          }
+
+          var decBtns = document.querySelectorAll('#decimalGroup .seg-btn');
+          for (var d = 0; d < decBtns.length; d++) {
+            (function(btn) {
+              bindTap(btn, function() {
+                playFeedback();
+                settings.decimals = parseInt(btn.getAttribute('data-dec'), 10);
+                saveSettings();
+                applySettingsUI();
+                showStatus(settingsStatusEl, 'Decimals set to ' + settings.decimals, false, 2000);
+              });
+            })(decBtns[d]);
+          }
+
+          bindTap(byId('toggleGstKeepBtn'), function() {
+            settings.gstKeepMain = !settings.gstKeepMain;
+            playFeedback();
+            saveSettings();
+            applySettingsUI();
+          });
+
+          bindTap(byId('toggleVibeBtn'), function() {
+            settings.vibrate = !settings.vibrate;
+            playFeedback();
+            saveSettings();
+            applySettingsUI();
+          });
+
+          bindTap(byId('toggleSoundBtn'), function() {
+            settings.sound = !settings.sound;
+            playFeedback();
+            saveSettings();
+            applySettingsUI();
+          });
+
+          byId('voiceLangSelect').addEventListener('change', function(e) {
+            settings.voiceLang = e.target.value;
+            saveSettings();
+            showStatus(settingsStatusEl, 'Voice set to ' + settings.voiceLang, false, 2000);
+          }, false);
+
+          byId('defaultFxSelect').addEventListener('change', function(e) {
+            settings.defaultFx = e.target.value;
+            selectedCurrency = settings.defaultFx;
+            saveSettings();
+            convertCurrency(selectedCurrency);
+            showStatus(settingsStatusEl, 'Default currency: ' + selectedCurrency, false, 2000);
+          }, false);
+
+          bindTap(byId('settingsRefreshFxBtn'), function() {
+            playFeedback();
+            fetchLiveRates(true);
+          });
+
+          bindTap(byId('resetSettingsBtn'), function() {
+            playFeedback();
+            settings.theme = defaultSettings.theme;
+            settings.decimals = defaultSettings.decimals;
+            settings.gstKeepMain = defaultSettings.gstKeepMain;
+            settings.vibrate = defaultSettings.vibrate;
+            settings.sound = defaultSettings.sound;
+            settings.voiceLang = defaultSettings.voiceLang;
+            settings.defaultFx = defaultSettings.defaultFx;
+            selectedCurrency = settings.defaultFx;
+            saveSettings();
+            applySettingsUI();
+            convertCurrency(selectedCurrency);
+            showStatus(settingsStatusEl, 'Settings reset', false, 2000);
+          });
+
+          document.addEventListener('keydown', function(e) {
+            var tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+            if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+            if (calcScreen.className.indexOf('hidden') === -1) {
+              if (/^[0-9.]$/.test(e.key)) { e.preventDefault(); appendNum(e.key); }
+              else if (e.key === '+' || e.key === '-' || e.key === '*' || e.key === '/') { e.preventDefault(); appendOp(e.key); }
+              else if (e.key === '%') { e.preventDefault(); appendPercent(); }
+              else if (e.key === 'Enter' || e.key === '=') { e.preventDefault(); calculateResult(); }
+              else if (e.key === 'Backspace') { e.preventDefault(); backspace(); }
+              else if (e.key === 'Escape') { e.preventDefault(); clearAll(); }
+            }
+          }, false);
+        }
+
+        loadSettings();
+        selectedCurrency = settings.defaultFx;
+        renderCurrencySelectors();
+        applySettingsUI();
+        bindAllEvents();
+        updateFxInputUI();
+
+        try {
+          if ('serviceWorker' in navigator && !isNativeCapacitor()) {
+            window.addEventListener('load', function() {
+              navigator.serviceWorker.register('./sw.js?v=6').catch(function() {});
+            }, false);
+          }
+        } catch (e) {}
+
+        fetchLiveRates(false);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init, false);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
