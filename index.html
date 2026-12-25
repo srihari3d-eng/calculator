@@ -51,7 +51,12 @@
       border: 1px solid #334155;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
+    }
+
+    .scroll-screen {
+      height: auto;
+      overflow-y: auto;
     }
 
     /* Header */
@@ -60,78 +65,90 @@
       justify-content: space-between;
       align-items: center;
       gap: 6px;
-      padding-bottom: 4px;
+      padding-bottom: 5px;
       border-bottom: 1px solid #334155;
       flex-shrink: 0;
     }
     .app-name {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 900;
       color: #38bdf8;
       margin: 0;
+      white-space: nowrap;
     }
     .header-right {
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-shrink: 0;
     }
     .nav-screen-btn {
-      padding: 5px 11px;
+      padding: 6px 10px;
       border-radius: 8px;
       border: 1px solid #eab308;
       background: #facc15;
       color: #111827;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 900;
       cursor: pointer;
+      white-space: nowrap;
+    }
+    .nav-fx-btn {
+      border-color: #0284c7;
+      background: #38bdf8;
+      color: #0f172a;
+    }
+    .nav-screen-btn:active {
+      transform: scale(0.96);
     }
     .mode-tag {
-      font-size: 10.5px;
+      font-size: 10px;
       background: #0f172a;
       color: #cbd5e1;
-      padding: 3px 8px;
+      padding: 4px 8px;
       border-radius: 12px;
       border: 1px solid #334155;
       font-weight: bold;
+      white-space: nowrap;
     }
 
     /* 1. Calculator Display */
     .display-box {
       background: #0f172a;
       border-radius: 11px;
-      padding: 6px 12px;
+      padding: 8px 12px;
       border: 1px solid #334155;
       text-align: right;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      min-height: 54px;
+      min-height: 66px;
       flex-shrink: 0;
     }
     .expr-line {
-      font-size: 12px;
+      font-size: 13px;
       color: #94a3b8;
-      min-height: 14px;
-      line-height: 1.15;
+      min-height: 16px;
+      line-height: 1.2;
       word-break: break-all;
     }
     .main-num {
-      font-size: 26px;
+      font-size: 30px;
       font-weight: 900;
       color: #ffffff;
-      margin-top: 1px;
+      margin-top: 2px;
       line-height: 1.15;
       word-break: break-all;
     }
 
-    /* 1. Calculator Keypad */
+    /* 1. Calculator Keypad (4x5 with % button) */
     .num-panel {
-      flex: 0.9;
+      flex: 1.2;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       grid-template-rows: repeat(5, 1fr);
-      gap: 5px;
-      min-height: 190px;
+      gap: 6px;
+      min-height: 250px;
     }
     .key-btn {
       width: 100%;
@@ -139,7 +156,7 @@
       padding: 0;
       border: none;
       border-radius: 10px;
-      font-size: 23px;
+      font-size: 24px;
       line-height: 1;
       font-weight: 900;
       cursor: pointer;
@@ -150,13 +167,19 @@
       align-items: center;
       justify-content: center;
     }
-    .key-btn:active, .gst-btn:active, .fx-btn:active, .fx-dir-btn:active, .gst-clear-btn:active {
+    .key-btn:active, .gst-btn:active, .fx-btn:active, .fx-dir-btn:active, .gst-clear-btn:active, .mini-btn:active {
       transform: scale(0.96);
     }
     .key-op {
       font-size: 25px;
       line-height: 1;
       background: #0284c7;
+      color: #ffffff;
+    }
+    .key-pct {
+      font-size: 22px;
+      line-height: 1;
+      background: #7c3aed;
       color: #ffffff;
     }
     .key-disc {
@@ -177,21 +200,20 @@
       line-height: 1;
       background: #16a34a;
       color: #ffffff;
-      grid-column: span 2;
     }
 
     /* 2. GST Section (+ row & - row) */
     .gst-section {
-      flex: 0.42;
+      flex: 0.45;
       background: #0f172a;
       border-radius: 12px;
-      padding: 7px 8px;
+      padding: 8px;
       border: 1px solid #475569;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 5px;
-      min-height: 116px;
+      gap: 6px;
+      min-height: 124px;
     }
     .section-top-row {
       display: flex;
@@ -207,7 +229,7 @@
       letter-spacing: 0.3px;
     }
     .gst-clear-btn {
-      padding: 4px 9px;
+      padding: 4px 10px;
       border-radius: 7px;
       border: 1px solid #475569;
       background: #1e293b;
@@ -227,7 +249,7 @@
     .gst-rows-stack {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 5px;
       height: 100%;
     }
     .gst-row-plus, .gst-row-minus {
@@ -241,7 +263,7 @@
       width: 100%;
       height: 100%;
       padding: 2px;
-      border: none;
+      border: 1px solid transparent;
       border-radius: 8px;
       font-size: 15px;
       line-height: 1;
@@ -254,12 +276,22 @@
     .gst-add {
       background: #14532d;
       color: #86efac;
-      border: 1px solid #166534;
+      border-color: #166534;
+    }
+    .gst-add.active {
+      background: #16a34a;
+      color: #ffffff;
+      border-color: #86efac;
     }
     .gst-sub {
       background: #7f1d1d;
       color: #fca5a5;
-      border: 1px solid #991b1b;
+      border-color: #991b1b;
+    }
+    .gst-sub.active {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #fca5a5;
     }
     .gst-summary {
       background: #1e293b;
@@ -271,7 +303,7 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 2px;
+      gap: 3px;
     }
     .summary-line {
       display: flex;
@@ -288,105 +320,7 @@
       font-size: 13px;
     }
 
-    /* 3. Currency Section */
-    .fx-section {
-      background: #0f172a;
-      border-radius: 12px;
-      padding: 6px 8px;
-      border: 1px solid #334155;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      flex-shrink: 0;
-    }
-    .fx-title {
-      font-size: 12px;
-      font-weight: 900;
-      color: #38bdf8;
-      letter-spacing: 0.3px;
-    }
-    .fx-dir-btn {
-      padding: 4px 10px;
-      border-radius: 7px;
-      border: 1px solid #0284c7;
-      background: #0c4a6e;
-      color: #e0f2fe;
-      font-size: 11px;
-      font-weight: 900;
-      cursor: pointer;
-    }
-    .fx-row-buttons {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 4px;
-    }
-    .fx-btn {
-      width: 100%;
-      padding: 7px 2px;
-      border-radius: 8px;
-      border: 1px solid #334155;
-      background: #1e293b;
-      color: #f8fafc;
-      font-size: 14px;
-      line-height: 1.1;
-      font-weight: 900;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 1px;
-    }
-    .fx-btn.active {
-      background: #0369a1;
-      border-color: #38bdf8;
-      color: #ffffff;
-    }
-    .fx-rate-sub {
-      font-size: 10.5px;
-      color: #e2e8f0;
-      font-weight: bold;
-    }
-    .fx-btn.active .fx-rate-sub {
-      color: #ffffff;
-    }
-    .fx-summary-bar {
-      background: #1e293b;
-      border-radius: 9px;
-      padding: 5px 8px;
-      border: 1px dashed #475569;
-      font-size: 11px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-    }
-    .fx-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-      color: #e2e8f0;
-      font-size: 11px;
-      font-weight: bold;
-    }
-    .fx-result-box {
-      text-align: right;
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-    }
-    .fx-result-lbl {
-      font-size: 10px;
-      color: #94a3b8;
-      font-weight: bold;
-    }
-    .fx-result-val {
-      font-size: 14px;
-      font-weight: 900;
-      color: #38bdf8;
-    }
-
-    /* 4. Dedicated Ad Slot Container (Bottom) */
+    /* Dedicated Ad Slot Container (Bottom) */
     .ad-slot {
       width: 100%;
       min-height: 50px;
@@ -408,8 +342,8 @@
       letter-spacing: 0.4px;
     }
 
-    /* Loan Calculator Screen */
-    .loan-box {
+    /* Shared Sub-screen Input Box (Loan & Currency) */
+    .panel-box {
       background: #0f172a;
       border-radius: 12px;
       padding: 12px;
@@ -418,17 +352,17 @@
       flex-direction: column;
       gap: 10px;
     }
-    .loan-field {
+    .field-group {
       display: flex;
       flex-direction: column;
       gap: 4px;
     }
-    .loan-label {
+    .field-label {
       font-size: 13px;
       color: #cbd5e1;
       font-weight: bold;
     }
-    .loan-input {
+    .field-input {
       width: 100%;
       padding: 10px 12px;
       border-radius: 8px;
@@ -438,15 +372,16 @@
       font-size: 16px;
       font-weight: bold;
       user-select: text;
+      -webkit-user-select: text;
     }
-    .loan-btn-row {
+    .btn-pair-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-top: 4px;
+      margin-top: 2px;
     }
-    .loan-calc-btn {
-      padding: 12px;
+    .action-green-btn {
+      padding: 11px;
       border-radius: 8px;
       border: none;
       background: #16a34a;
@@ -455,8 +390,8 @@
       font-weight: 900;
       cursor: pointer;
     }
-    .loan-reset-btn {
-      padding: 12px;
+    .action-slate-btn {
+      padding: 11px;
       border-radius: 8px;
       border: 1px solid #475569;
       background: #334155;
@@ -465,8 +400,7 @@
       font-weight: 900;
       cursor: pointer;
     }
-    .loan-result-card {
-      margin-top: 4px;
+    .result-card {
       background: #0f172a;
       border-radius: 12px;
       padding: 12px;
@@ -476,29 +410,121 @@
       gap: 8px;
       font-size: 14px;
     }
-    .loan-res-row {
+    .res-row {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       color: #cbd5e1;
+      gap: 8px;
     }
-    .loan-emi-highlight {
+    .res-highlight-green {
       font-size: 18px;
       font-weight: 900;
       color: #4ade80;
       padding-top: 8px;
       border-top: 1px solid #1e293b;
     }
+    .res-highlight-blue {
+      font-size: 20px;
+      font-weight: 900;
+      color: #38bdf8;
+      padding-top: 8px;
+      border-top: 1px solid #1e293b;
+    }
+
+    /* Currency Converter Screen */
+    .fx-controls-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .fx-dir-btn {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #0284c7;
+      background: #0c4a6e;
+      color: #e0f2fe;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .mini-btn {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .fx-grid-title {
+      font-size: 12px;
+      font-weight: 900;
+      color: #38bdf8;
+      letter-spacing: 0.3px;
+    }
+    .fx-grid-15 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .fx-btn {
+      width: 100%;
+      padding: 8px 4px;
+      border-radius: 9px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #f8fafc;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+    .fx-btn.active {
+      background: #0369a1;
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
+    .fx-code {
+      font-size: 14px;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+    .fx-name {
+      font-size: 9.5px;
+      color: #94a3b8;
+      font-weight: bold;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+    .fx-btn.active .fx-name {
+      color: #e0f2fe;
+    }
+    .fx-rate-sub {
+      font-size: 10.5px;
+      color: #cbd5e1;
+      font-weight: bold;
+      line-height: 1.1;
+    }
+    .fx-btn.active .fx-rate-sub {
+      color: #ffffff;
+    }
   </style>
 </head>
 <body>
 
-  <!-- SCREEN 1: Calculator -> GST -> Currency -> Ad Slot -->
+  <!-- SCREEN 1: Calculator -> GST -> Ad Slot -->
   <div id="calcScreen" class="calc-app">
     <div class="top-bar">
-      <h1 class="app-name">Smart Calculator - GST & Loan</h1>
+      <h1 class="app-name">Smart Calculator</h1>
       <div class="header-right">
         <button type="button" id="openLoanBtn" class="nav-screen-btn">Loan Calc</button>
-        <span id="rateStatusTag" class="mode-tag">Rates: Approx</span>
+        <button type="button" id="openFxBtn" class="nav-screen-btn nav-fx-btn">Currency</button>
       </div>
     </div>
 
@@ -531,10 +557,11 @@
 
       <button type="button" class="key-btn" onclick="appendNum('0')">0</button>
       <button type="button" class="key-btn" onclick="appendNum('.')">.</button>
+      <button type="button" class="key-btn key-pct" onclick="appendPercent()">%</button>
       <button type="button" class="key-btn key-eq" onclick="calculateResult()">=</button>
     </div>
 
-    <!-- 2. GST Calculation Section (Plus Row & Minus Row) -->
+    <!-- 2. GST Calculation Section (Plus Row & Minus Row — does NOT change calculator display) -->
     <div class="gst-section">
       <div class="section-top-row">
         <span class="gst-title">GST CALCULATION</span>
@@ -543,16 +570,16 @@
       <div class="gst-body-grid">
         <div class="gst-rows-stack">
           <div class="gst-row-plus">
-            <button type="button" class="gst-btn gst-add" onclick="calcGST(3, true)">+3%</button>
-            <button type="button" class="gst-btn gst-add" onclick="calcGST(5, true)">+5%</button>
-            <button type="button" class="gst-btn gst-add" onclick="calcGST(18, true)">+18%</button>
-            <button type="button" class="gst-btn gst-add" onclick="calcGST(40, true)">+40%</button>
+            <button type="button" class="gst-btn gst-add" data-gst="3-add" onclick="calcGST(3, true, this)">+3%</button>
+            <button type="button" class="gst-btn gst-add" data-gst="5-add" onclick="calcGST(5, true, this)">+5%</button>
+            <button type="button" class="gst-btn gst-add" data-gst="18-add" onclick="calcGST(18, true, this)">+18%</button>
+            <button type="button" class="gst-btn gst-add" data-gst="40-add" onclick="calcGST(40, true, this)">+40%</button>
           </div>
           <div class="gst-row-minus">
-            <button type="button" class="gst-btn gst-sub" onclick="calcGST(3, false)">-3%</button>
-            <button type="button" class="gst-btn gst-sub" onclick="calcGST(5, false)">-5%</button>
-            <button type="button" class="gst-btn gst-sub" onclick="calcGST(18, false)">-18%</button>
-            <button type="button" class="gst-btn gst-sub" onclick="calcGST(40, false)">-40%</button>
+            <button type="button" class="gst-btn gst-sub" data-gst="3-sub" onclick="calcGST(3, false, this)">-3%</button>
+            <button type="button" class="gst-btn gst-sub" data-gst="5-sub" onclick="calcGST(5, false, this)">-5%</button>
+            <button type="button" class="gst-btn gst-sub" data-gst="18-sub" onclick="calcGST(18, false, this)">-18%</button>
+            <button type="button" class="gst-btn gst-sub" data-gst="40-sub" onclick="calcGST(40, false, this)">-40%</button>
           </div>
         </div>
 
@@ -573,104 +600,112 @@
       </div>
     </div>
 
-    <!-- 3. Currency Conversion Section -->
-    <div class="fx-section">
-      <div class="section-top-row">
-        <span class="fx-title">CURRENCY CONVERSION</span>
-        <button type="button" id="fxDirBtn" class="fx-dir-btn" onclick="toggleFxDirection()">INR → FX</button>
-      </div>
-      <div class="fx-row-buttons">
-        <button type="button" id="btnUSD" class="fx-btn active" onclick="convertCurrency('USD')">
-          <span>USD</span>
-          <span id="rateUSD" class="fx-rate-sub">92.4</span>
-        </button>
-        <button type="button" id="btnGBP" class="fx-btn" onclick="convertCurrency('GBP')">
-          <span>GBP</span>
-          <span id="rateGBP" class="fx-rate-sub">117.0</span>
-        </button>
-        <button type="button" id="btnAED" class="fx-btn" onclick="convertCurrency('AED')">
-          <span>AED</span>
-          <span id="rateAED" class="fx-rate-sub">25.2</span>
-        </button>
-        <button type="button" id="btnEUR" class="fx-btn" onclick="convertCurrency('EUR')">
-          <span>EUR</span>
-          <span id="rateEUR" class="fx-rate-sub">100.0</span>
-        </button>
-        <button type="button" id="btnSGD" class="fx-btn" onclick="convertCurrency('SGD')">
-          <span>SGD</span>
-          <span id="rateSGD" class="fx-rate-sub">69.0</span>
-        </button>
-      </div>
-      <div class="fx-summary-bar">
-        <div class="fx-meta">
-          <span id="fxInputAmt">Input: ₹ 0.00</span>
-          <span id="fxRateUsed">1 USD = ₹ 92.40 (INR→USD)</span>
-        </div>
-        <div class="fx-result-box">
-          <span class="fx-result-lbl">Converted</span>
-          <span id="fxResultAmt" class="fx-result-val">$ 0.00</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- 4. Dedicated Ad Space (Bottom - Safe from Keypad & GST) -->
+    <!-- 3. Dedicated Ad Space (Bottom - Safe from Keypad & GST) -->
     <div id="adSlot" class="ad-slot" aria-label="Advertisement Space">
       <span class="ad-placeholder-text">AD SPACE</span>
     </div>
   </div>
 
   <!-- SCREEN 2: Loan EMI Calculator -->
-  <div id="loanScreen" class="calc-app hidden">
+  <div id="loanScreen" class="calc-app scroll-screen hidden">
     <div class="top-bar">
       <h1 class="app-name">Loan Calculator</h1>
-      <button type="button" id="backToCalcBtn" class="nav-screen-btn">← Back to Calc</button>
+      <button type="button" id="backFromLoanBtn" class="nav-screen-btn">← Back to Calc</button>
     </div>
 
-    <div class="loan-box">
-      <div class="loan-field">
-        <label class="loan-label" for="loanAmountInput">Loan Amount (₹)</label>
-        <input type="number" id="loanAmountInput" class="loan-input" placeholder="e.g. 500000" oninput="calculateLoanEMI()" />
+    <div class="panel-box">
+      <div class="field-group">
+        <label class="field-label" for="loanAmountInput">Loan Amount (₹)</label>
+        <input type="number" inputmode="decimal" id="loanAmountInput" class="field-input" placeholder="e.g. 500000" oninput="calculateLoanEMI()" />
       </div>
 
-      <div class="loan-field">
-        <label class="loan-label" for="loanRateInput">Interest Rate (% per year)</label>
-        <input type="number" step="0.01" id="loanRateInput" class="loan-input" placeholder="e.g. 8.5" oninput="calculateLoanEMI()" />
+      <div class="field-group">
+        <label class="field-label" for="loanRateInput">Interest Rate (% per year)</label>
+        <input type="number" step="0.01" inputmode="decimal" id="loanRateInput" class="field-input" placeholder="e.g. 8.5" oninput="calculateLoanEMI()" />
       </div>
 
-      <div class="loan-field">
-        <label class="loan-label" for="loanTenureInput">Tenure (Months)</label>
-        <input type="number" id="loanTenureInput" class="loan-input" placeholder="e.g. 36" oninput="calculateLoanEMI()" />
+      <div class="field-group">
+        <label class="field-label" for="loanTenureInput">Tenure (Months)</label>
+        <input type="number" inputmode="numeric" id="loanTenureInput" class="field-input" placeholder="e.g. 36" oninput="calculateLoanEMI()" />
       </div>
 
-      <div class="loan-btn-row">
-        <button type="button" class="loan-calc-btn" onclick="calculateLoanEMI()">Calculate EMI</button>
-        <button type="button" class="loan-reset-btn" onclick="resetLoanInputs()">Clear</button>
+      <div class="btn-pair-row">
+        <button type="button" class="action-green-btn" onclick="calculateLoanEMI()">Calculate EMI</button>
+        <button type="button" class="action-slate-btn" onclick="resetLoanInputs()">Clear</button>
       </div>
     </div>
 
-    <div class="loan-result-card">
-      <div class="loan-res-row">
+    <div class="result-card">
+      <div class="res-row">
         <span>Principal Amount:</span>
         <span id="loanPrincipalOut">₹ 0.00</span>
       </div>
-      <div class="loan-res-row">
+      <div class="res-row">
         <span>Total Interest:</span>
         <span id="loanInterestOut">₹ 0.00</span>
       </div>
-      <div class="loan-res-row">
+      <div class="res-row">
         <span>Total Payable:</span>
         <span id="loanTotalOut">₹ 0.00</span>
       </div>
-      <div class="loan-res-row loan-emi-highlight">
+      <div class="res-row res-highlight-green">
         <span>Monthly EMI:</span>
         <span id="loanEmiOut">₹ 0.00</span>
       </div>
     </div>
   </div>
 
+  <!-- SCREEN 3: Currency Converter (15 Currencies) -->
+  <div id="fxScreen" class="calc-app scroll-screen hidden">
+    <div class="top-bar">
+      <h1 class="app-name">Currency Converter</h1>
+      <div class="header-right">
+        <span id="rateStatusTag" class="mode-tag">Rates: Approx</span>
+        <button type="button" id="backFromFxBtn" class="nav-screen-btn">← Calc</button>
+      </div>
+    </div>
+
+    <div class="panel-box">
+      <div class="field-group">
+        <label class="field-label" id="fxInputLabel" for="fxAmountInput">Amount in INR (₹)</label>
+        <input type="number" inputmode="decimal" id="fxAmountInput" class="field-input" placeholder="e.g. 10000" oninput="refreshFxPreview()" />
+      </div>
+
+      <div class="fx-controls-row">
+        <button type="button" id="fxDirBtn" class="fx-dir-btn" onclick="toggleFxDirection()">INR → FX</button>
+        <button type="button" class="mini-btn" onclick="useCalcAmountForFx()">Use Calc</button>
+        <button type="button" class="mini-btn" onclick="resetFxAmount()">Clear</button>
+      </div>
+    </div>
+
+    <div class="result-card">
+      <div class="res-row">
+        <span id="fxInputMetaLabel">Input Amount:</span>
+        <span id="fxInputAmt">₹ 0.00</span>
+      </div>
+      <div class="res-row">
+        <span>Exchange Rate:</span>
+        <span id="fxRateUsed">1 USD = ₹ 92.86</span>
+      </div>
+      <div class="res-row res-highlight-blue">
+        <span id="fxResultLbl">Converted (USD):</span>
+        <span id="fxResultAmt">$ 0.00</span>
+      </div>
+    </div>
+
+    <div class="panel-box">
+      <div class="section-top-row">
+        <span class="fx-grid-title">SELECT CURRENCY (15)</span>
+        <button type="button" class="gst-clear-btn" onclick="fetchLiveRates()">Refresh</button>
+      </div>
+      <div id="fxCurrencyGrid" class="fx-grid-15"></div>
+    </div>
+  </div>
+
   <script>
     var calcScreen = document.getElementById('calcScreen');
     var loanScreen = document.getElementById('loanScreen');
+    var fxScreen = document.getElementById('fxScreen');
 
     var currentExpr = '';
     var selectedCurrency = 'USD';
@@ -679,25 +714,35 @@
     var discountBaseAmt = null;
     var isDiscountInput = false;
 
-    var inrPerUnit = {
-      USD: 92.40,
-      GBP: 117.00,
-      AED: 25.16,
-      EUR: 100.00,
-      SGD: 69.00
-    };
+    // 15 major currencies with late-Dec 2026 fallback rates (INR per 1 unit)
+    var currencies = [
+      { code: 'USD', name: 'US Dollar',     sym: '$',   rate: 92.86 },
+      { code: 'EUR', name: 'Euro',          sym: '€',   rate: 99.49 },
+      { code: 'GBP', name: 'British Pound', sym: '£',   rate: 118.93 },
+      { code: 'AED', name: 'UAE Dirham',    sym: 'AED', rate: 25.28 },
+      { code: 'SGD', name: 'Singapore $',   sym: 'S$',  rate: 71.55 },
+      { code: 'AUD', name: 'Australian $',  sym: 'A$',  rate: 60.56 },
+      { code: 'CAD', name: 'Canadian $',    sym: 'C$',  rate: 64.77 },
+      { code: 'JPY', name: 'Japanese Yen',  sym: '¥',   rate: 0.574 },
+      { code: 'SAR', name: 'Saudi Riyal',   sym: 'SAR', rate: 24.71 },
+      { code: 'CHF', name: 'Swiss Franc',   sym: 'CHF', rate: 107.79 },
+      { code: 'CNY', name: 'Chinese Yuan',  sym: 'CN¥', rate: 13.85 },
+      { code: 'MYR', name: 'Malaysian RM',  sym: 'RM',  rate: 22.32 },
+      { code: 'QAR', name: 'Qatari Riyal',  sym: 'QAR', rate: 25.48 },
+      { code: 'KWD', name: 'Kuwaiti Dinar', sym: 'KWD', rate: 300.52 },
+      { code: 'OMR', name: 'Omani Rial',    sym: 'OMR', rate: 241.51 }
+    ];
 
-    var currencySymbols = {
-      USD: '$',
-      GBP: '£',
-      AED: 'AED',
-      EUR: '€',
-      SGD: 'S$'
-    };
+    function showScreen(screenEl) {
+      calcScreen.classList.add('hidden');
+      loanScreen.classList.add('hidden');
+      fxScreen.classList.add('hidden');
+      screenEl.classList.remove('hidden');
+      window.scrollTo(0, 0);
+    }
 
     function openLoanScreen() {
-      calcScreen.classList.add('hidden');
-      loanScreen.classList.remove('hidden');
+      showScreen(loanScreen);
       var curVal = currentExpr ? safeEval(currentExpr) : 0;
       var amtInput = document.getElementById('loanAmountInput');
       if (curVal > 0 && !amtInput.value) {
@@ -706,14 +751,26 @@
       calculateLoanEMI();
     }
 
+    function openFxScreen() {
+      showScreen(fxScreen);
+      var curVal = currentExpr ? safeEval(currentExpr) : 0;
+      var fxInput = document.getElementById('fxAmountInput');
+      if (curVal > 0 && !fxInput.value) {
+        fxInput.value = curVal;
+      }
+      refreshFxPreview();
+    }
+
     function openCalcScreen() {
-      loanScreen.classList.add('hidden');
-      calcScreen.classList.remove('hidden');
+      showScreen(calcScreen);
     }
 
     document.getElementById('openLoanBtn').addEventListener('click', openLoanScreen);
-    document.getElementById('backToCalcBtn').addEventListener('click', openCalcScreen);
+    document.getElementById('openFxBtn').addEventListener('click', openFxScreen);
+    document.getElementById('backFromLoanBtn').addEventListener('click', openCalcScreen);
+    document.getElementById('backFromFxBtn').addEventListener('click', openCalcScreen);
 
+    /* ---------- Loan Calculator ---------- */
     function calculateLoanEMI() {
       var p = parseFloat(document.getElementById('loanAmountInput').value) || 0;
       var annualRate = parseFloat(document.getElementById('loanRateInput').value) || 0;
@@ -753,45 +810,150 @@
       calculateLoanEMI();
     }
 
+    /* ---------- Currency Converter (15 Currencies) ---------- */
+    function getCurrencyObj(code) {
+      for (var i = 0; i < currencies.length; i++) {
+        if (currencies[i].code === code) return currencies[i];
+      }
+      return currencies[0];
+    }
+
+    function formatRate(rate) {
+      return rate < 1 ? rate.toFixed(3) : rate.toFixed(2);
+    }
+
+    function renderCurrencyGrid() {
+      var grid = document.getElementById('fxCurrencyGrid');
+      grid.innerHTML = '';
+      currencies.forEach(function(c) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = 'btn' + c.code;
+        btn.className = 'fx-btn' + (c.code === selectedCurrency ? ' active' : '');
+        btn.onclick = function() { convertCurrency(c.code); };
+        btn.innerHTML =
+          '<span class="fx-code">' + c.code + '</span>' +
+          '<span class="fx-name">' + c.name + '</span>' +
+          '<span id="rate' + c.code + '" class="fx-rate-sub">₹' + formatRate(c.rate) + '</span>';
+        grid.appendChild(btn);
+      });
+    }
+
     function fetchLiveRates() {
+      var statusEl = document.getElementById('rateStatusTag');
+      statusEl.textContent = 'Rates: Updating...';
       fetch('https://open.er-api.com/v6/latest/INR')
         .then(function(res) { return res.json(); })
         .then(function(data) {
           if (data && data.result === 'success' && data.rates) {
-            ['USD', 'GBP', 'AED', 'EUR', 'SGD'].forEach(function(code) {
-              if (data.rates[code] && data.rates[code] > 0) {
-                inrPerUnit[code] = Number((1 / data.rates[code]).toFixed(2));
-                var el = document.getElementById('rate' + code);
-                if (el) el.textContent = inrPerUnit[code].toFixed(1);
+            currencies.forEach(function(c) {
+              if (data.rates[c.code] && data.rates[c.code] > 0) {
+                c.rate = Number((1 / data.rates[c.code]).toFixed(4));
+                var el = document.getElementById('rate' + c.code);
+                if (el) el.textContent = '₹' + formatRate(c.rate);
               }
             });
-            document.getElementById('rateStatusTag').textContent = 'Rates: Live';
+            statusEl.textContent = 'Rates: Live';
             refreshFxPreview();
+          } else {
+            statusEl.textContent = 'Rates: Approx';
           }
         })
         .catch(function() {
-          document.getElementById('rateStatusTag').textContent = 'Rates: Offline';
+          statusEl.textContent = 'Rates: Offline';
         });
+    }
+
+    function toggleFxDirection() {
+      isInrToForeign = !isInrToForeign;
+      document.getElementById('fxDirBtn').textContent = isInrToForeign ? 'INR → FX' : 'FX → INR';
+      refreshFxPreview();
+    }
+
+    function useCalcAmountForFx() {
+      var curVal = currentExpr ? safeEval(currentExpr) : 0;
+      document.getElementById('fxAmountInput').value = curVal > 0 ? curVal : '';
+      refreshFxPreview();
+    }
+
+    function resetFxAmount() {
+      document.getElementById('fxAmountInput').value = '';
+      refreshFxPreview();
+    }
+
+    function convertCurrency(code) {
+      selectedCurrency = code;
+      currencies.forEach(function(c) {
+        var btn = document.getElementById('btn' + c.code);
+        if (btn) btn.classList.toggle('active', c.code === code);
+      });
+      refreshFxPreview();
+    }
+
+    function refreshFxPreview() {
+      var amt = parseFloat(document.getElementById('fxAmountInput').value) || 0;
+      var cur = getCurrencyObj(selectedCurrency);
+      var rate = cur.rate || 1;
+      var sym = cur.sym || cur.code;
+
+      document.getElementById('fxRateUsed').textContent =
+        '1 ' + cur.code + ' = ₹ ' + formatRate(rate);
+
+      if (isInrToForeign) {
+        document.getElementById('fxInputLabel').textContent = 'Amount in INR (₹)';
+        document.getElementById('fxInputAmt').textContent = '₹ ' + amt.toFixed(2);
+        document.getElementById('fxResultLbl').textContent = 'Converted (' + cur.code + '):';
+        document.getElementById('fxResultAmt').textContent = sym + ' ' + (amt / rate).toFixed(2);
+      } else {
+        document.getElementById('fxInputLabel').textContent = 'Amount in ' + cur.code + ' (' + sym + ')';
+        document.getElementById('fxInputAmt').textContent = sym + ' ' + amt.toFixed(2);
+        document.getElementById('fxResultLbl').textContent = 'Converted (INR):';
+        document.getElementById('fxResultAmt').textContent = '₹ ' + (amt * rate).toFixed(2);
+      }
+    }
+
+    /* ---------- Main Calculator ---------- */
+    function formatExprPretty(expr) {
+      return expr.replace(/\*/g, '×').replace(/\//g, '÷');
     }
 
     function updateDisplay(val) {
       document.getElementById('mainNum').textContent = val || '0';
       if (!isDiscountInput) {
-        document.getElementById('exprLine').textContent = currentExpr
-          .replace(/\*/g, '×')
-          .replace(/\//g, '÷');
+        document.getElementById('exprLine').textContent = formatExprPretty(currentExpr);
       } else {
-        document.getElementById('exprLine').textContent = '₹' + discountBaseAmt.toFixed(2) + ' - ' + (currentExpr || '0') + '%';
+        document.getElementById('exprLine').textContent =
+          '₹' + discountBaseAmt.toFixed(2) + ' - ' + (currentExpr || '0') + '%';
       }
-      refreshFxPreview();
     }
 
     function appendNum(num) {
-      if (currentExpr === '0' && num !== '.') {
+      if (currentExpr) {
+        var last = currentExpr.slice(-1);
+        if (last === '%') return; // require an operator after %
+        if (num === '.') {
+          var parts = currentExpr.split(/[+\-*/]/);
+          var activeSeg = parts[parts.length - 1];
+          if (activeSeg.indexOf('.') !== -1) return; // avoid 1.2.3
+        }
+      }
+
+      if (num === '.' && (!currentExpr || '+-*/'.indexOf(currentExpr.slice(-1)) !== -1)) {
+        currentExpr += '0.';
+      } else if (currentExpr === '0' && num !== '.') {
         currentExpr = num;
       } else {
         currentExpr += num;
       }
+      updateDisplay(currentExpr);
+    }
+
+    function appendPercent() {
+      if (isDiscountInput) return; // discount mode already treats input as %
+      if (!currentExpr) return;
+      var last = currentExpr.slice(-1);
+      if ('+-*/.%'.indexOf(last) !== -1) return;
+      currentExpr += '%';
       updateDisplay(currentExpr);
     }
 
@@ -802,7 +964,8 @@
       }
       if (!currentExpr) return;
       var last = currentExpr.slice(-1);
-      if ('+-*/%'.indexOf(last) !== -1) {
+      // Keep '%' intact when adding another operator after a percentage
+      if ('+-*/'.indexOf(last) !== -1) {
         currentExpr = currentExpr.slice(0, -1) + op;
       } else {
         currentExpr += op;
@@ -831,7 +994,6 @@
       isDiscountInput = false;
       updateDisplay('0');
       resetGSTBox();
-      refreshFxPreview();
     }
 
     function resetGSTBox() {
@@ -839,48 +1001,96 @@
       document.getElementById('gstRateLabel').textContent = 'GST (0%):';
       document.getElementById('gstAmt').textContent = '₹ 0.00';
       document.getElementById('finalAmt').textContent = '₹ 0.00';
+      var buttons = document.querySelectorAll('.gst-btn');
+      buttons.forEach(function(b) { b.classList.remove('active'); });
+    }
+
+    function evalWithDetails(expr) {
+      if (!expr) return { value: 0, lastPctAmt: null };
+      var cleaned = expr.replace(/[^0-9+\-*/.%]/g, '');
+      if (!cleaned) return { value: 0, lastPctAmt: null };
+      cleaned = cleaned.replace(/[+\-*/]+$/, '');
+      if (!cleaned) return { value: 0, lastPctAmt: null };
+
+      var tokens = cleaned.match(/((?:\d+\.\d+|\d+|\.\d+)%?|[+\-*/])/g);
+      if (!tokens || tokens.length === 0) return { value: 0, lastPctAmt: null };
+
+      try {
+        var rebuilt = '';
+        var lastPctAmt = null;
+
+        for (var i = 0; i < tokens.length; i++) {
+          var t = tokens[i];
+          if (t.endsWith('%')) {
+            var numVal = parseFloat(t.slice(0, -1));
+            if (isNaN(numVal)) numVal = 0;
+
+            if (i >= 2 && (tokens[i - 1] === '+' || tokens[i - 1] === '-')) {
+              var prevExpr = rebuilt.slice(0, -1);
+              var baseVal = prevExpr ? Function('"use strict"; return (' + prevExpr + ')')() : 0;
+              var pctAmt = (baseVal * numVal) / 100;
+              if (i === tokens.length - 1) lastPctAmt = pctAmt;
+              rebuilt = '(' + baseVal + tokens[i - 1] + '(' + pctAmt + '))';
+            } else {
+              rebuilt += '(' + (numVal / 100) + ')';
+            }
+          } else {
+            rebuilt += t;
+          }
+        }
+
+        var res = Function('"use strict"; return (' + rebuilt + ')')();
+        if (!isFinite(res)) return { value: 0, lastPctAmt: null };
+        return { value: Number(res.toFixed(4)), lastPctAmt: lastPctAmt };
+      } catch (e) {
+        var fallback = parseFloat(document.getElementById('mainNum').textContent) || 0;
+        return { value: fallback, lastPctAmt: null };
+      }
     }
 
     function safeEval(expr) {
-      if (!expr) return 0;
-      var cleaned = expr.replace(/[^0-9+\-*/.%]/g, '');
-      cleaned = cleaned.replace(/(\d+(\.\d+)?)%/g, '($1/100)');
-      try {
-        var res = Function('"use strict"; return (' + cleaned + ')')();
-        return isFinite(res) ? Number(res.toFixed(2)) : 0;
-      } catch (e) {
-        return parseFloat(document.getElementById('mainNum').textContent) || 0;
-      }
+      return evalWithDetails(expr).value;
     }
 
     function calculateResult() {
       if (isDiscountInput && discountBaseAmt !== null) {
-        var discPct = currentExpr ? safeEval(currentExpr) : 0;
+        var discPct = currentExpr ? safeEval(currentExpr.replace(/%/g, '')) : 0;
         var savedAmt = (discountBaseAmt * discPct) / 100;
         var payableAmt = discountBaseAmt - savedAmt;
 
         document.getElementById('exprLine').textContent =
           'Disc ' + discPct + '% (-₹' + savedAmt.toFixed(2) + ')';
-        currentExpr = payableAmt.toFixed(2);
+        currentExpr = String(Number(payableAmt.toFixed(2)));
         document.getElementById('mainNum').textContent = currentExpr;
         isDiscountInput = false;
         discountBaseAmt = null;
-        refreshFxPreview();
         return;
       }
 
       if (!currentExpr) return;
-      var result = safeEval(currentExpr);
-      document.getElementById('exprLine').textContent = currentExpr
-        .replace(/\*/g, '×')
-        .replace(/\//g, '÷') + ' =';
-      currentExpr = String(result);
+      var details = evalWithDetails(currentExpr);
+      var pretty = formatExprPretty(currentExpr);
+
+      if (details.lastPctAmt !== null) {
+        document.getElementById('exprLine').textContent =
+          pretty + ' (' + details.lastPctAmt.toFixed(2) + ') =';
+      } else {
+        document.getElementById('exprLine').textContent = pretty + ' =';
+      }
+
+      currentExpr = String(details.value);
       document.getElementById('mainNum').textContent = currentExpr;
-      refreshFxPreview();
     }
 
-    function calcGST(rate, isAdd) {
-      var amt = currentExpr ? safeEval(currentExpr) : 0;
+    /* ---------- GST Calculation (NEVER modifies main calculator display) ---------- */
+    function calcGST(rate, isAdd, btnEl) {
+      var amt = 0;
+      if (isDiscountInput && discountBaseAmt !== null) {
+        var discPct = currentExpr ? safeEval(currentExpr.replace(/%/g, '')) : 0;
+        amt = discountBaseAmt - (discountBaseAmt * discPct) / 100;
+      } else {
+        amt = currentExpr ? safeEval(currentExpr) : 0;
+      }
       if (amt <= 0) return;
 
       var base = 0;
@@ -903,41 +1113,9 @@
       document.getElementById('gstAmt').textContent = '₹ ' + gstTotal.toFixed(2);
       document.getElementById('finalAmt').textContent = '₹ ' + finalTotal.toFixed(2);
 
-      currentExpr = finalTotal.toFixed(2);
-      document.getElementById('mainNum').textContent = currentExpr;
-      refreshFxPreview();
-    }
-
-    function toggleFxDirection() {
-      isInrToForeign = !isInrToForeign;
-      document.getElementById('fxDirBtn').textContent = isInrToForeign ? 'INR → FX' : 'FX → INR';
-      refreshFxPreview();
-    }
-
-    function refreshFxPreview() {
-      var amt = currentExpr ? safeEval(currentExpr) : 0;
-      var rate = inrPerUnit[selectedCurrency] || 1;
-      var sym = currencySymbols[selectedCurrency] || selectedCurrency;
-      var dirText = isInrToForeign ? ('INR→' + selectedCurrency) : (selectedCurrency + '→INR');
-
-      document.getElementById('fxRateUsed').textContent = '1 ' + selectedCurrency + ' = ₹ ' + rate.toFixed(2) + ' (' + dirText + ')';
-
-      if (isInrToForeign) {
-        document.getElementById('fxInputAmt').textContent = 'Input: ₹ ' + amt.toFixed(2);
-        document.getElementById('fxResultAmt').textContent = sym + ' ' + (amt / rate).toFixed(2);
-      } else {
-        document.getElementById('fxInputAmt').textContent = 'Input: ' + sym + ' ' + amt.toFixed(2);
-        document.getElementById('fxResultAmt').textContent = '₹ ' + (amt * rate).toFixed(2);
-      }
-    }
-
-    function convertCurrency(code) {
-      selectedCurrency = code;
-      ['USD', 'GBP', 'AED', 'EUR', 'SGD'].forEach(function(c) {
-        var btn = document.getElementById('btn' + c);
-        if (btn) btn.classList.toggle('active', c === code);
-      });
-      refreshFxPreview();
+      var buttons = document.querySelectorAll('.gst-btn');
+      buttons.forEach(function(b) { b.classList.remove('active'); });
+      if (btnEl) btnEl.classList.add('active');
     }
 
     if ('serviceWorker' in navigator) {
@@ -946,6 +1124,7 @@
       });
     }
 
+    renderCurrencyGrid();
     fetchLiveRates();
     refreshFxPreview();
   </script>
