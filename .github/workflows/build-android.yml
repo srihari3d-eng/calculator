@@ -184,14 +184,15 @@ jobs:
                   f.write(xml)
           PY
 
-      - name: Apply app icon from icon-192.png
+      - name: Apply app icon from icon-512.png
         run: |
           python3 -c "import PIL" 2>/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq python3-pil)
           python3 - << 'PY'
           import os
           from PIL import Image
 
-          src = Image.open("icon-192.png").convert("RGBA")
+          icon_path = "icon-512.png" if os.path.exists("icon-512.png") else "icon-192.png"
+          src = Image.open(icon_path).convert("RGBA")
           res = "android/app/src/main/res"
 
           sizes = {
@@ -210,7 +211,7 @@ jobs:
               icon.save(os.path.join(out_dir, "ic_launcher_round.png"))
 
               fg = Image.new("RGBA", (fg_sz, fg_sz), (0, 0, 0, 0))
-              inner = int(fg_sz * 0.66)
+              inner = int(fg_sz * 0.68)
               resized = src.resize((inner, inner), Image.LANCZOS)
               offset = (fg_sz - inner) // 2
               fg.paste(resized, (offset, offset), resized)
@@ -234,7 +235,7 @@ jobs:
           cat << 'EOF' > "$RES/values/ic_launcher_background.xml"
           <?xml version="1.0" encoding="utf-8"?>
           <resources>
-              <color name="ic_launcher_background">#1E1B4B</color>
+              <color name="ic_launcher_background">#49516E</color>
           </resources>
           EOF
 
