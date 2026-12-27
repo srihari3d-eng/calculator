@@ -6,320 +6,98 @@ on:
       version_code:
         description: "Version Code (increase for each Play Store upload)"
         required: false
-        default: "1"
+        default: "2"
       version_name:
-        description: "Version Name (e.g. 1.0)"
+        description: "Version Name (e.g. 1.1)"
         required: false
-        default: "1.0"
+        default: "1.1"
 
 jobs:
-  build:
+  build-aab:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js 22
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-
-      - name: Setup Java 21
+      - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
-          distribution: "temurin"
-          java-version: "21"
+          distribution: temurin
+          java-version: "17"
 
-      - name: Prepare web files (www folder)
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Prepare web assets folder (www)
         run: |
           mkdir -p www
-          cp index.html manifest.json icon-192.png privacy-policy.html www/
+          for item in index.html manifest.json sw.js icon-192.png icon-512.png privacy-policy.html assets styles; do
+            if [ -e "$item" ]; then
+              cp -r "$item" www/
+            fi
+          done
+          cp -r *.js www/ 2>/dev/null || true
+          cp -r *.css www/ 2>/dev/null || true
 
-      - name: Install Capacitor 8 and create Android project
+      - name: Initialize Capacitor and add Android platform
         run: |
           npm init -y
-          npm install @capacitor/core@8 @capacitor/cli@8 @capacitor/android@8
-          cat << 'EOF' > capacitor.config.json
-          {
-            "appId": "io.github.srihari3d_eng.Calc",
-            "appName": "Smart Calculator",
-            "webDir": "www",
-            "backgroundColor": "#0f172a",
-            "plugins": {
-              "SystemBars": {
-                "insetsHandling": "native",
-                "style": "DARK"
-              }
-            }
-          }
-          EOF
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npx cap init "Calculator" "io.github.srihari3d_eng.Calc" --web-dir www
           npx cap add android
-
-      - name: Add built-in Android VoiceInput plugin (no npm plugin needed)
-        run: |
-          python3 - << 'PY'
-          import glob, os, re, textwrap
-
-          matches = glob.glob("android/app/src/main/java/**/MainActivity.java", recursive=True)
-          if not matches:
-              raise FileNotFoundError("MainActivity.java not found")
-          main_path = matches[0]
-          pkg_dir = os.path.dirname(main_path)
-
-          with open(main_path, "r", encoding="utf-8") as f:
-              orig = f.read()
-          m = re.search(r"package\s+([A-Za-z0-9_.]+)\s*;", orig)
-          if not m:
-              raise RuntimeError("Could not detect package name in MainActivity.java")
-          pkg = m.group(1)
-
-          voice_java = textwrap.dedent(f"""
-              package {pkg};
-
-              import android.app.Activity;
-              import android.content.ActivityNotFoundException;
-              import android.content.Intent;
-              import android.speech.RecognizerIntent;
-              import androidx.activity.result.ActivityResult;
-              import com.getcapacitor.JSArray;
-              import com.getcapacitor.JSObject;
-              import com.getcapacitor.Plugin;
-              import com.getcapacitor.PluginCall;
-              import com.getcapacitor.PluginMethod;
-              import com.getcapacitor.annotation.ActivityCallback;
-              import com.getcapacitor.annotation.CapacitorPlugin;
-              import java.util.ArrayList;
-
-              @CapacitorPlugin(name = "VoiceInput")
-              public class VoiceInputPlugin extends Plugin {{
-                  @PluginMethod
-                  public void start(PluginCall call) {{
-                      String language = call.getString("language", "en-IN");
-                      String prompt = call.getString("prompt", "Speak now");
-                      if (language == null || language.isEmpty()) language = "en-IN";
-                      if (prompt == null || prompt.isEmpty()) prompt = "Speak now";
-
-                      Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
-                      intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
-                      intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, language);
-                      intent.putExtra(RecognizerIntent.EXTRA_PROMPT, prompt);
-                      intent.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 3);
-
-                      try {{
-                          startActivityForResult(call, intent, "onVoiceResult");
-                      }} catch (ActivityNotFoundException e) {{
-                          call.reject("Voice input service not available on this phone");
-                      }} catch (Exception e) {{
-                          call.reject("Unable to start voice input: " + e.getMessage());
-                      }}
-                  }}
-
-                  @ActivityCallback
-                  public void onVoiceResult(PluginCall call, ActivityResult result) {{
-                      if (call == null) {{
-                          return;
-                      }}
-                      if (result.getResultCode() == Activity.RESULT_OK && result.getData() != null) {{
-                          ArrayList<String> matches = result.getData().getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
-                          JSArray arr = new JSArray();
-                          if (matches != null) {{
-                              for (String item : matches) {{
-                                  arr.put(item);
-                              }}
-                          }}
-                          JSObject ret = new JSObject();
-                          ret.put("matches", arr);
-                          call.resolve(ret);
-                      }} else if (result.getResultCode() == Activity.RESULT_CANCELED) {{
-                          call.reject("Voice cancelled");
-                      }} else {{
-                          call.reject("No speech detected");
-                      }}
-                  }}
-              }}
-          """).lstrip()
-          with open(os.path.join(pkg_dir, "VoiceInputPlugin.java"), "w", encoding="utf-8") as f:
-              f.write(voice_java)
-
-          main_java = textwrap.dedent(f"""
-              package {pkg};
-
-              import android.os.Bundle;
-              import com.getcapacitor.BridgeActivity;
-
-              public class MainActivity extends BridgeActivity {{
-                  @Override
-                  public void onCreate(Bundle savedInstanceState) {{
-                      registerPlugin(VoiceInputPlugin.class);
-                      super.onCreate(savedInstanceState);
-                  }}
-              }}
-          """).lstrip()
-          with open(main_path, "w", encoding="utf-8") as f:
-              f.write(main_java)
-
-          manifest_path = "android/app/src/main/AndroidManifest.xml"
-          with open(manifest_path, "r", encoding="utf-8") as f:
-              xml = f.read()
-
-          additions = []
-          if "android.permission.INTERNET" not in xml:
-              additions.append('    <uses-permission android:name="android.permission.INTERNET" />')
-          if "android.speech.action.RECOGNIZE_SPEECH" not in xml:
-              additions.append(
-                  '    <queries>\n'
-                  '        <intent>\n'
-                  '            <action android:name="android.speech.action.RECOGNIZE_SPEECH" />\n'
-                  '        </intent>\n'
-                  '        <intent>\n'
-                  '            <action android:name="android.speech.RecognitionService" />\n'
-                  '        </intent>\n'
-                  '    </queries>'
-              )
-
-          if additions:
-              xml = xml.replace("</manifest>", "\n".join(additions) + "\n</manifest>")
-              with open(manifest_path, "w", encoding="utf-8") as f:
-                  f.write(xml)
-          PY
-
-      - name: Apply app icon from icon-512.png
-        run: |
-          python3 -c "import PIL" 2>/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq python3-pil)
-          python3 - << 'PY'
-          import os
-          from PIL import Image
-
-          icon_path = "icon-512.png" if os.path.exists("icon-512.png") else "icon-192.png"
-          src = Image.open(icon_path).convert("RGBA")
-          res = "android/app/src/main/res"
-
-          sizes = {
-              "mipmap-mdpi": (48, 108),
-              "mipmap-hdpi": (72, 162),
-              "mipmap-xhdpi": (96, 216),
-              "mipmap-xxhdpi": (144, 324),
-              "mipmap-xxxhdpi": (192, 432),
-          }
-
-          for folder, (legacy_sz, fg_sz) in sizes.items():
-              out_dir = os.path.join(res, folder)
-              os.makedirs(out_dir, exist_ok=True)
-              icon = src.resize((legacy_sz, legacy_sz), Image.LANCZOS)
-              icon.save(os.path.join(out_dir, "ic_launcher.png"))
-              icon.save(os.path.join(out_dir, "ic_launcher_round.png"))
-
-              fg = Image.new("RGBA", (fg_sz, fg_sz), (0, 0, 0, 0))
-              inner = int(fg_sz * 0.68)
-              resized = src.resize((inner, inner), Image.LANCZOS)
-              offset = (fg_sz - inner) // 2
-              fg.paste(resized, (offset, offset), resized)
-              fg.save(os.path.join(out_dir, "ic_launcher_foreground.png"))
-          PY
-
-      - name: Hide starting splash icon (solid #0f172a background)
-        run: |
-          RES="android/app/src/main/res"
-          mkdir -p "$RES/drawable" "$RES/values" "$RES/values-v31"
-
-          cat << 'EOF' > "$RES/drawable/blank_icon.xml"
-          <?xml version="1.0" encoding="utf-8"?>
-          <shape xmlns:android="http://schemas.android.com/apk/res/android"
-              android:shape="rectangle">
-              <size android:width="1dp" android:height="1dp" />
-              <solid android:color="@android:color/transparent" />
-          </shape>
-          EOF
-
-          cat << 'EOF' > "$RES/values/ic_launcher_background.xml"
-          <?xml version="1.0" encoding="utf-8"?>
-          <resources>
-              <color name="ic_launcher_background">#49516E</color>
-          </resources>
-          EOF
-
-          cat << 'EOF' > "$RES/values/styles.xml"
-          <?xml version="1.0" encoding="utf-8"?>
-          <resources>
-              <style name="AppTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
-                  <item name="colorPrimary">#0f172a</item>
-                  <item name="colorPrimaryDark">#0f172a</item>
-                  <item name="colorAccent">#0f172a</item>
-              </style>
-
-              <style name="AppTheme.NoActionBar" parent="Theme.AppCompat.DayNight.NoActionBar">
-                  <item name="windowActionBar">false</item>
-                  <item name="windowNoTitle">true</item>
-                  <item name="android:background">@null</item>
-                  <item name="android:windowBackground">#0f172a</item>
-              </style>
-
-              <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
-                  <item name="windowSplashScreenBackground">#0f172a</item>
-                  <item name="windowSplashScreenAnimatedIcon">@drawable/blank_icon</item>
-                  <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
-              </style>
-          </resources>
-          EOF
-
-          cat << 'EOF' > "$RES/values-v31/styles.xml"
-          <?xml version="1.0" encoding="utf-8"?>
-          <resources>
-              <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
-                  <item name="android:windowSplashScreenBackground">#0f172a</item>
-                  <item name="android:windowSplashScreenAnimatedIcon">@drawable/blank_icon</item>
-                  <item name="android:windowSplashScreenIconBackgroundColor">#0f172a</item>
-                  <item name="windowSplashScreenBackground">#0f172a</item>
-                  <item name="windowSplashScreenAnimatedIcon">@drawable/blank_icon</item>
-                  <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
-              </style>
-          </resources>
-          EOF
-
-      - name: Set version and sync Capacitor
-        run: |
-          VC="${{ inputs.version_code || '1' }}"
-          VN="${{ inputs.version_name || '1.0' }}"
-          sed -i "s/versionCode [0-9]*/versionCode ${VC}/" android/app/build.gradle
-          sed -i "s/versionName \".*\"/versionName \"${VN}\"/" android/app/build.gradle
           npx cap sync android
 
-      - name: Build Debug APK (for phone testing)
-        working-directory: android
-        run: |
-          chmod +x gradlew
-          ./gradlew assembleDebug
-
-      - name: Upload Debug APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: smart-calculator-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
-
-      - name: Build Signed Release AAB (for Google Play, when secrets are set)
+      - name: Set versionCode and versionName
         env:
-          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+          VERSION_CODE: ${{ github.event.inputs.version_code || '2' }}
+          VERSION_NAME: ${{ github.event.inputs.version_name || '1.1' }}
+        run: |
+          sed -i "s/versionCode [0-9]*/versionCode ${VERSION_CODE}/" android/app/build.gradle
+          sed -i "s/versionName \"[^\"]*\"/versionName \"${VERSION_NAME}\"/" android/app/build.gradle
+
+      - name: Configure release signing and build AAB
+        env:
+          SIGNING_KEYSTORE_B64: ${{ secrets.SIGNING_KEYSTORE_B64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        working-directory: android
         run: |
-          if [ -z "$KEYSTORE_B64" ]; then
-            echo "KEYSTORE_B64 secret not set yet; skipping signed AAB build."
-            exit 0
-          fi
-          echo "$KEYSTORE_B64" | tr -d '\r\n ' | base64 --decode > release.jks
-          ./gradlew bundleRelease \
-            -Pandroid.injected.signing.store.file="$GITHUB_WORKSPACE/android/release.jks" \
-            -Pandroid.injected.signing.store.password="$KEYSTORE_PASSWORD" \
-            -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
-            -Pandroid.injected.signing.key.password="$KEY_PASSWORD"
-          rm -f release.jks
+          echo "$SIGNING_KEYSTORE_B64" | base64 -d > android/app/signing.keystore
+          python3 - <<'EOF'
+          import re
+          from pathlib import Path
 
-      - name: Upload Signed Release AAB
+          gradle_path = Path("android/app/build.gradle")
+          content = gradle_path.read_text()
+
+          signing_block = """    signingConfigs {
+        release {
+            storeFile file('signing.keystore')
+            storePassword System.getenv('KEYSTORE_PASSWORD')
+            keyAlias System.getenv('KEY_ALIAS')
+            keyPassword System.getenv('KEY_PASSWORD')
+        }
+    }
+"""
+          if "signingConfigs {" not in content and "buildTypes {" in content:
+              content = content.replace("buildTypes {", signing_block + "\n    buildTypes {", 1)
+
+          if "signingConfig signingConfigs.release" not in content:
+              content = re.sub(
+                  r"(release\s*\{)",
+                  r"\1\n            signingConfig signingConfigs.release",
+                  content,
+                  count=1,
+              )
+
+          gradle_path.write_text(content)
+          EOF
+          cd android && chmod +x gradlew && ./gradlew bundleRelease
+
+      - name: Upload signed AAB artifact
         uses: actions/upload-artifact@v4
         with:
-          name: smart-calculator-release-aab
+          name: calculator-release-aab
           path: android/app/build/outputs/bundle/release/app-release.aab
-          if-no-files-found: ignore
