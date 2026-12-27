@@ -65,35 +65,29 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           echo "$SIGNING_KEYSTORE_B64" | base64 -d > android/app/signing.keystore
-          python3 - <<'EOF'
-          import re
-          from pathlib import Path
-
-          gradle_path = Path("android/app/build.gradle")
-          content = gradle_path.read_text()
-
-          signing_block = """    signingConfigs {
-        release {
-            storeFile file('signing.keystore')
-            storePassword System.getenv('KEYSTORE_PASSWORD')
-            keyAlias System.getenv('KEY_ALIAS')
-            keyPassword System.getenv('KEY_PASSWORD')
-        }
-    }
-"""
-          if "signingConfigs {" not in content and "buildTypes {" in content:
-              content = content.replace("buildTypes {", signing_block + "\n    buildTypes {", 1)
-
-          if "signingConfig signingConfigs.release" not in content:
-              content = re.sub(
-                  r"(release\s*\{)",
-                  r"\1\n            signingConfig signingConfigs.release",
-                  content,
-                  count=1,
-              )
-
-          gradle_path.write_text(content)
-          EOF
+          node -e '
+          const fs = require("fs");
+          const p = "android/app/build.gradle";
+          let g = fs.readFileSync(p, "utf8");
+          const signingBlock = [
+            "    signingConfigs {",
+            "        release {",
+            "            storeFile file(\x27signing.keystore\x27)",
+            "            storePassword System.getenv(\x27KEYSTORE_PASSWORD\x27)",
+            "            keyAlias System.getenv(\x27KEY_ALIAS\x27)",
+            "            keyPassword System.getenv(\x27KEY_PASSWORD\x27)",
+            "        }",
+            "    }",
+            ""
+          ].join("\n");
+          if (!g.includes("signingConfigs {") && g.includes("buildTypes {")) {
+            g = g.replace("buildTypes {", signingBlock + "    buildTypes {");
+          }
+          if (!g.includes("signingConfig signingConfigs.release")) {
+            g = g.replace(/release\s*\{/, "release {\n            signingConfig signingConfigs.release");
+          }
+          fs.writeFileSync(p, g, "utf8");
+          '
           cd android && chmod +x gradlew && ./gradlew bundleRelease
 
       - name: Upload signed AAB artifact
