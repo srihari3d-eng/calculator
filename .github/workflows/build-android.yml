@@ -65,11 +65,13 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           echo "$SIGNING_KEYSTORE_B64" | base64 -d > android/app/signing.keystore
+          cp android/app/signing.keystore android/signing.keystore
           node -e '
           const fs = require("fs");
           const p = "android/app/build.gradle";
           let g = fs.readFileSync(p, "utf8");
-          const signingBlock = [
+
+          const signingConfigsBlock = [
             "    signingConfigs {",
             "        release {",
             "            storeFile file(\x27signing.keystore\x27)",
@@ -80,12 +82,18 @@ jobs:
             "    }",
             ""
           ].join("\n");
+
           if (!g.includes("signingConfigs {") && g.includes("buildTypes {")) {
-            g = g.replace("buildTypes {", signingBlock + "    buildTypes {");
+            g = g.replace("buildTypes {", signingConfigsBlock + "    buildTypes {");
           }
-          if (!g.includes("signingConfig signingConfigs.release")) {
-            g = g.replace(/release\s*\{/, "release {\n            signingConfig signingConfigs.release");
+
+          if (g.includes("buildTypes {") && !g.includes("signingConfig signingConfigs.release")) {
+            g = g.replace(
+              /(buildTypes\s*\{[\s\S]*?release\s*\{)/,
+              "$1\n            signingConfig signingConfigs.release"
+            );
           }
+
           fs.writeFileSync(p, g, "utf8");
           '
           cd android && chmod +x gradlew && ./gradlew bundleRelease
